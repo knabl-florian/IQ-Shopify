@@ -1,0 +1,223 @@
+{%- liquid
+  assign en = false
+  if request.locale.iso_code == 'en'
+    assign en = true
+  endif
+  assign groups = 'daily,reward' | split: ','
+  assign reward_alt = section.settings.reward_alt
+  if en
+    assign reward_alt = section.settings.reward_alt_en
+  endif
+-%}
+<section class="iq-food" aria-labelledby="FoodHeading-{{ section.id }}">
+  <header class="iq-food__head">
+    <h2 id="FoodHeading-{{ section.id }}">{% if en %}{{ section.settings.heading_en | escape }}{% else %}{{ section.settings.heading | escape }}{% endif %}</h2>
+    {% if section.settings.link != blank %}<a class="iq-food__all" href="{{ section.settings.link }}">{% if en %}{{ section.settings.cta_en | escape }}{% else %}{{ section.settings.cta | escape }}{% endif %}<span aria-hidden="true"> →</span></a>{% endif %}
+  </header>
+  <div class="iq-food__groups">
+    {% for group in groups %}
+      <div class="iq-food__group iq-food__group--{{ group }}">
+        <div class="iq-food__group-head">
+          {% if group == 'reward' and section.settings.reward_image != blank %}
+            {{ section.settings.reward_image | image_url: width: 180 | image_tag: widths: '90,180', sizes: '72px', loading: 'lazy', class: 'iq-food__moment', alt: reward_alt }}
+          {% endif %}
+          <div>
+            <h3>{% if group == 'daily' %}{% if en %}{{ section.settings.daily_heading_en | escape }}{% else %}{{ section.settings.daily_heading | escape }}{% endif %}{% else %}{% if en %}{{ section.settings.reward_heading_en | escape }}{% else %}{{ section.settings.reward_heading | escape }}{% endif %}{% endif %}</h3>
+            <p>{% if group == 'daily' %}{% if en %}{{ section.settings.daily_body_en | escape }}{% else %}{{ section.settings.daily_body | escape }}{% endif %}{% else %}{% if en %}{{ section.settings.reward_body_en | escape }}{% else %}{{ section.settings.reward_body | escape }}{% endif %}{% endif %}</p>
+          </div>
+        </div>
+        <div class="iq-food__products">
+          {% for block in section.blocks %}
+            {% if block.settings.group == group and block.settings.product != blank %}
+              {% assign item = block.settings.product %}
+              {% assign product_image = block.settings.image | default: item.featured_image %}
+              <article class="iq-food__product" {{ block.shopify_attributes }}>
+                <a href="{{ item.url }}" class="iq-food__product-link">
+                  <div class="iq-food__image">{% if product_image != blank %}{{ product_image | image_url: width: 540 | image_tag: widths: '120,180,240,360,540', sizes: '(min-width: 990px) 210px, (min-width: 750px) 160px, 30vw', loading: 'lazy', alt: item.title }}{% endif %}</div>
+                  <h4>{% if en and block.settings.title_en != blank %}{{ block.settings.title_en | escape }}{% elsif block.settings.title != blank %}{{ block.settings.title | escape }}{% else %}{{ item.title | escape }}{% endif %}</h4>
+                  <p class="iq-food__price">{% if item.price_varies %}{% if en %}From {% else %}Ab {% endif %}{% endif %}{{ item.price | money }}</p>
+                  {% unless item.available %}<p class="iq-food__availability">{% if en %}{{ section.settings.sold_out_en | escape }}{% else %}{{ section.settings.sold_out | escape }}{% endif %}</p>{% endunless %}
+                </a>
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% stylesheet %}
+.iq-food{box-sizing:border-box;max-width:1360px;margin:0 auto;padding:28px 24px 36px;color:#171717;font-family:Archivo,sans-serif}
+.iq-food *{box-sizing:border-box}
+.iq-food a{color:inherit;text-decoration:none}
+.iq-food a:focus-visible{outline:2px solid #A51D1B;outline-offset:4px}
+.iq-food__head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}
+.iq-food__head h2{margin:0;max-width:26ch;font:italic 800 clamp(28px,2.7vw,38px)/1.12 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:-.025em;text-wrap:balance}
+.iq-food .iq-food__all{font:700 14px/1.4 Archivo,sans-serif;text-decoration:underline;text-underline-offset:4px;flex-shrink:0}
+.iq-food__groups{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px}
+.iq-food__group{min-width:0}
+.iq-food__group--reward{padding-left:32px;border-left:1px solid #DCDBD7}
+.iq-food__group-head{display:flex;gap:14px;align-items:center;min-height:76px;margin-bottom:14px}
+.iq-food__group-head h3{margin:0;font:700 21px/1.2 Archivo,sans-serif;text-transform:none;letter-spacing:0;text-wrap:balance}
+.iq-food__group-head p{margin:8px 0 0;font:400 14px/1.45 Archivo,sans-serif}
+.iq-food__moment{display:block;width:72px;height:72px;object-fit:cover;flex-shrink:0}
+.iq-food__products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.iq-food__group--reward .iq-food__products{grid-template-columns:repeat(2,minmax(0,1fr))}
+.iq-food__product{min-width:0}
+.iq-food__product-link{display:block;min-height:44px}
+.iq-food__image{aspect-ratio:1.25;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#FFFFFF}
+.iq-food__image img{display:block;width:100%;height:100%;object-fit:contain}
+.iq-food__product h4{margin:12px 0 0;font:700 16px/1.3 Archivo,sans-serif;text-wrap:pretty}
+.iq-food__price{margin:9px 0 0;font:700 16px/1.3 Archivo,sans-serif}
+.iq-food__availability{margin:5px 0 0;font:400 13px/1.4 Archivo,sans-serif}
+@media(max-width:989px){.iq-food__groups{gap:24px}.iq-food__group--reward{padding-left:24px}.iq-food__products{gap:12px}.iq-food__group-head h3{font-size:19px}}
+@media(max-width:749px){.iq-food{padding:24px 20px 30px}.iq-food__head{display:block;margin-bottom:22px}.iq-food__head h2{font-size:28px}.iq-food .iq-food__all{display:inline-block;margin-top:14px;min-height:44px;padding:10px 0}.iq-food__groups{grid-template-columns:minmax(0,1fr);gap:24px}.iq-food__group--reward{padding:22px 0 0;border-left:0;border-top:1px solid #DCDBD7}.iq-food__group-head{min-height:0;margin-bottom:12px}.iq-food__group-head h3{font-size:20px}.iq-food__group-head p{font-size:13px}.iq-food__products{gap:12px}.iq-food__image{aspect-ratio:1}.iq-food__product h4{font-size:14px;margin-top:10px}.iq-food__price{font-size:15px;margin-top:8px}.iq-food__group--reward .iq-food__image{height:100px;aspect-ratio:auto}}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "IQ Start · Futter & Snack",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift · DE"
+    },
+    {
+      "type": "text",
+      "id": "heading_en",
+      "label": "Überschrift · EN"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Linktext · DE"
+    },
+    {
+      "type": "text",
+      "id": "cta_en",
+      "label": "Linktext · EN"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Futter & Snacks Collection"
+    },
+    {
+      "type": "text",
+      "id": "daily_heading",
+      "label": "Futtergruppe · DE"
+    },
+    {
+      "type": "text",
+      "id": "daily_heading_en",
+      "label": "Futtergruppe · EN"
+    },
+    {
+      "type": "text",
+      "id": "daily_body",
+      "label": "Futter-Kurztext · DE"
+    },
+    {
+      "type": "text",
+      "id": "daily_body_en",
+      "label": "Futter-Kurztext · EN"
+    },
+    {
+      "type": "text",
+      "id": "reward_heading",
+      "label": "Snackgruppe · DE"
+    },
+    {
+      "type": "text",
+      "id": "reward_heading_en",
+      "label": "Snackgruppe · EN"
+    },
+    {
+      "type": "text",
+      "id": "reward_body",
+      "label": "Snack-Kurztext · DE"
+    },
+    {
+      "type": "text",
+      "id": "reward_body_en",
+      "label": "Snack-Kurztext · EN"
+    },
+    {
+      "type": "image_picker",
+      "id": "reward_image",
+      "label": "Belohnungsmoment (optional)"
+    },
+    {
+      "type": "text",
+      "id": "reward_alt",
+      "label": "Bildbeschreibung"
+    },
+    {
+      "type": "text",
+      "id": "sold_out",
+      "label": "Ausverkauft · DE"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_en",
+      "label": "Ausverkauft · EN"
+    },
+    {
+      "type": "text",
+      "id": "reward_alt_en",
+      "label": "Bildbeschreibung · EN"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Produkt",
+      "settings": [
+        {
+          "type": "select",
+          "id": "group",
+          "label": "Produktgruppe",
+          "options": [
+            {
+              "value": "daily",
+              "label": "Tägliche Fütterung"
+            },
+            {
+              "value": "reward",
+              "label": "Belohnung im Training"
+            }
+          ],
+          "default": "daily"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Produkt"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bild (optional)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Kartentitel · DE"
+        },
+        {
+          "type": "text",
+          "id": "title_en",
+          "label": "Kartentitel · EN"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "IQ Start · Futter & Snack"
+    }
+  ]
+}
+{% endschema %}

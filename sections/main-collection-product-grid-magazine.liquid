@@ -846,7 +846,7 @@
                     {% when 'iq_editorial' %}
                       {% render 'iq-editorial-banner', block: inline_block %}
                     {% when 'iq_responsive_video', 'iq_product_feature', 'iq_product_film' %}
-                      <div class="f-column collection-inline-block collection-inline-block--full" data-inline-block="{{ inline_block.id }}"{% if iq_anchor != blank %} data-inline-anchor="{{ iq_anchor.id }}"{% endif %} {{ inline_block.shopify_attributes }}>
+                      <div class="f-column collection-inline-block collection-inline-block--full" data-inline-block="{{ inline_block.id }}"{% if inline_block.settings.preserve_grid_order %} data-inline-new-row{% endif %}{% if iq_anchor != blank %} data-inline-anchor="{{ iq_anchor.id }}"{% endif %} {{ inline_block.shopify_attributes }}>
                         {% if inline_block.type == 'iq_product_film' %}
                           {% render 'iq-product-film', film_settings: inline_block.settings, film_id: inline_block.id %}
                         {% elsif inline_block.type == 'iq_responsive_video' %}
@@ -3460,6 +3460,7 @@ document.addEventListener('webkitfullscreenchange', function () {
       "type": "iq_product_feature",
       "name": "IQ Actionbild + Erklärung",
       "settings": [
+        {"type":"checkbox","id":"preserve_grid_order","label":"Produktreihenfolge am Block beibehalten","default":false,"info":"Beginnt nach dem gewählten Produkt eine neue Zeile. Spätere Produktkarten rutschen nicht vor den Block."},
         {
           "type": "image_picker",
           "id": "second_image",

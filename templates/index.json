@@ -30,10 +30,10 @@
         ".image-with-text-ovelay__content-wrapper,.rich-text,motion-element.block.is-animated {position: static !important; transform: none !important;}",
         ".btn--primary {position: absolute !important; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 6;}"
       ],
-      "name": "Black friday",
+      "name": "MFJ 4.0",
       "settings": {
         "container": "full",
-        "image": "shopify://shop_images/IQ-Black-Friday-Desktop-Final-1920x650_51ca2456-8424-4d1b-9e08-ee33afe46d89.jpg",
+        "image": "shopify://shop_images/xerach-garcio-multifunktionsjacke-4.0.jpg",
         "desktop_height": "adapt",
         "overlay_opacity": 0,
         "enable_parallax": false,
@@ -41,7 +41,7 @@
         "color_scheme": "",
         "content_position": "middle-left",
         "content_alignment": "left",
-        "image_mobile": "shopify://shop_images/IQ-Black-Friday-Mobile-Final-480x650_38eb044b-d15d-4445-89d1-40b69579ea2c.jpg",
+        "image_mobile": "shopify://shop_images/xerach-julia-mfj-4.jpg",
         "mobile_height": "adapt",
         "padding_top": 0,
         "padding_bottom": 0,
@@ -74,23 +74,23 @@
         },
         "slide_m7dczF": {
           "type": "slide",
-          "name": "Training statt Frieren · Patricia & Lucan",
+          "name": "xerach",
           "settings": {
-            "color_scheme": "scheme-8e763c0b-c7ff-41dc-bd65-e35679d178f1",
-            "background": "shopify://shop_images/iq-hero-sischi-desktop-2400x1350-20261118.jpg",
-            "background_mobile": "shopify://shop_images/wintermantel-kurz-patricia-lucan-mobile.jpg",
+            "color_scheme": "scheme-1",
+            "background": "shopify://shop_images/xerach-garcio-multifunktionsjacke-4.0.jpg",
+            "background_mobile": "shopify://shop_images/xerach-julia-mfj-4.jpg",
             "image_overlay_opacity": 0,
-            "show_content_in_container": false,
-            "content_position": "middle-left",
+            "show_content_in_container": true,
+            "content_position": "bottom-left",
             "content_position_mobile": "bottom-center",
             "text_alignment": "left",
-            "title": "Richtig warm. Jacke oder Mantel. Du entscheidest.",
+            "title": "DEIN HUND GIBT ALLES. DEINE JACKE HÄLT MIT.",
             "heading_size": "h1",
-            "subheading": "",
-            "description": "<p>Kuschelig warm und robust fürs Training. Mit Zip-off verwandelst Du die Jacke in einen Mantel.</p>",
+            "subheading": "IQ MULTIFUNKTIONSJACKE",
+            "description": "<p>Warm gefüttert. Robuster Stoff. Belohnung griffbereit – für intensive Arbeit mit Deinem Hund.</p>",
             "description_size": "text-base",
-            "button_label": "Jetzt entdecken",
-            "button_link": "shopify://collections/hundesport-jacken",
+            "button_label": "Jacke entdecken",
+            "button_link": "shopify://products/mfj-4-0-unisex-wasserdichte-winterjacke-hundesport",
             "button_style": "btn--primary",
             "split_title": true
           }
@@ -172,7 +172,8 @@
         "slide_nNjJr8"
       ],
       "custom_css": [
-        ".section--slideshow {padding-top: var(--header-height, 88px); background: #ffffff;}"
+        ".section--slideshow {padding-top: var(--header-height, 88px); background: #ffffff;}",
+        "@media (max-width: 749px) {:lang(en) .slideshow__title {font-size: 24px; line-height: 1.15; text-wrap: balance;}}"
       ],
       "name": "Hero",
       "settings": {
@@ -517,7 +518,8 @@
         "heading_accent": "",
         "heading_accent_en": "",
         "first_scale": 100
-      }
+      },
+      "disabled": true
     },
     "iq_home_knowledge": {
       "type": "iq-home-knowledge",
@@ -1123,48 +1125,82 @@
       }
     },
     "iq_new_drops_hxqdeK": {
-      "type": "iq-new-drops",
-      "disabled": true,
-      "name": "IQ New Drops",
+      "type": "iq-home-food",
+      "name": "Futter & Belohnung · kompakt",
       "settings": {
-        "eyebrow": "Neu bei IQ",
-        "eyebrow_en": "New at IQ",
-        "heading": "New Drops",
-        "heading_en": "New Drops",
-        "all_label": "Alle Neuheiten",
-        "all_label_en": "All new",
-        "all_link": "",
-        "shirt_image": "shopify://shop_images/jennier-mantel.jpg",
-        "shirt_link": "shopify://products/iq-zipp-off-wintermantel-damen",
-        "shirt_label": "Neu",
-        "shirt_label_en": "New",
-        "shirt_title": "Zip-off-Wintermantel",
-        "shirt_title_en": "Zip-off winter coat",
-        "shirt_description": "Extra warm. Mit einem Zip vom langen Mantel zum Parka.",
-        "shirt_description_en": "Extra warm. From long coat to parka with one zip.",
-        "shirt_cta": "Mantel  entdecken",
-        "shirt_cta_en": "Discover Coat",
-        "snack_image": "shopify://shop_images/kategorie-futter-iq-dogsport_jpg.jpg",
-        "snack_link": "shopify://collections/trainingsfutter-supplemente",
-        "snack_label": "Neu",
-        "snack_label_en": "New",
-        "snack_title": "Snacks",
-        "snack_title_en": "Snacks",
-        "snack_description": "Natürliche Belohnung. Höchste Qualität.",
-        "snack_description_en": "Natural reward. Top quality.",
-        "snack_cta": "Entdecken",
-        "snack_cta_en": "Discover",
-        "ball_image": "shopify://shop_images/softball.jpg",
-        "ball_link": "shopify://products/softball-neopren-apport",
-        "ball_label": "Neu",
-        "ball_label_en": "New",
-        "ball_title": "Softball",
-        "ball_title_en": "Softball",
-        "ball_description": "Weiche Bestätigung fürs Apportieren und Sammeln. In drei Größen.",
-        "ball_description_en": "Soft reward for retrieving and gathering. Available in three sizes.",
-        "ball_cta": "Entdecken",
-        "ball_cta_en": "Discover"
-      }
+        "heading": "Futter für Hunde, die arbeiten.",
+        "heading_en": "Fuel for dogs that work.",
+        "cta": "Futter & Snacks entdecken",
+        "cta_en": "Explore food & treats",
+        "link": "shopify://collections/trainingsfutter-supplemente",
+        "daily_heading": "Tägliche Fütterung",
+        "daily_heading_en": "Daily feeding",
+        "daily_body": "Farrado: Performance und Sensitive-Rezepturen.",
+        "daily_body_en": "Farrado: Performance and Sensitive recipes.",
+        "reward_heading": "Belohnung im Training",
+        "reward_heading_en": "Training rewards",
+        "reward_body": "Pure Bites: Rinder- und Pferdelunge Mini.",
+        "reward_body_en": "Pure Bites: mini beef and horse lung treats.",
+        "reward_image": "shopify://shop_images/iq-belohnungsmoment-mobil-kopf-1200x1120.jpg",
+        "reward_alt": "Schwarzer Schäferhund fängt eine Belohnung.",
+        "reward_alt_en": "Black German Shepherd catching a reward.",
+        "sold_out": "Aktuell ausverkauft",
+        "sold_out_en": "Currently sold out"
+      },
+      "blocks": {
+        "food_performance": {
+          "type": "product",
+          "settings": {
+            "group": "daily",
+            "product": "farrado-sportcrock-performance-trockenfutter",
+            "title": "Sportcrock Performance · 14 kg",
+            "title_en": "Sportcrock Performance · 14 kg"
+          }
+        },
+        "food_horse": {
+          "type": "product",
+          "settings": {
+            "group": "daily",
+            "product": "farrado-pferd-getreidefrei-trockenfutter",
+            "title": "Sensitive Pferd · 12 kg",
+            "title_en": "Sensitive Horse · 12 kg"
+          }
+        },
+        "food_buffalo": {
+          "type": "product",
+          "settings": {
+            "group": "daily",
+            "product": "farrado-sensitive-bueffel-glutenfrei-trockenfutter",
+            "title": "Sensitive Büffel · 12 kg",
+            "title_en": "Sensitive Buffalo · 12 kg"
+          }
+        },
+        "reward_beef": {
+          "type": "product",
+          "settings": {
+            "group": "reward",
+            "product": "iq-pure-bites-rinderlunge-trainingshappen-mini",
+            "title": "Pure Bites Rinderlunge Mini",
+            "title_en": "Pure Bites Mini beef lung"
+          }
+        },
+        "reward_horse": {
+          "type": "product",
+          "settings": {
+            "group": "reward",
+            "product": "iq-pure-bites-pferdelunge-mini",
+            "title": "Pure Bites Pferdelunge Mini",
+            "title_en": "Pure Bites Mini horse lung"
+          }
+        }
+      },
+      "block_order": [
+        "food_performance",
+        "food_horse",
+        "food_buffalo",
+        "reward_beef",
+        "reward_horse"
+      ]
     },
     "video_with_text_wXUEBJ": {
       "type": "video-with-text",
@@ -1303,6 +1339,7 @@
     "iq_home_coat",
     "iq_home_new",
     "iq_home_magdock_video",
+    "iq_new_drops_hxqdeK",
     "iq_home_snacks",
     "iq_home_knowledge",
     "featured_blog_6f7FyW",
@@ -1317,7 +1354,6 @@
     "iq_home_nav",
     "custom_liquid_zNkD6Y",
     "custom_liquid_XLrBYx",
-    "iq_new_drops_hxqdeK",
     "video_with_text_wXUEBJ",
     "multicolumn_biiEM8"
   ]
