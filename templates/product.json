@@ -71,6 +71,12 @@
             "heading_size": "h3"
           }
         },
+        "iq_coat_fit": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% if product.id == 10709846753544 %}\n<div class=\"iq-coat-fit\" style=\"padding:12px 16px;border-left:3px solid #A51D1B;background:#F3F3F1;color:#171717;line-height:1.5;\">\n{% if request.locale.iso_code == 'de' %}<strong>Hinweis zur Größe</strong><br>Der Wintermantel fällt gut eine halbe Größe größer aus als die IQ Multifunktionsjacke.{% else %}<strong>Sizing note</strong><br>The winter coat runs a generous half size larger than the IQ multifunctional jacket.{% endif %}\n</div>\n{% endif %}"
+          }
+        },
         "judge_me_reviews_preview_badge_f9Nc6i": {
           "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
           "settings": {}
@@ -106,6 +112,20 @@
             "size_chart_from_page": "{{ product.metafields.custom.grosentabelle.value }}"
           }
         },
+        "iq_vest_restock": {
+          "type": "custom_liquid",
+          "name": "Westen – Nachschub November",
+          "settings": {
+            "custom_liquid": "{% if product.id == 10709813788936 or product.id == 10709814739208 %}\n{% assign sold_out_sizes = product.variants | where: 'available', false %}\n{% if sold_out_sizes.size > 0 %}\n<p class=\"iq-vest-restock\" style=\"margin:0;padding:12px 16px;border-left:3px solid #A51D1B;background:#F3F3F1;color:#171717;font-size:14px;line-height:1.5;\">\n{% if request.locale.iso_code == 'de' %}<strong>Deine Größe ist ausverkauft?</strong><br>Die ausverkauften Größen kommen im Laufe des Dezembers wieder.{% else %}<strong>Is your size sold out?</strong><br>Sold-out sizes will be back in stock during December.{% endif %}\n</p>\n{% endif %}\n{% endif %}"
+          }
+        },
+        "iq_xs_restock": {
+          "type": "custom_liquid",
+          "name": "Winter & MagDock – Nachschub",
+          "settings": {
+            "custom_liquid": "{% if product.id == 10709846753544 %}\n<p class=\"iq-coat-restock\" style=\"margin:0;padding:12px 16px;border-left:3px solid #A51D1B;background:#F3F3F1;color:#171717;font-size:14px;line-height:1.5;\">\n{% if request.locale.iso_code == 'de' %}<strong>Deine Größe ist ausverkauft?</strong><br>Nachschub kommt in den ersten beiden Novemberwochen.{% else %}<strong>Is your size sold out?</strong><br>Restock arriving in the first two weeks of November.{% endif %}\n</p>\n{% endif %}\n{% assign iq_restock_now = 'now' | date: '%s' | plus: 0 %}\n{% assign iq_restock_sold_out = product.variants | where: 'available', false %}\n{% if iq_restock_now < 1794178800 and iq_restock_sold_out.size > 0 %}\n{% if product.id == 10709846688008 or product.id == 12082391908616 %}\n<p class=\"iq-week-restock\" style=\"margin:0;padding:12px 16px;border-left:3px solid #A51D1B;background:#F3F3F1;color:#171717;font-size:14px;line-height:1.5;\">\n{% if request.locale.iso_code == 'de' %}<strong>Nachschub wird diese Woche erwartet.</strong><br>Voraussichtliche Ankunft: 2.–8. November.{% else %}<strong>Restock expected this week.</strong><br>Expected arrival: 2–8 November.{% endif %}\n</p>\n{% endif %}\n{% endif %}"
+          }
+        },
         "xboost_bundle_checkbox_upsell_fXe6aY": {
           "type": "shopify://apps/xboost-bundle/blocks/checkbox_upsell/8707ef23-ba0e-4d63-a83a-1460e9bac021",
           "settings": {
@@ -126,6 +146,18 @@
             "show_quantity_selector": true,
             "show_dynamic_checkout": true,
             "show_gift_card_recipient": true
+          }
+        },
+        "iq_zipper_accessories": {
+          "type": "complementary",
+          "settings": {
+            "block_heading": "Passendes Zubehör",
+            "make_collapsible_row": false,
+            "icon": "tag",
+            "product_list_limit": 10,
+            "products_per_page": 1,
+            "image_ratio": "1/1",
+            "enable_quick_add": true
           }
         },
         "icon_with_text": {
@@ -227,42 +259,10 @@
           }
         },
         "mini_image_upload_app_block_eLJwBn": {
-          "disabled": true,
           "type": "shopify://apps/mini-image-upload/blocks/app-block/019a499d-2f45-732c-96ee-872049547d70",
+          "disabled": true,
           "settings": {
             "product": "{{product}}"
-          }
-        },
-        "iq_xs_restock": {
-          "type": "custom_liquid",
-          "name": "Winter & MagDock – Nachschub",
-          "settings": {
-            "custom_liquid": "{% if product.id == 10709846753544 %}\n<p class=\"iq-coat-restock\" style=\"margin:0;padding:12px 16px;border-left:3px solid #A51D1B;background:#F3F3F1;color:#171717;font-size:14px;line-height:1.5;\">\n{% if request.locale.iso_code == 'de' %}<strong>Deine Größe ist ausverkauft?</strong><br>Nachschub kommt in den ersten beiden Novemberwochen.{% else %}<strong>Is your size sold out?</strong><br>Restock arriving in the first two weeks of November.{% endif %}\n</p>\n{% endif %}\n{% assign iq_restock_now = 'now' | date: '%s' | plus: 0 %}\n{% assign iq_restock_sold_out = product.variants | where: 'available', false %}\n{% if iq_restock_now < 1794178800 and iq_restock_sold_out.size > 0 %}\n{% if product.id == 10709846688008 or product.id == 12082391908616 %}\n<p class=\"iq-week-restock\" style=\"margin:0;padding:12px 16px;border-left:3px solid #A51D1B;background:#F3F3F1;color:#171717;font-size:14px;line-height:1.5;\">\n{% if request.locale.iso_code == 'de' %}<strong>Nachschub wird diese Woche erwartet.</strong><br>Voraussichtliche Ankunft: 2.–8. November.{% else %}<strong>Restock expected this week.</strong><br>Expected arrival: 2–8 November.{% endif %}\n</p>\n{% endif %}\n{% endif %}"
-          }
-        },
-        "iq_coat_fit": {
-          "type": "custom_liquid",
-          "settings": {
-            "custom_liquid": "{% if product.id == 10709846753544 %}\n<div class=\"iq-coat-fit\" style=\"padding:12px 16px;border-left:3px solid #A51D1B;background:#F3F3F1;color:#171717;line-height:1.5;\">\n{% if request.locale.iso_code == 'de' %}<strong>Hinweis zur Größe</strong><br>Der Wintermantel fällt gut eine halbe Größe größer aus als die IQ Multifunktionsjacke.{% else %}<strong>Sizing note</strong><br>The winter coat runs a generous half size larger than the IQ multifunctional jacket.{% endif %}\n</div>\n{% endif %}"
-          }
-        },
-        "iq_vest_restock": {
-          "type": "custom_liquid",
-          "name": "Westen – Nachschub November",
-          "settings": {
-            "custom_liquid": "{% if product.id == 10709813788936 or product.id == 10709814739208 %}\n{% assign sold_out_sizes = product.variants | where: 'available', false %}\n{% if sold_out_sizes.size > 0 %}\n<p class=\"iq-vest-restock\" style=\"margin:0;padding:12px 16px;border-left:3px solid #A51D1B;background:#F3F3F1;color:#171717;font-size:14px;line-height:1.5;\">\n{% if request.locale.iso_code == 'de' %}<strong>Deine Größe ist ausverkauft?</strong><br>Die ausverkauften Größen kommen im Laufe des Novembers wieder.{% else %}<strong>Is your size sold out?</strong><br>Sold-out sizes will be back in stock during November.{% endif %}\n</p>\n{% endif %}\n{% endif %}"
-          }
-        },
-        "iq_zipper_accessories": {
-          "type": "complementary",
-          "settings": {
-            "block_heading": "Passendes Zubehör",
-            "make_collapsible_row": false,
-            "icon": "tag",
-            "product_list_limit": 10,
-            "products_per_page": 1,
-            "image_ratio": "1/1",
-            "enable_quick_add": true
           }
         }
       },
@@ -293,8 +293,7 @@
         "mini_image_upload_app_block_eLJwBn"
       ],
       "custom_css": [
-        ".jdgm-widget.jdgm-preview-badge.jdgm-preview-badge--with-link.jdgm--done-setup {margin-top: -20px;}",
-        " "
+        ".jdgm-widget.jdgm-preview-badge.jdgm-preview-badge--with-link.jdgm--done-setup {margin-top: -20px;}"
       ],
       "settings": {
         "color_scheme": "scheme-1",
@@ -307,7 +306,7 @@
         "padding_top": 0,
         "padding_bottom": 100,
         "iq_refined_enabled": false,
-        "iq_refined_product": "mfj-4-0-damen-wasserdichte-winterjacke-hundesport",
+        "iq_refined_product": "",
         "iq_refined_benefits_de": "",
         "iq_refined_benefits_en": "",
         "iq_refined_size_de": "Vergleiche eine gut passende Jacke mit den Kleidungsmaßen in der Größentabelle.",
@@ -395,7 +394,7 @@
         "feature_item_yyNV9A"
       ],
       "custom_css": [
-        ".rich-text__heading{text-align: center}"
+        ".rich-text__heading {text-align: center;}"
       ],
       "settings": {
         "color_scheme": "scheme-7",

@@ -3,16 +3,18 @@
 
   Accepts:
   - product: {Object} Product Liquid object (optional)
-  - use_variant: {Boolean} Renders selected or first variant price instead of overall product pricing (optional)
-  - show_sale_badge: {Boolean} Renders 'Sale' badge if the product matches the condition (optional)
-  - show_soldout_badge: {Boolean} Renders 'Sold Out' badge if the product matches the condition (optional)
-  - price_class: {String} Adds a price class to the price element (optional)
+  - use_variant: {Boolean} Renders selected or first variant price
+  - show_sale_badge: {Boolean} Renders 'Sale' badge
+  - show_soldout_badge: {Boolean} Renders 'Sold Out' badge
+  - price_class: {String} Adds a price class
 
   Usage:
   {% render 'price', product: product %}
 {% endcomment %}
+
 {%- liquid
   assign selected_variant = product.selected_or_first_available_variant
+
   if use_variant
     assign target = selected_variant
   else
@@ -25,19 +27,77 @@
 
   assign price_min = product.price_min
   assign price_max = product.price_max
-  assign available = target.available | default: false
+
   assign money_price = price | money
   assign money_price_min = price_min | money
   assign money_price_max = price_max | money
+
   if settings.currency_code_enabled
     assign money_price = price | money_with_currency
     assign money_price_min = price_min | money_with_currency
     assign money_price_max = price_max | money_with_currency
   endif
+
   if target == product and product.price_varies
     assign money_price = 'products.product.price.from_price_html' | t: price: money_price
   endif
+
+  # IQ Black Friday 2026 - temporary display only; expires 29 Nov 23:59 CET.
+  assign bf_active = false
+  assign bf_eligible = false
+  assign bf_percent = 0
+  assign bf_fixed = 0
+  assign bf_multiplier = 100
+  assign bf_price = price
+  assign bf_original_price = price
+  assign bf_total_saving = 0
+  assign bf_now = 'now' | date: '%s' | plus: 0
+  assign bf_start = '2026-11-27 00:00:00 +0100' | date: '%s' | plus: 0
+  assign bf_end = '2026-11-29 23:59:00 +0100' | date: '%s' | plus: 0
+  assign bf_product_id = product.id | append: ''
+  assign bf_15_ids = '10709812674824,10709844459784,10709813231880,10709812936968,10709813068040,10709813461256,10709813788936,10709813821704,10709814739208,10709820702984,10709844689160,10709845180680,10709845377288,10709845508360,10709846229256,12351067619592,12352733151496' | split: ','
+  assign bf_5_ids = '12410635747592,12410635845896,12411547025672' | split: ','
+  assign bf_allround_ids = '10709816672520,10709817131272' | split: ','
+
+  if bf_now >= bf_start and bf_now < bf_end
+    assign bf_active = true
+  endif
+
+  if bf_active and available and product != blank
+    unless customer.b2b?
+      if bf_5_ids contains bf_product_id
+        assign bf_percent = 5
+      elsif bf_15_ids contains bf_product_id
+        assign bf_percent = 15
+      elsif bf_allround_ids contains bf_product_id
+        if localization.country.iso_code == 'DE' and cart.currency.iso_code == 'EUR' and price == 12790 and compare_at_price == 15990
+          assign bf_fixed = 797
+        endif
+      endif
+    endunless
+  endif
+
+  if bf_percent > 0
+    assign bf_eligible = true
+    assign bf_multiplier = 100 | minus: bf_percent
+    assign bf_price = price | times: bf_multiplier | divided_by: 100.0 | round
+  elsif bf_fixed > 0
+    assign bf_eligible = true
+    assign bf_price = price | minus: bf_fixed
+  endif
+
+  if bf_eligible
+    if compare_at_price > price and target.compare_at_price_varies != true and product.price_varies != true
+      assign bf_original_price = compare_at_price
+    elsif bf_fixed > 0
+      assign bf_original_price = compare_at_price
+    endif
+    if bf_original_price > 0
+      assign bf_total_saving = bf_original_price | minus: bf_price | times: 100.0 | divided_by: bf_original_price | round
+    endif
+  endif
 -%}
+
 <div
   class="
     f-price
@@ -47,17 +107,24 @@
     {%- if compare_at_price > price and product.quantity_price_breaks_configured? != true %} f-price--on-sale {% endif -%}
     {%- if target.price_varies == false and target.compare_at_price_varies %} f-price--no-compare{% endif -%}
     {%- if compare_at_price > price and product.quantity_price_breaks_configured? %} volume-pricing--sale-badge{% endif -%}
+    {%- if bf_eligible %} iq-bf-active iq-bf-saving-{{ bf_total_saving }}{% endif -%}
   "
 >
+
   {%- comment -%}
-    Explanation of description list:
-      - div.price__regular: Displayed when there are no variants on sale
-      - div.price__sale: Displayed when a variant is a sale
+    Original regular price
   {%- endcomment -%}
+
   <div class="f-price__regular{% if price_regular_class %} {{ price_regular_class }}{% endif %}">
+
     {%- if product.quantity_price_breaks_configured? -%}
+
       {%- unless product.price_varies == false and product.compare_at_price_varies == true %}
-        <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+
+        <span class="visually-hidden visually-hidden--inline">
+          {{ 'products.product.price.regular_price' | t }}
+        </span>
+
         <span class="f-price-item f-price-item--regular">
           <s>
             {% if settings.currency_code_enabled %}
@@ -67,25 +134,51 @@
             {% endif %}
           </s>
         </span>
+
       {%- endunless -%}
-      <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+
+      <span class="visually-hidden visually-hidden--inline">
+        {{ 'products.product.price.regular_price' | t }}
+      </span>
+
       <span class="f-price-item f-price-item--regular">
         {{- 'products.product.volume_pricing.price_range' | t: minimum: money_price_min, maximum: money_price_max -}}
       </span>
+
     {%- else -%}
-      <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+
+      <span class="visually-hidden visually-hidden--inline">
+        {{ 'products.product.price.regular_price' | t }}
+      </span>
+
       <span class="f-price-item f-price-item--regular">
         {{ money_price }}
       </span>
+
     {%- endif -%}
+
   </div>
+
+  {%- comment -%}
+    Original sale price
+  {%- endcomment -%}
+
   <div class="f-price__sale{% if price_sale_class %} {{ price_sale_class }}{% endif %}">
-    <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.sale_price' | t }}</span>
+
+    <span class="visually-hidden visually-hidden--inline">
+      {{ 'products.product.price.sale_price' | t }}
+    </span>
+
     <span class="f-price-item f-price-item--sale">
       {{ money_price }}
     </span>
+
     {%- unless target.price_varies == false and target.compare_at_price_varies %}
-      <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
+
+      <span class="visually-hidden visually-hidden--inline">
+        {{ 'products.product.price.regular_price' | t }}
+      </span>
+
       <span class="f-price-item f-price-item--regular">
         <s>
           {% if settings.currency_code_enabled %}
@@ -95,60 +188,328 @@
           {% endif %}
         </s>
       </span>
+
     {%- endunless -%}
+
   </div>
-  <div class="f-price__unit-wrapper{% if selected_variant.unit_price_measurement == nil %} hidden{% endif %}">
-    <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
-    <div class="f-price__unit">
-      {%- capture unit_price_separator -%}
-        <span aria-hidden="true">/</span><span class="visually-hidden">{{ 'accessibility.unit_price_separator' | t }}&nbsp;</span>
-      {%- endcapture -%}
-      {%- capture unit_price_base_unit -%}
-        <span data-unit-price-base-unit>
-            {%- if selected_variant.unit_price_measurement -%}
-              {%- if selected_variant.unit_price_measurement.reference_value != 1 -%}
-                {{- selected_variant.unit_price_measurement.reference_value -}}
-              {%- endif -%}
-              {{ selected_variant.unit_price_measurement.reference_unit }}
-            {%- endif -%}
+
+  {%- comment -%}
+    ==========================================
+    IQ BLACK FRIDAY 2026
+    Temporary prices and discount badges
+    ==========================================
+  {%- endcomment -%}
+
+  {%- if bf_eligible -%}
+
+    <style>
+
+      /* Hide original theme price blocks */
+
+      .f-price.iq-bf-active > .f-price__regular,
+      .f-price.iq-bf-active > .f-price__sale {
+        display: none !important;
+      }
+
+      /* Black Friday price container */
+
+      .iq-bf-price {
+        width: 100%;
+        font-weight: 700;
+      }
+
+      .iq-bf-price-row {
+        display: inline-flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      /* Discounted price */
+
+      .iq-bf-discounted-price {
+        color: #A51D1B;
+        font-weight: 700;
+      }
+
+      /* Original price */
+
+      .iq-bf-original-price {
+        color: #777;
+        text-decoration: line-through;
+        font-weight: 400;
+        font-size: 0.9em;
+      }
+
+      /* Product detail savings badge */
+
+      .iq-bf-detail-badge {
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      /* Hide detail badge on collection cards */
+
+      .product-card .iq-bf-detail-badge {
+        display: none !important;
+      }
+
+      /* Hide duplicate sale badges inside price */
+
+      .f-price.iq-bf-active
+      > .f-price__badges
+      .f-price__badge-sale {
+        display: none !important;
+      }
+
+      /* Product card image positioning */
+
+      .product-card:has(.iq-bf-price)
+      .product-card__image-wrapper {
+        position: relative;
+      }
+
+      /* Hide old sale badge on eligible cards */
+
+      .product-card:has(.iq-bf-price)
+      .product-card__badge .f-badge--sale {
+        display: none !important;
+      }
+
+      /* Black Friday image badge */
+
+      .product-card:has(.iq-bf-price)
+      .product-card__image-wrapper::after {
+        content: var(--iq-bf-badge);
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 10;
+        background: #f4a0a0;
+        color: #000;
+        padding: 4px 10px;
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.3;
+        pointer-events: none;
+      }
+
+      .product-card:has(.iq-bf-saving-{{ bf_total_saving }}) {
+        --iq-bf-badge: "-{{ bf_total_saving }}%";
+      }
+
+      /* Mobile adjustments */
+
+      @media screen and (max-width: 767px) {
+
+        .product-card:has(.iq-bf-price)
+        .product-card__image-wrapper::after {
+          top: 8px;
+          left: 8px;
+          font-size: 12px;
+          padding: 4px 8px;
+        }
+
+        .iq-bf-price-row {
+          gap: 5px;
+        }
+
+      }
+
+      /* Hide the native detail sale badge only while a promotional
+         detail badge is present. Leave product cards and sold-out badges alone. */
+      {% if request.page_type == 'product' and use_variant %}
+        body:has(.iq-bf-detail-badge:not(.product-card *))
+        .f-badge--sale:not(.iq-bf-detail-badge *, .product-card *) {
+          display: none !important;
+        }
+      {% endif %}
+
+    </style>
+
+    <div class="iq-bf-price">
+
+      {% if request.page_type == 'product' and use_variant %}
+
+        <div class="iq-bf-detail-badge">
+
+          <span class="f-badge f-badge--sale">
+
+            {% if request.locale.iso_code == 'de' %}
+              Spare {{ bf_total_saving }}%
+            {% else %}
+              Save {{ bf_total_saving }}%
+            {% endif %}
+
           </span>
+
+        </div>
+
+      {% endif %}
+
+      <div class="iq-bf-price-row">
+
+        <span class="iq-bf-discounted-price">
+
+          {% if product.price_varies and use_variant != true %}
+
+            {% if request.locale.iso_code == 'de' %}
+              Ab
+            {% else %}
+              From
+            {% endif %}
+
+          {% endif %}
+
+          {% if settings.currency_code_enabled %}
+            {{ bf_price | money_with_currency }}
+          {% else %}
+            {{ bf_price | money }}
+          {% endif %}
+
+        </span>
+
+        <span class="iq-bf-original-price">
+
+          {% if settings.currency_code_enabled %}
+            {{ bf_original_price | money_with_currency }}
+          {% else %}
+            {{ bf_original_price | money }}
+          {% endif %}
+
+        </span>
+
+      </div>
+
+    </div>
+
+  {%- endif -%}
+
+  {%- comment -%}
+    END IQ BLACK FRIDAY 2026
+  {%- endcomment -%}
+
+  <div class="f-price__unit-wrapper{% if selected_variant.unit_price_measurement == nil %} hidden{% endif %}">
+
+    <span class="visually-hidden">
+      {{ 'products.product.price.unit_price' | t }}
+    </span>
+
+    <div class="f-price__unit">
+
+      {%- capture unit_price_separator -%}
+
+        <span aria-hidden="true">/</span>
+
+        <span class="visually-hidden">
+          {{ 'accessibility.unit_price_separator' | t }}&nbsp;
+        </span>
+
       {%- endcapture -%}
-      <span data-unit-price>{{ selected_variant.unit_price | money }}</span>
+
+      {%- capture unit_price_base_unit -%}
+
+        <span data-unit-price-base-unit>
+
+          {%- if selected_variant.unit_price_measurement -%}
+
+            {%- if selected_variant.unit_price_measurement.reference_value != 1 -%}
+
+              {{- selected_variant.unit_price_measurement.reference_value -}}
+
+            {%- endif -%}
+
+            {{ selected_variant.unit_price_measurement.reference_unit }}
+
+          {%- endif -%}
+
+        </span>
+
+      {%- endcapture -%}
+
+      <span data-unit-price>
+        {%- if bf_eligible and selected_variant.unit_price != nil -%}
+          {%- assign bf_unit_price = selected_variant.unit_price | times: bf_multiplier | divided_by: 100.0 | round -%}
+          {%- if selected_variant.price == price and selected_variant.unit_price_measurement.quantity_value > 0 and selected_variant.unit_price_measurement.quantity_unit == selected_variant.unit_price_measurement.reference_unit -%}
+            {%- assign bf_unit_price = bf_price | times: selected_variant.unit_price_measurement.reference_value | divided_by: selected_variant.unit_price_measurement.quantity_value | round -%}
+          {%- endif -%}
+          {{ bf_unit_price | money }}
+        {%- else -%}
+          {{ selected_variant.unit_price | money }}
+        {%- endif -%}
+      </span>
+
       {{- unit_price_separator -}}
       {{- unit_price_base_unit -}}
+
     </div>
+
   </div>
 
   {% if show_sale_badge or show_soldout_badge %}
+
     <div class="f-price__badges">
+
       {% if show_sale_badge %}
-        {% liquid
-          assign sale_badge = ''
-          assign amount = 0
-          case sale_badge_type
-            when 'percentage'
-              if compare_at_price > price
-                assign amount = compare_at_price | minus: price | times: 100 | divided_by: compare_at_price | append: '%'
-              endif
-              assign sale_badge = 'products.product.price.save_price_html' | t: amount: amount
-            when 'fixed_amount'
-              if compare_at_price > price
-                assign amount = compare_at_price | minus: price | money
-              endif
-              assign sale_badge = 'products.product.price.save_price_html' | t: amount: amount
-            else
-              assign sale_badge = 'products.product.on_sale' | t
-          endcase
-        %}
-        <div class="f-price__badge-sale" data-type="{{ sale_badge_type }}">
-          <span class="f-badge f-badge--sale">{{ sale_badge }}</span>
-        </div>
+
+        {% unless bf_eligible %}
+
+          {% liquid
+            assign sale_badge = ''
+            assign amount = 0
+
+            case sale_badge_type
+
+              when 'percentage'
+
+                if compare_at_price > price
+                  assign amount = compare_at_price | minus: price | times: 100 | divided_by: compare_at_price | append: '%'
+                endif
+
+                assign sale_badge = 'products.product.price.save_price_html' | t: amount: amount
+
+              when 'fixed_amount'
+
+                if compare_at_price > price
+                  assign amount = compare_at_price | minus: price | money
+                endif
+
+                assign sale_badge = 'products.product.price.save_price_html' | t: amount: amount
+
+              else
+
+                assign sale_badge = 'products.product.on_sale' | t
+
+            endcase
+          %}
+
+          <div class="f-price__badge-sale" data-type="{{ sale_badge_type }}">
+
+            <span class="f-badge f-badge--sale">
+              {{ sale_badge }}
+            </span>
+
+          </div>
+
+        {% endunless %}
+
       {% endif %}
+
       {% if show_soldout_badge %}
+
         <div class="f-price__badge-sold-out">
-          <span class="f-badge f-badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+
+          <span class="f-badge f-badge--soldout">
+            {{ 'products.product.sold_out' | t }}
+          </span>
+
         </div>
+
       {% endif %}
+
     </div>
+
   {% endif %}
+
 </div>

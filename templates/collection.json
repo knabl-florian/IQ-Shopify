@@ -16,6 +16,8 @@
         "only_collection": "hundesport-jacken-herren",
         "require_collection": true,
         "desktop_image": "shopify://shop_images/jacken-herren-desktop.jpg",
+        "mobile_image": "shopify://shop_images/iq-mobil-herrenjacken-1600x1200-20261104.jpg",
+        "mobile_layout": "below",
         "text_tone": "light",
         "accent_style": "text",
         "overlay_desktop": 35,
@@ -42,8 +44,9 @@
         "button_de": "",
         "button_en": "",
         "button_url": "",
-        "mobile_layout": "below",
-        "mobile_image": "shopify://shop_images/iq-mobil-herrenjacken-1600x1200-20261104.jpg"
+        "mobile_crop_4_3": false,
+        "mobile_focus_x": 50,
+        "desktop_uncropped": false
       }
     },
     "iq_damen_hero": {
@@ -57,6 +60,7 @@
         "require_collection": true,
         "desktop_image": "shopify://shop_images/iq-jacken-hero-desktop.webp",
         "mobile_image": "shopify://shop_images/iq-mobil-jacken-damen-1600x1200-20261104.jpg",
+        "mobile_layout": "below",
         "text_tone": "light",
         "accent_style": "brand",
         "overlay_desktop": 0,
@@ -83,7 +87,9 @@
         "button_de": "Jacken vergleichen",
         "button_en": "Compare jackets",
         "button_url": "#iq-jacken-vergleich",
-        "mobile_layout": "below"
+        "mobile_crop_4_3": false,
+        "mobile_focus_x": 50,
+        "desktop_uncropped": false
       }
     },
     "iq_collection_hero_JeepWE": {
@@ -94,6 +100,7 @@
         "require_collection": true,
         "desktop_image": "shopify://shop_images/gutschein_banner_desktop_1920x600_ebf73779-891b-47bf-a270-19faf4c62f6e.jpg",
         "mobile_image": "shopify://shop_images/iq-gutscheine-geschenk-mobile-16x9-20261105.png",
+        "mobile_layout": "below",
         "text_tone": "dark",
         "accent_style": "brand",
         "overlay_desktop": 0,
@@ -120,7 +127,9 @@
         "button_de": "",
         "button_en": "",
         "button_url": "",
-        "mobile_layout": "below"
+        "mobile_crop_4_3": false,
+        "mobile_focus_x": 50,
+        "desktop_uncropped": false
       }
     },
     "iq_collection_hero_pQ6Nc6": {
@@ -131,6 +140,7 @@
         "require_collection": true,
         "desktop_image": "shopify://shop_images/Welpe_Pure_bites_mini-1920-600.jpg",
         "mobile_image": "shopify://shop_images/iq-mobil-trainingsfutter-1600x1200-20261104.jpg",
+        "mobile_layout": "below",
         "text_tone": "dark",
         "accent_style": "brand",
         "overlay_desktop": 0,
@@ -140,14 +150,14 @@
         "focus_y": 55,
         "title_de": "Hundefutter &",
         "accent_de": "Trainingssnacks.",
-        "description_de": "Hochwertige Fleischsnacks fürs Training. Kausnacks fürs Runterkommen. Kynovital für die tägliche Ernährung aktiver Hunde.",
-        "mobile_description_de": "Belohnen, kauen, gut versorgen: Fleischsnacks, Kausnacks und Kynovital.",
+        "description_de": "Farrado für die tägliche Fütterung. Kynovital und Fleischsnacks für Dein Training.",
+        "mobile_description_de": "Farrado für die tägliche Fütterung. Kynovital und Fleischsnacks für Dein Training.",
         "label_de": "Für aktive Hunde & Sporthunde",
         "alt_de": "Schäferhundwelpe mit einer Packung IQ Pure Bites auf einer Wiese.",
         "title_en": "Dog food &",
         "accent_en": "training treats.",
-        "description_en": "Quality meat treats for training. Chews for winding down. Kynovital for active dogs’ everyday nutrition.",
-        "mobile_description_en": "Reward, chew, nourish: meat treats, chews and Kynovital.",
+        "description_en": "Farrado for daily feeding. Kynovital and meat treats for your training.",
+        "mobile_description_en": "Farrado for daily feeding. Kynovital and meat treats for your training.",
         "label_en": "For active dogs & sport dogs",
         "alt_en": "German Shepherd puppy with a bag of IQ Pure Bites on a meadow.",
         "mobile_position": "bottom",
@@ -157,14 +167,16 @@
         "button_de": "",
         "button_en": "",
         "button_url": "",
-        "mobile_layout": "below"
+        "mobile_crop_4_3": false,
+        "mobile_focus_x": 50,
+        "desktop_uncropped": false
       }
     },
     "iq_collection_hero_Vc6pjz": {
       "type": "iq-collection-hero",
       "custom_css": [
-        "@media (min-width: 750px) {.iqcb__label,.iqcb__description {color: #ffffff; text-shadow: 0 2px 6px rgba(23, 23, 23, 0.55);}}",
-        "@media (min-width: 750px) {.iqcb__title,.iqcb__title * {color: #ffffff !important; text-shadow: 0 2px 6px rgba(23, 23, 23, 0.55);}}",
+        "@media (min-width: 750px) {.iqcb__label, .iqcb__description {color: #ffffff; text-shadow: 0 2px 6px rgba(23, 23, 23, 0.55); }}",
+        "@media (min-width: 750px) {.iqcb__title, .iqcb__title * {color: #ffffff !important; text-shadow: 0 2px 6px rgba(23, 23, 23, 0.55); }}",
         "@media (min-width: 750px) {.iqcb__title {font-size: clamp(21px, 2.88cqw, 51px) !important; }}"
       ],
       "name": "Trainingszubehör",
@@ -173,6 +185,7 @@
         "require_collection": true,
         "desktop_image": "shopify://shop_images/wurfversteck-1920x600.jpg",
         "mobile_image": "shopify://shop_images/iq-mobil-trainingszubehoer-1600x1200-20261104.jpg",
+        "mobile_layout": "below",
         "text_tone": "light",
         "accent_style": "brand",
         "overlay_desktop": 0,
@@ -199,7 +212,9 @@
         "button_de": "",
         "button_en": "",
         "button_url": "",
-        "mobile_layout": "below"
+        "mobile_crop_4_3": false,
+        "mobile_focus_x": 50,
+        "desktop_uncropped": false
       }
     },
     "iq_collection_hero_wA8hfy": {
@@ -214,6 +229,7 @@
         "require_collection": true,
         "desktop_image": "shopify://shop_images/hosedesktop.jpg",
         "mobile_image": "shopify://shop_images/hosemobil.jpg",
+        "mobile_layout": "below",
         "text_tone": "light",
         "accent_style": "brand",
         "overlay_desktop": 0,
@@ -239,7 +255,10 @@
         "heading_tag": "h1",
         "button_de": "Hose entdecken",
         "button_en": "Explore trousers",
-        "button_url": ""
+        "button_url": "",
+        "mobile_crop_4_3": false,
+        "mobile_focus_x": 50,
+        "desktop_uncropped": false
       }
     },
     "iq_hosen_herren": {
@@ -254,6 +273,7 @@
         "require_collection": true,
         "desktop_image": "shopify://shop_images/hosedesktop.jpg",
         "mobile_image": "shopify://shop_images/hosemobil.jpg",
+        "mobile_layout": "below",
         "text_tone": "light",
         "accent_style": "brand",
         "overlay_desktop": 0,
@@ -279,7 +299,10 @@
         "heading_tag": "h1",
         "button_de": "Hose entdecken",
         "button_en": "Explore trousers",
-        "button_url": ""
+        "button_url": "",
+        "mobile_crop_4_3": false,
+        "mobile_focus_x": 50,
+        "desktop_uncropped": false
       }
     },
     "iq_hosen_main": {
@@ -294,6 +317,7 @@
         "require_collection": true,
         "desktop_image": "shopify://shop_images/hosedesktop.jpg",
         "mobile_image": "shopify://shop_images/hosemobil.jpg",
+        "mobile_layout": "below",
         "text_tone": "light",
         "accent_style": "brand",
         "overlay_desktop": 0,
@@ -319,14 +343,17 @@
         "heading_tag": "h1",
         "button_de": "Hose entdecken",
         "button_en": "Explore trousers",
-        "button_url": ""
+        "button_url": "",
+        "mobile_crop_4_3": false,
+        "mobile_focus_x": 50,
+        "desktop_uncropped": false
       }
     },
     "iq_collection_hero_Jm6jqA": {
       "type": "iq-collection-hero",
       "custom_css": [
-        "@media (min-width: 750px) {.iqcb__title,.iqcb__title * {color: #ffffff !important; text-shadow: 0 2px 6px rgba(23, 23, 23, 0.55);}}",
-        "@media (min-width: 750px) {.iqcb__label,.iqcb__description {color: #ffffff; text-shadow: 0 2px 6px rgba(23, 23, 23, 0.55);}}"
+        "@media (min-width: 750px) {.iqcb__title, .iqcb__title * {color: #ffffff !important; text-shadow: 0 2px 6px rgba(23, 23, 23, 0.55); }}",
+        "@media (min-width: 750px) {.iqcb__label, .iqcb__description {color: #ffffff; text-shadow: 0 2px 6px rgba(23, 23, 23, 0.55); }}"
       ],
       "name": "IQ Collection Banner",
       "settings": {
@@ -334,6 +361,7 @@
         "require_collection": true,
         "desktop_image": "shopify://shop_images/thermo-muetze-1920x600.jpg",
         "mobile_image": "shopify://shop_images/iq-mobil-accessoires-1600x1200-20261104.jpg",
+        "mobile_layout": "below",
         "text_tone": "light",
         "accent_style": "brand",
         "overlay_desktop": 0,
@@ -360,7 +388,9 @@
         "button_de": "",
         "button_en": "",
         "button_url": "",
-        "mobile_layout": "below"
+        "mobile_crop_4_3": false,
+        "mobile_focus_x": 50,
+        "desktop_uncropped": false
       }
     },
     "iq_collection_navigation_WCq9Pa": {
@@ -436,6 +466,7 @@
         "require_collection": true,
         "desktop_image": "shopify://shop_images/spielzeug-desktop.jpg",
         "mobile_image": "shopify://shop_images/iq-mobil-spielzeug-1600x1200-20261104.jpg",
+        "mobile_layout": "below",
         "text_tone": "light",
         "accent_style": "text",
         "overlay_desktop": 35,
@@ -462,7 +493,9 @@
         "button_de": "",
         "button_en": "",
         "button_url": "",
-        "mobile_layout": "below"
+        "mobile_crop_4_3": false,
+        "mobile_focus_x": 50,
+        "desktop_uncropped": false
       }
     },
     "iq_collection_hero_V8rGVC": {
@@ -473,6 +506,7 @@
         "require_collection": true,
         "desktop_image": "shopify://shop_images/buecher-desktop.jpg",
         "mobile_image": "shopify://shop_images/iq-mobil-buecher-1600x1200-20261104.jpg",
+        "mobile_layout": "below",
         "text_tone": "light",
         "accent_style": "text",
         "overlay_desktop": 0,
@@ -499,7 +533,9 @@
         "button_de": "",
         "button_en": "",
         "button_url": "",
-        "mobile_layout": "below"
+        "mobile_crop_4_3": false,
+        "mobile_focus_x": 50,
+        "desktop_uncropped": false
       }
     },
     "banner": {
@@ -565,12 +601,108 @@
         "text_alignment": "center"
       }
     },
+    "iq_food_details": {
+      "type": "iq-collection-story",
+      "blocks": {
+        "feature_qBRHz4": {
+          "type": "feature",
+          "name": "Farrado",
+          "settings": {
+            "layout": "split",
+            "compact_banner": false,
+            "image": "shopify://shop_images/Trockenfutter-Pferd-Farrado12kg.jpg",
+            "mobile_image": "shopify://shop_images/Trockenfutter-Pferd-Farrado12kg.jpg",
+            "position": "left",
+            "tone": "light",
+            "mobile_position": "bottom",
+            "reverse": false,
+            "focal_x": 50,
+            "focal_y": 50,
+            "eyebrow_de": "WARUM WIR FARRADO FÜTTERN",
+            "heading_de": "„Nach langer Suche haben wir mit Farrado ein Futter gefunden, das alle vier unserer Hunde gut vertragen.“",
+            "body_de": "<p>Patricia, IQ Dogsport<br/><br/>Seit einem Magen-Darm-Infekt im Alter von drei Jahren verträgt Cafka viele Futtersorten nicht mehr. Die Suche nach einem passenden Futter war lang. Deshalb war ich froh, dass es mit Farrado geklappt hat.<br/><br/>Lucan und Cafka bekommen Farrado Sensitive Pferd. So verwechsele ich ihr Futter nicht. Auch unser Senior Conan verträgt Pferd am besten. Morpheus bekommt Sensitive Büffel und gelegentlich SportCrock Performance.<br/><br/>Für uns passen Zusammensetzung und der Preis. Wir kennen die Familie hinter Farrado persönlich – sie hält selbst Schäferhunde.<br/><br/>Wir stehen selbst hinter Farrado und möchten unsere Erfahrung mit Dir teilen. Gute Verträglichkeit bei unseren Hunden ist allerdings keine Garantie für jeden Hund.</p>",
+            "alt_de": "Farrado Sensitive Pferd Trockenfutter, 12-kg-Sack",
+            "link_label_de": "Farrado Sensitive Pferd ansehen",
+            "eyebrow_en": "WHY WE FEED FARRADO",
+            "heading_en": "“After a long search, we found a food that all four of our dogs tolerate well: Farrado.”",
+            "body_en": "<p>Patricia, IQ Dogsport<br/><br/>Since a gastrointestinal infection at the age of three, Cafka has struggled to tolerate many foods. Finding a suitable diet took a long time. That is why I was especially pleased when Farrado worked for him.<br/><br/>Lucan and Cafka both eat Farrado Sensitive Horse. This means we cannot mix up their food at mealtimes – something that matters particularly to me because of Cafka’s intolerance. Our senior dog Conan also does best on horse. Morpheus eats Sensitive Buffalo and occasionally SportCrock Performance.<br/><br/>All four tolerate their food well. We are also happy with the ingredients and the price. We personally know the family behind Farrado, who have German Shepherds themselves.<br/><br/>That is why we added Farrado to our range: we use it ourselves and want to share our experience with you. What works well for our dogs is not a guarantee for every dog.</p>",
+            "alt_en": "Farrado Sensitive Horse dry dog food, 12 kg bag",
+            "link_label_en": "View Farrado Sensitive Horse",
+            "product": "",
+            "url": ""
+          }
+        },
+        "sticks": {
+          "type": "feature",
+          "disabled": true,
+          "settings": {
+            "layout": "split",
+            "compact_banner": false,
+            "image": "shopify://shop_images/iq-sticks-pferd-10cm.jpg",
+            "position": "left",
+            "tone": "light",
+            "mobile_position": "bottom",
+            "reverse": false,
+            "focal_x": 50,
+            "focal_y": 50,
+            "eyebrow_de": "",
+            "heading_de": "Für die Fährte. Für zwischendurch.",
+            "body_de": "<p>Die IQ Sticks Pferd enthalten 71 % Pferd. Ihre feste Konsistenz lässt sich portionieren – für die Fährtenarbeit oder als vorbereitete Belohnung aus der IQ Balltasche.</p>",
+            "alt_de": "Für die Fährte. Für zwischendurch.",
+            "link_label_de": "Produkt ansehen",
+            "eyebrow_en": "",
+            "heading_en": "For tracking. For everyday rewards.",
+            "body_en": "<p>IQ horse sticks contain 71% horse. Their firm texture can be portioned for tracking or prepared as rewards in the IQ ball pocket.</p>",
+            "alt_en": "For tracking. For everyday rewards.",
+            "link_label_en": "View product",
+            "product": "iq-sticks-pferd",
+            "url": ""
+          }
+        },
+        "athletics": {
+          "type": "feature",
+          "disabled": true,
+          "settings": {
+            "layout": "split",
+            "compact_banner": false,
+            "image": "shopify://shop_images/Kynovital-Grainfree-Adult.png",
+            "position": "left",
+            "tone": "light",
+            "mobile_position": "bottom",
+            "reverse": true,
+            "focal_x": 50,
+            "focal_y": 50,
+            "eyebrow_de": "WARUM WIR KYNOVITAL NUTZEN",
+            "heading_de": "„Wir nutzen Kynovital im Training: große Kroketten, die sich einzeln greifen lassen und die unsere Hunde gern nehmen.“",
+            "body_de": "<p>Patricia, IQ Dogsport<br/><br/>Wir verwenden Kynovital als Belohnung im Training, .</p>",
+            "alt_de": "Kynovital Adult Athletics 28/20, Verpackung",
+            "link_label_de": "Kynovital Adult Athletics ansehen",
+            "eyebrow_en": "WHY WE USE KYNOVITAL",
+            "heading_en": "“We use Kynovital for training: large pieces of kibble that are easy to pick up individually and that our dogs enjoy.”",
+            "body_en": "<p>Patricia, IQ Dogsport<br/><br/>We use Kynovital as a training reward, rather than as our dogs’ daily main meal. See the product page for ingredients and feeding guidance.</p>",
+            "alt_en": "Kynovital Adult Athletics 28/20, packaging",
+            "link_label_en": "View Kynovital Adult Athletics",
+            "product": "kynovital-adult-athletics-28-20",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_qBRHz4",
+        "sticks",
+        "athletics"
+      ],
+      "settings": {
+        "only_collection": "trainingsfutter-supplemente"
+      }
+    },
     "product-grid": {
       "type": "main-collection-product-grid-magazine",
       "blocks": {
         "iq_training_video": {
           "type": "iq_responsive_video",
           "settings": {
+            "show_video_label": true,
             "only_collection": "hundesport-trainingszubehoer",
             "video_desktop_de": "shopify://files/videos/iq-performance-pro-desktop-de.mp4",
             "video_mobile_de": "shopify://files/videos/iq-performance-pro-desktop-de.mp4",
@@ -593,30 +725,32 @@
             "position": 4,
             "eyebrow_de": "IQ PERFORMANCE PRO · HETZGESCHIRR",
             "eyebrow_en": "IQ PERFORMANCE PRO · PROTECTION HARNESS",
-            "mobile_ratio": "landscape",
-            "show_video_label": true
+            "mobile_ratio": "landscape"
           }
         },
         "iq_food_reward": {
           "type": "iq_product_feature",
+          "name": "Minis und Sticks",
           "settings": {
+            "second_alt_de": "",
+            "second_alt_en": "",
+            "compact_guide": true,
             "only_collection": "trainingsfutter-supplemente",
             "after_product": "iq-sticks-ente",
-            "image": "",
-            "copy_left": false,
             "detail_crop": false,
-            "compact_guide": true,
-            "photo_square": false,
+            "product": "",
+            "copy_left": false,
+            "eyebrow_de": "BELOHNUNG AUSWÄHLEN",
             "heading_de": "Minis oder Sticks?",
             "body_de": "<p><strong>Minis für schnelle Wiederholungen:</strong> Kleine, fertig portionierte Lungenhappen für Markertraining und Unterordnung. <a href=\"/products/iq-pure-bites-rinderlunge-trainingshappen-mini\">Rinderlunge Mini</a> · <a href=\"/products/iq-pure-bites-pferdelunge-mini\">Pferdelunge Mini</a></p><p><strong>Sticks für die Fährte:</strong> Fest genug zum Einstecken in den Boden; klein geschnitten auch für die IQ Balltasche. <a href=\"/products/iq-sticks-pferd\">Pferd</a> · <a href=\"/products/iq-sticks-ente\">Ente</a></p>",
+            "link_label_de": "",
+            "alt_de": "",
+            "eyebrow_en": "CHOOSE YOUR REWARD",
             "heading_en": "Minis or Sticks?",
             "body_en": "<p><strong>Minis for quick repetitions:</strong> Small, ready-portioned lung treats for marker training and obedience. <a href=\"/en/products/iq-pure-bites-rinderlunge-trainingshappen-mini\">Beef Lung Mini</a> · <a href=\"/en/products/iq-pure-bites-pferdelunge-mini\">Horse Lung Mini</a></p><p><strong>Sticks for tracking:</strong> Firm enough to press into the ground; cut into small pieces, they also work in the IQ Ball Pocket. <a href=\"/en/products/iq-sticks-pferd\">Horse</a> · <a href=\"/en/products/iq-sticks-ente\">Duck</a></p>",
-            "eyebrow_de": "BELOHNUNG AUSWÄHLEN",
-            "eyebrow_en": "CHOOSE YOUR REWARD",
-            "alt_de": "",
+            "link_label_en": "",
             "alt_en": "",
-            "link_label_de": "",
-            "link_label_en": ""
+            "photo_square": false
           }
         },
         "iq_damen_training": {
@@ -674,6 +808,7 @@
           "type": "iq_responsive_video",
           "name": "Magnetizer – Originalvideo",
           "settings": {
+            "show_video_label": false,
             "only_collection": "hundesport-trainingszubehoer",
             "video_desktop_de": "shopify://files/videos/iq-magnetizer-original-1080.mp4",
             "video_mobile_de": "shopify://files/videos/iq-magnetizer-original-1080.mp4",
@@ -703,6 +838,9 @@
           "type": "iq_product_feature",
           "name": "Gegenstandstrainer – kompakt",
           "settings": {
+            "second_alt_de": "",
+            "second_alt_en": "",
+            "compact_guide": false,
             "only_collection": "hundesport-trainingszubehoer",
             "after_product": "iq-dogsport-fahrtentafel",
             "image": "shopify://shop_images/iq-faehrte-welpe-mobile-1200x1200.jpg",
@@ -726,7 +864,11 @@
         "iq_training_belt": {
           "type": "iq_product_feature",
           "name": "Multifunktionsgürtel – Action",
+          "disabled": true,
           "settings": {
+            "second_alt_de": "",
+            "second_alt_en": "",
+            "compact_guide": false,
             "only_collection": "hundesport-trainingszubehoer",
             "after_product": "iq-multifunktionsgurtel",
             "image": "shopify://shop_images/multifunktionsguertel-florian-conan-1000x1000.jpg",
@@ -744,8 +886,7 @@
             "link_label_en": "Discover the belt",
             "alt_en": "Florian wearing the IQ Multifunction Belt while training with Conan",
             "photo_square": true
-          },
-          "disabled": true
+          }
         },
         "iq_damen_mfj": {
           "type": "iq_release_9",
@@ -799,6 +940,7 @@
           "name": "Balltasche – Originalvideo",
           "disabled": true,
           "settings": {
+            "show_video_label": false,
             "only_collection": "hundesport-trainingszubehoer",
             "video_desktop_de": "shopify://files/videos/iq-magnet-bag-original-1080.mp4",
             "video_mobile_de": "shopify://files/videos/iq-magnet-bag-original-1080.mp4",
@@ -937,6 +1079,10 @@
         "iq_thermo_beanie_video": {
           "type": "iq_product_film",
           "settings": {
+            "after_products": [],
+            "after_product": "",
+            "position": 4,
+            "button_color": "dark",
             "only_collection": "hundesport-zubehoer-damen",
             "video": "shopify://files/videos/iq-thermo-beanie-ohne-capcut-20261108.mp4",
             "poster": "shopify://shop_images/iq-thermo-beanie-film-poster-20261108.jpg",
@@ -946,9 +1092,7 @@
             "body_de": "<p>Vollständig mit weichem Fleece gefüttert. Schau Dir die Thermo Beanie getragen an – für kalte Tage auf dem Hundeplatz und unterwegs mit Deinem Hund.</p>",
             "body_en": "<p>Fully lined with soft fleece. See the Thermo Beanie being worn – for cold days on the training field and out with Your dog.</p>",
             "button_de": "Thermo Beanie entdecken",
-            "button_en": "Discover the Thermo Beanie",
-            "position": 4,
-            "after_product": ""
+            "button_en": "Discover the Thermo Beanie"
           }
         }
       },
@@ -980,6 +1124,9 @@
         "#ProductGridWrapper.show-toolbar {margin-block-start: 0 !important; margin-top: 0 !important;}"
       ],
       "settings": {
+        "related_collection_url": "",
+        "related_collection_label_de": "",
+        "related_collection_label_en": "",
         "priority_collection": "neuheiten",
         "compact_filter_bar": true,
         "priority_products": [
@@ -1015,6 +1162,7 @@
         "coat": {
           "type": "model",
           "settings": {
+            "compare_group": "mfj",
             "only_collection": "hundesport-jacken-damen",
             "name_de": "Zip-off-Wintermantel Damen",
             "tab_de": "Zip-off-Wintermantel",
@@ -1037,12 +1185,17 @@
             "secondary_product": "",
             "show_zip_in": false,
             "details_de": "<ul><li>Sehr warm gefüttert</li><li>Langer Mantel oder kurzer Parka: Verlängerung abzippen</li><li>Robuster, kratzfester Stoff aus dem Jagdbereich; verstärkte Nähte an Belastungspunkten</li><li>Herausnehmbare Futtertaschen und separate, fleecegefütterte Handwärmfächer</li><li>XL-Rückentasche mit Reißverschlüssen – von beiden Seiten zugänglich</li><li>MOLLE-Anbindung: kompatibel mit der <a href=\"https://iq-dogsport.de/products/iq-futtertasche-magdock\">IQ MagDock Futtertasche</a> als zusätzlichem Leckerlibeutel – separat erhältlich ab November</li></ul>",
-            "details_en": "<ul><li>Warm padding</li><li>Long coat or shorter parka: unzip the lower extension</li><li>Robust, scratch-resistant fabric from hunting apparel; reinforced stitching at stress points</li><li>Removable treat pockets and separate fleece-lined handwarmer compartments</li><li>XL back pocket with zips – accessible from both sides</li><li>MOLLE attachment: compatible with the <a href=\"https://iq-dogsport.de/en/products/iq-futtertasche-magdock\">IQ MagDock Treat Pouch</a> for extra treat storage – sold separately from November</li></ul>"
+            "details_en": "<ul><li>Warm padding</li><li>Long coat or shorter parka: unzip the lower extension</li><li>Robust, scratch-resistant fabric from hunting apparel; reinforced stitching at stress points</li><li>Removable treat pockets and separate fleece-lined handwarmer compartments</li><li>XL back pocket with zips – accessible from both sides</li><li>MOLLE attachment: compatible with the <a href=\"https://iq-dogsport.de/en/products/iq-futtertasche-magdock\">IQ MagDock Treat Pouch</a> for extra treat storage – sold separately from November</li></ul>",
+            "link_primary_de": "",
+            "link_primary_en": "",
+            "link_secondary_de": "",
+            "link_secondary_en": ""
           }
         },
         "mfj4": {
           "type": "model",
           "settings": {
+            "compare_group": "mfj",
             "only_collection": "hundesport-jacken-damen",
             "name_de": "Multifunktionsjacke 4.0 Damen",
             "tab_de": "Multifunktionsjacke 4.0",
@@ -1065,12 +1218,17 @@
             "secondary_product": "",
             "show_zip_in": false,
             "details_de": "<ul><li>Besonders robustes, kratzfestes Nylon-Taslon; verstärkte Belastungspunkte</li><li>Wasserdicht mit 20.000 mm Wassersäule; wärmer gefüttert als die 3.0</li><li>Herausnehmbare, separat waschbare Futtertaschen – zusätzlich unten mit Druckknopf gesichert</li><li>Drei Magnetfächer innen im Rückenteil, XL-Rückentasche und Fleece-Handwärmfächer</li><li>MOLLE-Loops für die optionale IQ MagDock; Schlaufen für die optionale IQ Modulare Futtertasche</li><li>Wechselbares IQ-Patch am linken Ärmel</li></ul>",
-            "details_en": "<ul><li>Exceptionally tough, scratch-resistant nylon Taslon with reinforced stress points</li><li>Waterproof to 20,000 mm; warmer insulation than the 3.0</li><li>Removable, separately washable treat pockets with an additional press stud at the bottom</li><li>Three internal magnet compartments at the back, an XL rear pocket and fleece-lined hand warmers</li><li>MOLLE loops for the optional IQ MagDock; loops for the optional IQ Modular Treat Pouch</li><li>Interchangeable IQ patch on the left sleeve</li></ul>"
+            "details_en": "<ul><li>Exceptionally tough, scratch-resistant nylon Taslon with reinforced stress points</li><li>Waterproof to 20,000 mm; warmer insulation than the 3.0</li><li>Removable, separately washable treat pockets with an additional press stud at the bottom</li><li>Three internal magnet compartments at the back, an XL rear pocket and fleece-lined hand warmers</li><li>MOLLE loops for the optional IQ MagDock; loops for the optional IQ Modular Treat Pouch</li><li>Interchangeable IQ patch on the left sleeve</li></ul>",
+            "link_primary_de": "",
+            "link_primary_en": "",
+            "link_secondary_de": "",
+            "link_secondary_en": ""
           }
         },
         "mfj": {
           "type": "model",
           "settings": {
+            "compare_group": "mfj",
             "only_collection": "hundesport-jacken-damen",
             "name_de": "Multifunktionsjacke 3.0",
             "tab_de": "Multifunktionsjacke 3.0",
@@ -1093,12 +1251,17 @@
             "secondary_product": "",
             "show_zip_in": false,
             "details_de": "<ul><li>Robustes Nylon Taslon</li><li>Gefüttert und wasserdicht</li><li>Herausnehmbare Futtertaschen, fleecegefütterte Handwärmfächer und große Rückentasche</li><li>Kompatibel mit der <a href=\"https://iq-dogsport.de/products/iq-modulare-futtertasche\">IQ modularen Futtertasche</a> – separat erhältlich</li></ul>",
-            "details_en": "<ul><li>Robust nylon Taslon</li><li>Lined and waterproof</li><li>Removable treat pockets, fleece-lined handwarmer compartments and a large back pocket</li><li>Compatible with the <a href=\"https://iq-dogsport.de/en/products/iq-modulare-futtertasche\">IQ Modular Treat Pouch</a> – sold separately</li></ul>"
+            "details_en": "<ul><li>Robust nylon Taslon</li><li>Lined and waterproof</li><li>Removable treat pockets, fleece-lined handwarmer compartments and a large back pocket</li><li>Compatible with the <a href=\"https://iq-dogsport.de/en/products/iq-modulare-futtertasche\">IQ Modular Treat Pouch</a> – sold separately</li></ul>",
+            "link_primary_de": "",
+            "link_primary_en": "",
+            "link_secondary_de": "",
+            "link_secondary_en": ""
           }
         },
         "training": {
           "type": "model",
           "settings": {
+            "compare_group": "mfj",
             "only_collection": "hundesport-jacken-damen",
             "name_de": "Trainingsjacke 2.0",
             "tab_de": "Trainingsjacke 2.0",
@@ -1122,12 +1285,17 @@
             "secondary_product": "",
             "show_zip_in": false,
             "details_de": "<ul><li>Patentierte Brusttasche: Spielzeug per Zugkordeln auslösen oder von Hand entnehmen</li><li>Kompatibel mit der optionalen IQ Magnettasche für verdeckte Belohnung beim Fußlaufen – auch beim schrittweisen Abbau sichtbaren Spielzeugs in der Prüfungsvorbereitung</li><li>Herausnehmbare Futtertaschen und große Rückentasche</li><li>Ungefüttert, mit 20.000 mm Wassersäule und versiegelten Nähten</li><li>Mehr Wärme mit der optionalen Zip-In Shell</li><li>Kompatibel mit der optionalen IQ Modularen Futtertasche</li></ul><p><a href=\"/products/iq-zip-in-shell-damen\">Passende Zip-In Shell für zusätzliche Wärme</a></p>",
-            "details_en": "<ul><li>Patented chest pocket: release the toy using the drawcords or take it out by hand</li><li>Compatible with the optional IQ Magnetic Pouch for concealed rewards during heelwork – including gradually phasing out visible toys when preparing for trials</li><li>Removable treat pockets and a large rear pocket</li><li>Unlined, with a 20,000 mm waterproof rating and sealed seams</li><li>Add warmth with the optional Zip-In Shell</li><li>Compatible with the optional IQ Modular Treat Pouch</li></ul><p><a href=\"/en/products/iq-zip-in-shell-damen\">Matching Zip-In Shell for extra warmth</a></p>"
+            "details_en": "<ul><li>Patented chest pocket: release the toy using the drawcords or take it out by hand</li><li>Compatible with the optional IQ Magnetic Pouch for concealed rewards during heelwork – including gradually phasing out visible toys when preparing for trials</li><li>Removable treat pockets and a large rear pocket</li><li>Unlined, with a 20,000 mm waterproof rating and sealed seams</li><li>Add warmth with the optional Zip-In Shell</li><li>Compatible with the optional IQ Modular Treat Pouch</li></ul><p><a href=\"/en/products/iq-zip-in-shell-damen\">Matching Zip-In Shell for extra warmth</a></p>",
+            "link_primary_de": "",
+            "link_primary_en": "",
+            "link_secondary_de": "",
+            "link_secondary_en": ""
           }
         },
         "allround": {
           "type": "model",
           "settings": {
+            "compare_group": "mfj",
             "only_collection": "hundesport-jacken-damen",
             "name_de": "Allround-Jacke",
             "tab_de": "Allround-Jacke",
@@ -1150,12 +1318,17 @@
             "secondary_product": "",
             "show_zip_in": false,
             "details_de": "<ul><li>Leicht und ungefüttert</li><li>Wasser- und winddicht</li><li>Herausnehmbare Futtertaschen und große Rückentasche</li><li>Kompatibel mit der <a href=\"https://iq-dogsport.de/products/iq-modulare-futtertasche\">IQ modularen Futtertasche</a> – separat erhältlich</li></ul>",
-            "details_en": "<ul><li>Lightweight and unlined</li><li>Waterproof and windproof</li><li>Removable treat pockets and a large back pocket</li><li>Compatible with the <a href=\"https://iq-dogsport.de/en/products/iq-modulare-futtertasche\">IQ Modular Treat Pouch</a> – sold separately</li></ul>"
+            "details_en": "<ul><li>Lightweight and unlined</li><li>Waterproof and windproof</li><li>Removable treat pockets and a large back pocket</li><li>Compatible with the <a href=\"https://iq-dogsport.de/en/products/iq-modulare-futtertasche\">IQ Modular Treat Pouch</a> – sold separately</li></ul>",
+            "link_primary_de": "",
+            "link_primary_en": "",
+            "link_secondary_de": "",
+            "link_secondary_en": ""
           }
         },
         "softshell": {
           "type": "model",
           "settings": {
+            "compare_group": "mfj",
             "only_collection": "hundesport-jacken-damen",
             "name_de": "Softshelljacke 2.0",
             "tab_de": "Softshelljacke 2.0",
@@ -1178,12 +1351,17 @@
             "secondary_product": "",
             "show_zip_in": false,
             "details_de": "<ul><li>Winddicht und wasserabweisend</li><li>Weiches Innenfleece</li><li>Große Rückentasche und herausnehmbare Futtertaschen</li><li>Kompatibel mit der <a href=\"https://iq-dogsport.de/products/iq-modulare-futtertasche\">IQ modularen Futtertasche</a> – separat erhältlich</li></ul>",
-            "details_en": "<ul><li>Windproof and water-repellent</li><li>Soft fleece inner side</li><li>Large back pocket and removable treat pockets</li><li>Compatible with the <a href=\"https://iq-dogsport.de/en/products/iq-modulare-futtertasche\">IQ Modular Treat Pouch</a> – sold separately</li></ul>"
+            "details_en": "<ul><li>Windproof and water-repellent</li><li>Soft fleece inner side</li><li>Large back pocket and removable treat pockets</li><li>Compatible with the <a href=\"https://iq-dogsport.de/en/products/iq-modulare-futtertasche\">IQ Modular Treat Pouch</a> – sold separately</li></ul>",
+            "link_primary_de": "",
+            "link_primary_en": "",
+            "link_secondary_de": "",
+            "link_secondary_en": ""
           }
         },
         "men_parka": {
           "type": "model",
           "settings": {
+            "compare_group": "mfj",
             "only_collection": "hundesport-jacken-herren",
             "name_de": "Winterparka Unisex",
             "tab_de": "Winterparka Unisex",
@@ -1207,12 +1385,17 @@
             "secondary_product": "",
             "show_zip_in": false,
             "details_de": "<ul><li>Sehr warme Feathertouch-Wattierung</li><li>Robuster, kratzfester Stoff aus dem Jagdbereich; verstärkte Nähte an Belastungspunkten</li><li>Abwischbare Futterfächer und separate, fleecegefütterte Handwärmfächer</li><li>XL-Rückentasche mit Reißverschlüssen – von beiden Seiten zugänglich</li><li>MOLLE-Anbindung: kompatibel mit der <a href=\"https://iq-dogsport.de/products/iq-futtertasche-magdock\">IQ MagDock Futtertasche</a> als zusätzlichem Leckerlibeutel – separat erhältlich ab November</li></ul>",
-            "details_en": "<ul><li>Warm Feathertouch padding</li><li>Robust, scratch-resistant fabric from hunting apparel; reinforced stitching at stress points</li><li>Wipe-clean treat compartments and separate fleece-lined handwarmer compartments</li><li>XL back pocket with zips – accessible from both sides</li><li>MOLLE attachment: compatible with the <a href=\"https://iq-dogsport.de/en/products/iq-futtertasche-magdock\">IQ MagDock Treat Pouch</a> for extra treat storage – sold separately from November</li></ul>"
+            "details_en": "<ul><li>Warm Feathertouch padding</li><li>Robust, scratch-resistant fabric from hunting apparel; reinforced stitching at stress points</li><li>Wipe-clean treat compartments and separate fleece-lined handwarmer compartments</li><li>XL back pocket with zips – accessible from both sides</li><li>MOLLE attachment: compatible with the <a href=\"https://iq-dogsport.de/en/products/iq-futtertasche-magdock\">IQ MagDock Treat Pouch</a> for extra treat storage – sold separately from November</li></ul>",
+            "link_primary_de": "",
+            "link_primary_en": "",
+            "link_secondary_de": "",
+            "link_secondary_en": ""
           }
         },
         "men_mfj": {
           "type": "model",
           "settings": {
+            "compare_group": "mfj",
             "only_collection": "hundesport-jacken-herren",
             "name_de": "Multifunktionsjacke 3.0",
             "tab_de": "Multifunktionsjacke 3.0",
@@ -1235,12 +1418,17 @@
             "secondary_product": "",
             "show_zip_in": false,
             "details_de": "<ul><li>Robustes Nylon Taslon</li><li>Gefüttert und wasserdicht</li><li>Herausnehmbare Futtertaschen, fleecegefütterte Handwärmfächer und große Rückentasche</li><li>Kompatibel mit der <a href=\"https://iq-dogsport.de/products/iq-modulare-futtertasche\">IQ modularen Futtertasche</a> – separat erhältlich</li></ul>",
-            "details_en": "<ul><li>Robust nylon Taslon</li><li>Lined and waterproof</li><li>Removable treat pockets, fleece-lined handwarmer compartments and a large back pocket</li><li>Compatible with the <a href=\"https://iq-dogsport.de/en/products/iq-modulare-futtertasche\">IQ Modular Treat Pouch</a> – sold separately</li></ul>"
+            "details_en": "<ul><li>Robust nylon Taslon</li><li>Lined and waterproof</li><li>Removable treat pockets, fleece-lined handwarmer compartments and a large back pocket</li><li>Compatible with the <a href=\"https://iq-dogsport.de/en/products/iq-modulare-futtertasche\">IQ Modular Treat Pouch</a> – sold separately</li></ul>",
+            "link_primary_de": "",
+            "link_primary_en": "",
+            "link_secondary_de": "",
+            "link_secondary_en": ""
           }
         },
         "men_training": {
           "type": "model",
           "settings": {
+            "compare_group": "mfj",
             "only_collection": "hundesport-jacken-herren",
             "name_de": "Trainingsjacke 2.0",
             "tab_de": "Trainingsjacke 2.0",
@@ -1263,12 +1451,17 @@
             "secondary_product": "",
             "show_zip_in": false,
             "details_de": "<ul><li>Patentierte Brusttasche: Spielzeug per Zugkordeln auslösen oder von Hand entnehmen</li><li>Kompatibel mit der optionalen IQ Magnettasche für verdeckte Belohnung beim Fußlaufen – auch beim schrittweisen Abbau sichtbaren Spielzeugs in der Prüfungsvorbereitung</li><li>Herausnehmbare Futtertaschen und große Rückentasche</li><li>Ungefüttert, mit 20.000 mm Wassersäule und versiegelten Nähten</li><li>Mehr Wärme mit der optionalen Zip-In Shell</li><li>Kompatibel mit der optionalen IQ Modularen Futtertasche</li></ul><p><a href=\"/products/iq-zip-in-shell-unisex\">Passende Zip-In Shell für zusätzliche Wärme</a></p>",
-            "details_en": "<ul><li>Patented chest pocket: release the toy using the drawcords or take it out by hand</li><li>Compatible with the optional IQ Magnetic Pouch for concealed rewards during heelwork – including gradually phasing out visible toys when preparing for trials</li><li>Removable treat pockets and a large rear pocket</li><li>Unlined, with a 20,000 mm waterproof rating and sealed seams</li><li>Add warmth with the optional Zip-In Shell</li><li>Compatible with the optional IQ Modular Treat Pouch</li></ul><p><a href=\"/en/products/iq-zip-in-shell-unisex\">Matching Zip-In Shell for extra warmth</a></p>"
+            "details_en": "<ul><li>Patented chest pocket: release the toy using the drawcords or take it out by hand</li><li>Compatible with the optional IQ Magnetic Pouch for concealed rewards during heelwork – including gradually phasing out visible toys when preparing for trials</li><li>Removable treat pockets and a large rear pocket</li><li>Unlined, with a 20,000 mm waterproof rating and sealed seams</li><li>Add warmth with the optional Zip-In Shell</li><li>Compatible with the optional IQ Modular Treat Pouch</li></ul><p><a href=\"/en/products/iq-zip-in-shell-unisex\">Matching Zip-In Shell for extra warmth</a></p>",
+            "link_primary_de": "",
+            "link_primary_en": "",
+            "link_secondary_de": "",
+            "link_secondary_en": ""
           }
         },
         "men_allround": {
           "type": "model",
           "settings": {
+            "compare_group": "mfj",
             "only_collection": "hundesport-jacken-herren",
             "name_de": "Allround-Jacke",
             "tab_de": "Allround-Jacke",
@@ -1291,12 +1484,17 @@
             "secondary_product": "",
             "show_zip_in": false,
             "details_de": "<ul><li>Leicht und ungefüttert</li><li>Wasser- und winddicht</li><li>Herausnehmbare Futtertaschen und große Rückentasche</li><li>Kompatibel mit der <a href=\"https://iq-dogsport.de/products/iq-modulare-futtertasche\">IQ modularen Futtertasche</a> – separat erhältlich</li></ul>",
-            "details_en": "<ul><li>Lightweight and unlined</li><li>Waterproof and windproof</li><li>Removable treat pockets and a large back pocket</li><li>Compatible with the <a href=\"https://iq-dogsport.de/en/products/iq-modulare-futtertasche\">IQ Modular Treat Pouch</a> – sold separately</li></ul>"
+            "details_en": "<ul><li>Lightweight and unlined</li><li>Waterproof and windproof</li><li>Removable treat pockets and a large back pocket</li><li>Compatible with the <a href=\"https://iq-dogsport.de/en/products/iq-modulare-futtertasche\">IQ Modular Treat Pouch</a> – sold separately</li></ul>",
+            "link_primary_de": "",
+            "link_primary_en": "",
+            "link_secondary_de": "",
+            "link_secondary_en": ""
           }
         },
         "men_softshell": {
           "type": "model",
           "settings": {
+            "compare_group": "mfj",
             "only_collection": "hundesport-jacken-herren",
             "name_de": "Softshelljacke 2.0",
             "tab_de": "Softshelljacke 2.0",
@@ -1319,7 +1517,11 @@
             "secondary_product": "",
             "show_zip_in": false,
             "details_de": "<ul><li>Winddicht und wasserabweisend</li><li>Weiches Innenfleece</li><li>Große Rückentasche und herausnehmbare Futtertaschen</li><li>Kompatibel mit der <a href=\"https://iq-dogsport.de/products/iq-modulare-futtertasche\">IQ modularen Futtertasche</a> – separat erhältlich</li></ul>",
-            "details_en": "<ul><li>Windproof and water-repellent</li><li>Soft fleece inner side</li><li>Large back pocket and removable treat pockets</li><li>Compatible with the <a href=\"https://iq-dogsport.de/en/products/iq-modulare-futtertasche\">IQ Modular Treat Pouch</a> – sold separately</li></ul>"
+            "details_en": "<ul><li>Windproof and water-repellent</li><li>Soft fleece inner side</li><li>Large back pocket and removable treat pockets</li><li>Compatible with the <a href=\"https://iq-dogsport.de/en/products/iq-modulare-futtertasche\">IQ Modular Treat Pouch</a> – sold separately</li></ul>",
+            "link_primary_de": "",
+            "link_primary_en": "",
+            "link_secondary_de": "",
+            "link_secondary_en": ""
           }
         }
       },
@@ -1338,6 +1540,7 @@
       ],
       "name": "Jackenvergleich Damen/Herren",
       "settings": {
+        "compact_compare": false,
         "only_collection": "hundesport-jacken-damen",
         "additional_collection": "hundesport-jacken-herren",
         "eyebrow_de": "Welche Jacke ist die richtige für Dich?",
@@ -1471,71 +1674,6 @@
         "only_collection": "hundesport-trainingszubehoer"
       }
     },
-    "iq_food_details": {
-      "type": "iq-collection-story",
-      "blocks": {
-        "sticks": {
-          "type": "feature",
-          "settings": {
-            "layout": "split",
-            "compact_banner": false,
-            "image": "shopify://shop_images/iq-sticks-pferd-10cm.jpg",
-            "position": "left",
-            "tone": "light",
-            "mobile_position": "bottom",
-            "reverse": false,
-            "focal_x": 50,
-            "focal_y": 50,
-            "eyebrow_de": "",
-            "heading_de": "Für die Fährte. Für zwischendurch.",
-            "body_de": "<p>Die IQ Sticks Pferd enthalten 71 % Pferd. Ihre feste Konsistenz lässt sich portionieren – für die Fährtenarbeit oder als vorbereitete Belohnung aus der IQ Balltasche.</p>",
-            "alt_de": "Für die Fährte. Für zwischendurch.",
-            "link_label_de": "Produkt ansehen",
-            "eyebrow_en": "",
-            "heading_en": "For tracking. For everyday rewards.",
-            "body_en": "<p>IQ horse sticks contain 71% horse. Their firm texture can be portioned for tracking or prepared as rewards in the IQ ball pocket.</p>",
-            "alt_en": "For tracking. For everyday rewards.",
-            "link_label_en": "View product",
-            "product": "iq-sticks-pferd",
-            "url": ""
-          }
-        },
-        "athletics": {
-          "type": "feature",
-          "settings": {
-            "layout": "split",
-            "compact_banner": false,
-            "image": "shopify://shop_images/Kynovital-Grainfree-Adult.png",
-            "position": "left",
-            "tone": "light",
-            "mobile_position": "bottom",
-            "reverse": true,
-            "focal_x": 50,
-            "focal_y": 50,
-            "eyebrow_de": "",
-            "heading_de": "Die tägliche Mahlzeit für aktive Hunde.",
-            "body_de": "<p>KYNOVITAL Adult Athletics 28/20 ist ein Alleinfutter mit Huhn und Truthahn für erwachsene, aktive Hunde. Zusammensetzung und Fütterungsempfehlung findest Du auf der Produktseite.</p>",
-            "alt_de": "Die tägliche Mahlzeit für aktive Hunde.",
-            "link_label_de": "Produkt ansehen",
-            "eyebrow_en": "",
-            "heading_en": "Everyday meals for active dogs.",
-            "body_en": "<p>KYNOVITAL Adult Athletics 28/20 is a complete food with chicken and turkey for active adult dogs. See the product page for ingredients and feeding guidance.</p>",
-            "alt_en": "Everyday meals for active dogs.",
-            "link_label_en": "View product",
-            "product": "kynovital-adult-athletics-28-20",
-            "url": ""
-          }
-        }
-      },
-      "block_order": [
-        "sticks",
-        "athletics"
-      ],
-      "disabled": true,
-      "settings": {
-        "only_collection": "trainingsfutter-supplemente"
-      }
-    },
     "custom_liquid_aqAmH6": {
       "type": "iq-release-section-14",
       "blocks": {
@@ -1634,6 +1772,18 @@
     "iq_knowledge": {
       "type": "iq-collection-knowledge",
       "blocks": {
+        "damen_navigation": {
+          "type": "topic",
+          "settings": {
+            "only_collection": "hundesportbekleidung-damen",
+            "heading_de": "Welche Hundesportbekleidung passt zu Dir?",
+            "text_de": "<p>Entdecke <a href=\"/collections/hundesport-jacken-damen\">Hundesportjacken für Damen</a>, <a href=\"/collections/hundesport-westen\">Westen für Damen und Herren</a> sowie <a href=\"/collections/hundesport-hosen\">Hundesporthosen und Leggings</a>. Je nach Modell findest Du Damen- oder Unisex-Schnitte. Vergleiche die Kleidungsmaße des gewählten Modells mit einem Kleidungsstück, das Dir gut passt.</p>",
+            "heading_en": "Which dog training clothing suits you?",
+            "text_en": "<p>Explore <a href=\"/en/collections/hundesport-jacken-damen\">women’s dog training jackets</a>, <a href=\"/en/collections/hundesport-westen\">training vests for women and men</a>, and <a href=\"/en/collections/hundesport-hosen\">dog training trousers and leggings</a>. Depending on the model, you will find women’s or unisex cuts. Compare your chosen model’s garment measurements with clothing that fits you well.</p>",
+            "replace_description": true,
+            "replace_seo": false
+          }
+        },
         "training_overview": {
           "type": "topic",
           "settings": {
@@ -1668,6 +1818,18 @@
             "text_en": "<p><strong>For very cold days and long waits:</strong> the Zip-Off Winter Coat. Unzip the extension for more freedom of movement during training.</p><p><strong>For staying active on cold days:</strong> the insulated Multifunctional Jacket 3.0 with magnet compartments and optional modular treat pouch compatibility; the 4.0 has warmer insulation and also supports IQ MagDock.</p><p><a href=\"/en/collections/hundesport-jacken-damen#iq-jacken-vergleich\">Compare models in this collection</a> · <a href=\"/en/collections/hundesport-jacken-herren\">Men’s & unisex jackets</a> · <a href=\"/en/collections/hundesport-jacken#iq-jacken-vergleich\">Compare all jackets</a> · <a href=\"/en/collections/hundesport-westen\">Dog training vests</a></p>",
             "replace_description": true,
             "replace_seo": true
+          }
+        },
+        "damen_rain": {
+          "type": "topic",
+          "settings": {
+            "only_collection": "hundesport-jacken-damen",
+            "heading_de": "Welche Regenjacke passt zum Hundesport?",
+            "text_de": "<p>Für Regen beim Hundetraining oder auf Deiner Gassirunde findest Du hier wasserdichte Modelle. Die leichte <a href=\"/products/iq-allround-jacke-damen\">Allround-Jacke</a> ist ungefüttert; die <a href=\"/products/iq-trainingsjacke-2-0-damen\">Trainingsjacke 2.0</a> verbindet Wetterschutz mit Trainingsfunktionen. Wenn Du Wärme brauchst, vergleiche die gefütterten Multifunktionsjacken und Wintermodelle. Die <a href=\"/products/iq-softshelljacke-2-0-damen\">Softshelljacke 2.0</a> ist wasserabweisend.</p>",
+            "heading_en": "Which rain jacket suits dog training?",
+            "text_en": "<p>For training or daily walks in the rain, compare the waterproof models in this collection. The lightweight <a href=\"/en/products/dog-sport-rain-wind-jacket-women\">Allround Jacket</a> is unlined; the <a href=\"/en/products/dog-sport-training-jacket-2-0-women-patented-pockets\">Training Jacket 2.0</a> combines weather protection with training features. If you need warmth, compare the insulated multifunctional jackets and winter models. The <a href=\"/en/products/dog-sport-softshell-2-0-women-back-pocket\">Softshell Jacket 2.0</a> is water-repellent.</p>",
+            "replace_description": false,
+            "replace_seo": false
           }
         },
         "training_heelwork": {
@@ -1813,30 +1975,6 @@
             "replace_description": false,
             "replace_seo": false
           }
-        },
-        "damen_rain": {
-          "type": "topic",
-          "settings": {
-            "only_collection": "hundesport-jacken-damen",
-            "heading_de": "Welche Regenjacke passt zum Hundesport?",
-            "text_de": "<p>Für Regen beim Hundetraining oder auf Deiner Gassirunde findest Du hier wasserdichte Modelle. Die leichte <a href=\"/products/iq-allround-jacke-damen\">Allround-Jacke</a> ist ungefüttert; die <a href=\"/products/iq-trainingsjacke-2-0-damen\">Trainingsjacke 2.0</a> verbindet Wetterschutz mit Trainingsfunktionen. Wenn Du Wärme brauchst, vergleiche die gefütterten Multifunktionsjacken und Wintermodelle. Die <a href=\"/products/iq-softshelljacke-2-0-damen\">Softshelljacke 2.0</a> ist wasserabweisend.</p>",
-            "heading_en": "Which rain jacket suits dog training?",
-            "text_en": "<p>For training or daily walks in the rain, compare the waterproof models in this collection. The lightweight <a href=\"/en/products/dog-sport-rain-wind-jacket-women\">Allround Jacket</a> is unlined; the <a href=\"/en/products/dog-sport-training-jacket-2-0-women-patented-pockets\">Training Jacket 2.0</a> combines weather protection with training features. If you need warmth, compare the insulated multifunctional jackets and winter models. The <a href=\"/en/products/dog-sport-softshell-2-0-women-back-pocket\">Softshell Jacket 2.0</a> is water-repellent.</p>",
-            "replace_description": false,
-            "replace_seo": false
-          }
-        },
-        "damen_navigation": {
-          "type": "topic",
-          "settings": {
-            "only_collection": "hundesportbekleidung-damen",
-            "heading_de": "Welche Hundesportbekleidung passt zu Dir?",
-            "text_de": "<p>Entdecke <a href=\"/collections/hundesport-jacken-damen\">Hundesportjacken für Damen</a>, <a href=\"/collections/hundesport-westen\">Westen für Damen und Herren</a> sowie <a href=\"/collections/hundesport-hosen\">Hundesporthosen und Leggings</a>. Je nach Modell findest Du Damen- oder Unisex-Schnitte. Vergleiche die Kleidungsmaße des gewählten Modells mit einem Kleidungsstück, das Dir gut passt.</p>",
-            "heading_en": "Which dog training clothing suits you?",
-            "text_en": "<p>Explore <a href=\"/en/collections/hundesport-jacken-damen\">women’s dog training jackets</a>, <a href=\"/en/collections/hundesport-westen\">training vests for women and men</a>, and <a href=\"/en/collections/hundesport-hosen\">dog training trousers and leggings</a>. Depending on the model, you will find women’s or unisex cuts. Compare your chosen model’s garment measurements with clothing that fits you well.</p>",
-            "replace_description": true,
-            "replace_seo": false
-          }
         }
       },
       "block_order": [
@@ -1881,10 +2019,10 @@
     "banner",
     "custom_liquid_FpycJH",
     "breadcrumbs_Gxg9wp",
+    "iq_food_details",
     "product-grid",
     "iq_damen_finder",
     "iq_training_details",
-    "iq_food_details",
     "custom_liquid_aqAmH6",
     "rich_text_ARFW3U",
     "custom_liquid_DHTpCY",

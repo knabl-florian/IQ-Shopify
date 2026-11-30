@@ -20,6 +20,20 @@
     assign use_language_filter = true
   endif
 
+  # [Hamza 2026-11-26] added: language media from product metafields (custom.medien_nur_de / custom.medien_nur_en)
+  assign lang_de_keys = ','
+  for f in product.metafields.custom.medien_nur_de.value
+    assign f_src = f.preview_image.src | default: f.src
+    assign f_file = f_src | split: '/' | last | split: '?' | first
+    assign lang_de_keys = lang_de_keys | append: 'id' | append: f.id | append: ',f' | append: f_file | append: ','
+  endfor
+  assign lang_en_keys = ','
+  for f in product.metafields.custom.medien_nur_en.value
+    assign f_src = f.preview_image.src | default: f.src
+    assign f_file = f_src | split: '/' | last | split: '?' | first
+    assign lang_en_keys = lang_en_keys | append: 'id' | append: f.id | append: ',f' | append: f_file | append: ','
+  endfor
+
   # [Hamza 2026-10-15] added: find colour option and selected colour
   assign color_option_names = 'farbe,color,colour,couleur,colore' | split: ','
   assign color_option_index = -1
@@ -69,6 +83,36 @@
     assign source_max = product.variants.size
   endif
 
+  # [Hamza 2026-11-26] added: extra source = language list of the current language (Medien nur de / Medien nur en)
+  assign lang_source_list = ''
+  if current_language == 'de'
+    assign lang_source_list = product.metafields.custom.medien_nur_de.value
+  elsif current_language == 'en'
+    assign lang_source_list = product.metafields.custom.medien_nur_en.value
+  endif
+  assign lang_source_index = source_max | plus: 1
+  assign source_max_all = source_max
+  if lang_source_list != blank
+    assign source_max_all = lang_source_index
+  endif
+
+  # [Hamza 2026-11-26] added: all colours of the product (language media without colour belongs to every colour)
+  assign all_colors = ''
+  if color_option_index >= 0
+    for variant in product.variants
+      assign ac = variant.options[color_option_index] | handleize
+      assign ac_check = '|' | append: all_colors | append: '|'
+      assign ac_key = '|' | append: ac | append: '|'
+      unless ac_check contains ac_key
+        if all_colors == ''
+          assign all_colors = ac
+        else
+          assign all_colors = all_colors | append: '|' | append: ac
+        endif
+      endunless
+    endfor
+  endif
+
   # [Hamza 2026-10-15] added: fallback without metafield - variant image starts a colour group
   assign group_starts = ','
   if color_option_index >= 0 and use_metafield_mode == false
@@ -96,9 +140,12 @@
     assign current_group = ''
     assign seen_media = ','
 
-    for media_source in (0..source_max)
+    # [Hamza 2026-11-26] changed: source_max -> source_max_all (adds language list)
+    for media_source in (0..source_max_all)
       if media_source == 0
         assign source_list = product.media
+      elsif media_source == lang_source_index
+        assign source_list = lang_source_list
       else
         assign source_variant_index = media_source | minus: 1
         assign source_variant = product.variants[source_variant_index]
@@ -182,6 +229,21 @@
       assign alt_parts = media.alt | default: '' | downcase | split: '|'
       assign media_lang = alt_parts.first | strip
 
+      # [Hamza 2026-11-26] added: metafields first, alt text (lang-de / lang-en) stays as fallback
+      assign lang_id_key = ',id' | append: media.id | append: ','
+      assign lang_file_key = ',f' | append: media_file | append: ','
+      if media_file == ''
+        assign lang_file_key = ',no-file,'
+      endif
+      assign is_lang_media = false
+      if lang_de_keys contains lang_id_key or lang_de_keys contains lang_file_key
+        assign media_lang = 'lang-de'
+        assign is_lang_media = true
+      elsif lang_en_keys contains lang_id_key or lang_en_keys contains lang_file_key
+        assign media_lang = 'lang-en'
+        assign is_lang_media = true
+      endif
+
       # [Hamza 2026-10-15] added: optional alt text override color-<value>
       for alt_part in alt_parts
         assign alt_tag = alt_part | strip
@@ -190,10 +252,15 @@
           assign media_colors = alt_tag | slice: 6, 200 | handleize
         endif
       endfor
+      # [Hamza 2026-11-26] added: language media without a colour shows for every colour (also in strict Variant Galerie mode)
+      if is_lang_media and media_colors == '' and use_metafield_mode
+        assign media_colors = all_colors
+      endif
       assign media_color_list = media_colors | split: '|'
 
       if use_language_filter
-        if media.media_type == 'video' or media.media_type == 'external_video'
+        # [Hamza 2026-11-26] changed: images are filtered by language too (was videos only)
+        if media.media_type == 'video' or media.media_type == 'external_video' or media.media_type == 'image'
           if media_lang == 'lang-de' and current_language != 'de'
             assign should_hide = true
           elsif media_lang == 'lang-en' and current_language != 'en'
@@ -303,9 +370,12 @@
   assign hidden_position = media_count
 
   assign rendered_ids = ','
-  for media_source in (0..source_max)
+  # [Hamza 2026-11-26] changed: source_max -> source_max_all (adds language list)
+  for media_source in (0..source_max_all)
     if media_source == 0
       assign source_list = product.media
+    elsif media_source == lang_source_index
+      assign source_list = lang_source_list
     else
       assign source_variant_index = media_source | minus: 1
       assign source_variant = product.variants[source_variant_index]
@@ -464,9 +534,12 @@
 
     {%- assign thumb_rendered_ids = ',' -%}
     {%- # [Hamza 2026-10-15] changed: loop over product Media + Variant Galerie (was product.media) -%}
-    {%- for media_source in (0..source_max) -%}
+    {%- # [Hamza 2026-11-26] changed: source_max -> source_max_all (adds language list) -%}
+    {%- for media_source in (0..source_max_all) -%}
       {%- if media_source == 0 -%}
         {%- assign source_list = product.media -%}
+      {%- elsif media_source == lang_source_index -%}
+        {%- assign source_list = lang_source_list -%}
       {%- else -%}
         {%- assign source_variant_index = media_source | minus: 1 -%}
         {%- assign source_variant = product.variants[source_variant_index] -%}

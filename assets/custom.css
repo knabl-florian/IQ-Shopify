@@ -1077,3 +1077,9 @@ body.collection-template.iq-collection-standard #ProductsList .product-card .f-p
     letter-spacing: 0;
   }
 }
+
+.footer__info a[href*="#vertrag-widerrufen"] {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  background-image: none !important;
+}

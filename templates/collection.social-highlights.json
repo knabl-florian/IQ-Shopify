@@ -9,6 +9,44 @@
  */
 {
   "sections": {
+    "image_with_text_overlay_9Xwehy": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "button_BKKxf8": {
+          "type": "button",
+          "settings": {
+            "button_label": "Black Friday entdecken",
+            "button_link": "shopify://collections/black-friday-15-rabatt",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "button_BKKxf8"
+      ],
+      "custom_css": [
+        ".image-with-text-ovelay__content {position: absolute !important; inset: 0; z-index: 5;}",
+        ".image-with-text-ovelay__content-wrapper,.rich-text,motion-element.block.is-animated {position: static !important; transform: none !important;}",
+        ".btn--primary {position: absolute !important; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 6;}"
+      ],
+      "name": "t:sections.image-with-text-overlay.name",
+      "settings": {
+        "container": "full",
+        "image": "shopify://shop_images/IQ-Black-Friday-Desktop-Final-1920x650.jpg",
+        "desktop_height": "adapt",
+        "overlay_opacity": 0,
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "color_scheme": "",
+        "content_position": "middle-left",
+        "content_alignment": "left",
+        "image_mobile": "shopify://shop_images/IQ-Black-Friday-Mobile-Final-480x650.jpg",
+        "mobile_height": "adapt",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "custom_class": ""
+      }
+    },
     "breadcrumbs_Gxg9wp": {
       "type": "breadcrumbs",
       "disabled": true,
@@ -18,12 +56,14 @@
     },
     "iq_collection_hero_Ef8Ryk": {
       "type": "iq-collection-hero",
+      "disabled": true,
       "name": "IQ Collection Banner",
       "settings": {
         "only_collection": "social-highlights",
         "require_collection": true,
         "desktop_image": "shopify://shop_images/hundesport.jacke.unisex_d48faf4a-338b-43f3-962c-9192c027be83.jpg",
         "mobile_image": "shopify://shop_images/iq-mobil-social-highlights-1600x1200-20261104.jpg",
+        "mobile_layout": "below",
         "text_tone": "light",
         "accent_style": "text",
         "overlay_desktop": 20,
@@ -50,7 +90,9 @@
         "button_de": "",
         "button_en": "",
         "button_url": "",
-        "mobile_layout": "below"
+        "mobile_crop_4_3": false,
+        "mobile_focus_x": 50,
+        "desktop_uncropped": false
       }
     },
     "banner": {
@@ -327,6 +369,9 @@
       "type": "main-collection-product-grid-magazine",
       "custom_css": [],
       "settings": {
+        "related_collection_url": "",
+        "related_collection_label_de": "",
+        "related_collection_label_en": "",
         "priority_collection": "",
         "compact_filter_bar": false,
         "priority_products": [],
@@ -477,9 +522,36 @@
         "heading_en": "",
         "replace_seo_collection": ""
       }
+    },
+    "iq_home_newsletter_rtT3VP": {
+      "type": "iq-home-newsletter",
+      "custom_css": [
+        "section {max-width: 1350px; margin: 0 auto !important;}"
+      ],
+      "name": "IQ Start · Newsletter",
+      "settings": {
+        "heading": "Mehr Wissen.",
+        "heading_en": "More knowledge.",
+        "heading_accent": "Früher dran.",
+        "heading_accent_en": "One step ahead.",
+        "intro": "Trainingstipps · Neue Produkte · Exklusive Vorteile",
+        "intro_en": "Training tips · New products · Exclusive benefits",
+        "cta": "Insider werden",
+        "cta_en": "Become an Insider",
+        "offer_amount": "10 %",
+        "offer_amount_en": "10 %",
+        "offer": "auf Deine erste Bestellung",
+        "offer_en": "off your first order",
+        "legal": "<p>Mit Deiner Anmeldung akzeptierst Du unsere <a href=\"/policies/privacy-policy\">Datenschutzbestimmungen</a>.</p>",
+        "legal_en": "<p>By signing up you accept our <a href=\"/en/policies/privacy-policy\">privacy policy</a>.</p>",
+        "offer_conditions": "IQ Dogsport Produkte (Drittprodukte ausgeschlossen)",
+        "offer_conditions_en": "IQ Dogsport products (third-party products excluded)"
+      }
     }
   },
   "order": [
+    "image_with_text_overlay_9Xwehy",
+    "iq_home_newsletter_rtT3VP",
     "breadcrumbs_Gxg9wp",
     "iq_collection_hero_Ef8Ryk",
     "banner",

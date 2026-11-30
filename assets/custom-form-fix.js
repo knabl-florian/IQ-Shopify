@@ -376,7 +376,6 @@ textarea,
           color: #344054 !important;
           text-align: center !important;
         }
-
         [data-sizing="form-wrapper"],
         ._formContainer_1q1d2_30,
         ._inline_1q1d2_47 {

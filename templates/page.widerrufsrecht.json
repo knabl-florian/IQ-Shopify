@@ -19,6 +19,17 @@
         "padding_bottom": 60
       }
     },
+    "custom_liquid_XXrEXq": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div id=\"vertrag-widerrufen\" style=\"display:block !important; height:1px;\"></div><script>\n  (function () {\n    var HASH = '#vertrag-widerrufen';\n    var EXTRA_SPACE = 40; // px between header and form heading\n\n    function targetTop() {\n      var el = document.getElementById('vertrag-widerrufen');\n      if (!el) return null;\n      var header = document.querySelector('.header-section, .shopify-section-group-header-group');\n      var offset = (header ? header.getBoundingClientRect().height : 100) + EXTRA_SPACE;\n      return el.getBoundingClientRect().top + window.pageYOffset - offset;\n    }\n\n    function jump(smooth) {\n      var top = targetTop();\n      if (top === null) return;\n      window.scrollTo({ top: top, behavior: smooth ? 'smooth' : 'auto' });\n    }\n\n    // Coming from another page: keep the form in place for 4 seconds while the page finishes loading\n    if (window.location.hash === HASH) {\n      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';\n      var userScrolled = false;\n      ['wheel', 'touchstart', 'keydown'].forEach(function (evt) {\n        window.addEventListener(evt, function () { userScrolled = true; }, { once: true, passive: true });\n      });\n      var start = Date.now();\n      (function keep() {\n        if (userScrolled || Date.now() - start > 4000) return;\n        var top = targetTop();\n        if (top !== null && Math.abs(window.pageYOffset - top) > 5) jump(false);\n        setTimeout(keep, 200);\n      })();\n    }\n\n    // Clicking \"Vertrag widerrufen\" while already on this page\n    document.addEventListener('click', function (e) {\n      var link = e.target.closest('a[href$=\"' + HASH + '\"]');\n      if (!link) return;\n      var linkPath = link.pathname.replace(/^\\/en/, '');\n      var herePath = window.location.pathname.replace(/^\\/en/, '');\n      if (linkPath !== herePath) return; // other page: normal navigation\n      e.preventDefault();\n      history.replaceState(null, '', HASH);\n      jump(true);\n    });\n  })();\n</script>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "custom_class": ""
+      }
+    },
     "1783432931d12705bf": {
       "type": "apps",
       "blocks": {
@@ -53,6 +64,7 @@
   },
   "order": [
     "main",
+    "custom_liquid_XXrEXq",
     "1783432931d12705bf"
   ]
 }
