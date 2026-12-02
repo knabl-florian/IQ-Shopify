@@ -692,10 +692,10 @@
         "sticks",
         "athletics"
       ],
+      "disabled": true,
       "settings": {
         "only_collection": "trainingsfutter-supplemente"
-      },
-      "disabled": true
+      }
     },
     "product-grid": {
       "type": "main-collection-product-grid-magazine",
@@ -733,6 +733,7 @@
           "type": "iq_product_feature",
           "name": "Minis und Sticks",
           "settings": {
+            "preserve_grid_order": false,
             "second_alt_de": "",
             "second_alt_en": "",
             "compact_guide": true,
@@ -839,6 +840,7 @@
           "type": "iq_product_feature",
           "name": "Gegenstandstrainer – kompakt",
           "settings": {
+            "preserve_grid_order": false,
             "second_alt_de": "",
             "second_alt_en": "",
             "compact_guide": false,
@@ -867,6 +869,7 @@
           "name": "Multifunktionsgürtel – Action",
           "disabled": true,
           "settings": {
+            "preserve_grid_order": false,
             "second_alt_de": "",
             "second_alt_en": "",
             "compact_guide": false,
@@ -1100,50 +1103,56 @@
           "type": "iq_product_feature",
           "name": "Farrado – Patricias Erfahrung",
           "settings": {
+            "preserve_grid_order": true,
+            "second_alt_de": "",
+            "second_alt_en": "",
             "compact_guide": true,
             "only_collection": "trainingsfutter-supplemente",
             "after_product": "farrado-sensitive-bueffel-glutenfrei-trockenfutter",
             "image": "shopify://shop_images/Trockenfutter-Pferd-Farrado12kg.jpg",
             "mobile_image": "shopify://shop_images/Trockenfutter-Pferd-Farrado12kg.jpg",
+            "detail_crop": false,
             "product": "farrado-pferd-getreidefrei-trockenfutter",
             "copy_left": false,
-            "photo_square": true,
             "eyebrow_de": "WARUM WIR FARRADO FÜTTERN",
             "heading_de": "„Nach langer Suche haben wir mit Farrado ein Futter gefunden, das alle vier unserer Hunde gut vertragen.“",
             "body_de": "<p><strong>Patricia, IQ Dogsport</strong></p><p>Seit einem Magen-Darm-Infekt im Alter von drei Jahren verträgt Cafka viele Futtersorten nicht mehr. Die Suche nach einem passenden Futter war lang. Deshalb war ich froh, dass es mit Farrado geklappt hat.</p><p>Lucan und Cafka bekommen Farrado Sensitive Pferd. So verwechsele ich ihr Futter nicht. Auch unser Senior Conan verträgt Pferd am besten. Morpheus bekommt Sensitive Büffel und gelegentlich SportCrock Performance.</p><p>Für uns passen Zusammensetzung und der Preis. Wir kennen die Familie hinter Farrado persönlich – sie hält selbst Schäferhunde.</p><p>Wir stehen selbst hinter Farrado und möchten unsere Erfahrung mit Dir teilen. Gute Verträglichkeit bei unseren Hunden ist allerdings keine Garantie für jeden Hund.</p>",
-            "alt_de": "Farrado Sensitive Pferd Trockenfutter, 12-kg-Sack",
             "link_label_de": "Farrado Sensitive Pferd ansehen",
+            "alt_de": "Farrado Sensitive Pferd Trockenfutter, 12-kg-Sack",
             "eyebrow_en": "WHY WE FEED FARRADO",
             "heading_en": "“After a long search, we found a food that all four of our dogs tolerate well: Farrado.”",
             "body_en": "<p><strong>Patricia, IQ Dogsport</strong></p><p>Since a gastrointestinal infection at the age of three, Cafka has struggled to tolerate many foods. Finding a suitable food took a long time. That is why I was glad that Farrado worked for him.</p><p>Lucan and Cafka both eat Farrado Sensitive Horse. That way, I do not mix up their food. Our senior dog Conan also does best on horse. Morpheus eats Sensitive Buffalo and occasionally SportCrock Performance.</p><p>The ingredients and price work for us. We personally know the family behind Farrado – they have German Shepherds themselves.</p><p>We believe in Farrado and want to share our experience with you. Good tolerance in our dogs is not a guarantee for every dog.</p>",
-            "alt_en": "Farrado Sensitive Horse dry dog food, 12 kg bag",
             "link_label_en": "View Farrado Sensitive Horse",
-            "preserve_grid_order": true
+            "alt_en": "Farrado Sensitive Horse dry dog food, 12 kg bag",
+            "photo_square": true
           }
         },
         "iqFoodKynovital29": {
           "type": "iq_product_feature",
           "name": "Kynovital – Patricias Erfahrung",
           "settings": {
+            "preserve_grid_order": true,
+            "second_alt_de": "",
+            "second_alt_en": "",
             "compact_guide": true,
             "only_collection": "trainingsfutter-supplemente",
-            "after_product": "kynovital-adult-athletics-28-20",
+            "after_product": "kynovital-junior-fit-healthy-32-18",
             "image": "shopify://shop_images/Kynovital-Grainfree-Adult.png",
             "mobile_image": "shopify://shop_images/Kynovital-Grainfree-Adult.png",
+            "detail_crop": false,
             "product": "kynovital-adult-athletics-28-20",
             "copy_left": false,
-            "photo_square": true,
             "eyebrow_de": "WARUM WIR KYNOVITAL NUTZEN",
             "heading_de": "„Wir nutzen Kynovital im Training: große Kroketten, die sich einzeln greifen lassen und die unsere Hunde gern nehmen.“",
             "body_de": "<p><strong>Patricia, IQ Dogsport</strong></p><p>Wir verwenden Kynovital als Belohnung im Training.</p>",
-            "alt_de": "Kynovital Adult Athletics 28/20, Verpackung",
             "link_label_de": "Kynovital Adult Athletics ansehen",
+            "alt_de": "Kynovital Adult Athletics 28/20, Verpackung",
             "eyebrow_en": "WHY WE USE KYNOVITAL",
             "heading_en": "“We use Kynovital for training: large pieces of kibble that are easy to pick up individually and that our dogs enjoy.”",
             "body_en": "<p><strong>Patricia, IQ Dogsport</strong></p><p>We use Kynovital as a training reward.</p>",
-            "alt_en": "Kynovital Adult Athletics 28/20, packaging",
             "link_label_en": "View Kynovital Adult Athletics",
-            "preserve_grid_order": true
+            "alt_en": "Kynovital Adult Athletics 28/20, packaging",
+            "photo_square": true
           }
         }
       },
@@ -1174,7 +1183,7 @@
         "iqFoodKynovital29"
       ],
       "custom_css": [
-        "#ProductGridWrapper.show-toolbar {margin-block-start: 0 !important; margin-top: 0 !important;}"
+        ".iq-product-feature[aria-labelledby=\"IQFeature-iq_food_reward\"] .iq-product-feature__copy {max-width: none; margin-inline: 0; padding-inline: 0;}"
       ],
       "settings": {
         "related_collection_url": "",
