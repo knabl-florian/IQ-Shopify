@@ -1,5 +1,6 @@
 {% doc %}
 @param {string} value - Original option label; form values are preserved.
+@param {collection} [herren_options] - Restricts additional labels to the men's collection.
 {% enddoc %}
 {%- liquid
   assign label = value.name | default: value
@@ -12,6 +13,20 @@
       when 'Graugrün'
         assign label = 'iq_translation.colors.grey_green' | t
     endcase
+    if herren_options != blank
+      case label
+        when 'Größe'
+          assign label = 'iq_translation.options.size' | t
+        when 'Farbe'
+          assign label = 'iq_translation.options.colour' | t
+        when 'grau'
+          assign label = 'iq_translation.colors.grey' | t
+        when 'Graublau'
+          assign label = 'iq_translation.colors.grey_blue' | t
+        when 'Dunkelblau'
+          assign label = 'iq_translation.colors.dark_blue' | t
+      endcase
+    endif
   endif
   echo label
 -%}

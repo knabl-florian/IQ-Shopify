@@ -703,10 +703,18 @@
       "training": "Training equipment",
       "tracking": "Tracking equipment"
     },
+    "options": {
+      "size": "Size",
+      "colour": "Colour",
+      "bundle_discount": "The discount is applied at checkout."
+    },
     "colors": {
       "black": "Black",
       "anthracite": "Anthracite",
-      "grey_green": "Grey-green"
+      "grey_green": "Grey-green",
+      "grey": "Grey",
+      "grey_blue": "Grey-blue",
+      "dark_blue": "Dark blue"
     }
   },
   "iq_outlet": {

@@ -11,6 +11,7 @@
 {% endcomment %}
 {%- unless product.has_only_default_variant -%}
   {% liquid
+    assign iq_herren_options = product.collections | where: 'id', 566472016136 | first
     assign size_option_name = block.settings.size_title | downcase
     assign size_chart_content = product.metafields.foxtheme.size_chart.value.content
     assign size_chart_modal_id = 'SizeChartModal-' | append: block.id
@@ -106,9 +107,9 @@
           class="form__label"
         >
           <div class="flex flex-wrap gap-2">
-            <span class="font-body-bold">{{ option.name }}:</span>
+            <span class="font-body-bold">{% render 'iq-color-label', value: option.name, herren_options: iq_herren_options %}:</span>
             <span data-selected-swatch-value="{{ option.name }}">
-              {%- render 'iq-color-label', value: option.selected_value -%}
+              {%- render 'iq-color-label', value: option.selected_value, herren_options: iq_herren_options -%}
             </span>
           </div>
           {%- if size_chart_content != blank and attach_size_chart -%}

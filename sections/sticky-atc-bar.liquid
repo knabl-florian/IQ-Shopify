@@ -2,6 +2,7 @@
   <link rel="stylesheet" href="{{ 'section-sticky-atc-bar.css' | asset_url }}">
   <script src="{{ 'sticky-atc-bar.js' | asset_url }}" defer="defer"></script>
   {%- liquid
+    assign iq_herren_options = product.collections | where: 'id', 566472016136 | first
     assign show_dynamic_checkout_buttons = section.settings.show_dynamic_checkout_buttons
 
     assign wrap_class = ''
@@ -72,7 +73,14 @@
                   selected="true"
                 {% endif %}
               >
-                {{ variant.title }}
+                {%- if request.locale.iso_code == 'en' and iq_herren_options != blank -%}
+                  {%- for option_value in variant.options -%}
+                    {%- unless forloop.first %} / {% endunless -%}
+                    {%- render 'iq-color-label', value: option_value, herren_options: iq_herren_options -%}
+                  {%- endfor -%}
+                {%- else -%}
+                  {{- variant.title -}}
+                {%- endif -%}
               </option>
             {%- endfor -%}
           </select>

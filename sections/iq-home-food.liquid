@@ -4,23 +4,23 @@
     assign en = true
   endif
   assign groups = 'daily,reward' | split: ','
-  assign reward_alt = section.settings.reward_alt
+  assign reward_alt = section.settings.personal_alt
   if en
-    assign reward_alt = section.settings.reward_alt_en
+    assign reward_alt = section.settings.personal_alt_en
   endif
 -%}
 <section class="iq-food" aria-labelledby="FoodHeading-{{ section.id }}">
-  <header class="iq-food__head">
-    <h2 id="FoodHeading-{{ section.id }}">{% if en %}{{ section.settings.heading_en | escape }}{% else %}{{ section.settings.heading | escape }}{% endif %}</h2>
-    {% if section.settings.link != blank %}<a class="iq-food__all" href="{{ section.settings.link }}">{% if en %}{{ section.settings.cta_en | escape }}{% else %}{{ section.settings.cta | escape }}{% endif %}<span aria-hidden="true"> →</span></a>{% endif %}
-  </header>
+  <h2 class="iq-food__sr" id="FoodHeading-{{ section.id }}">{% if en %}{{ section.settings.heading_en | escape }}{% else %}{{ section.settings.heading | escape }}{% endif %}</h2>
+  <div class="iq-food__layout">
+    {% if section.settings.personal_image != blank %}
+      <div class="iq-food__portrait">
+        {{ section.settings.personal_image | image_url: width: 1200 | image_tag: widths: '360,540,750,1000,1200', sizes: '(min-width: 1360px) 420px, (min-width: 990px) 32vw, 100vw', loading: 'lazy', alt: reward_alt }}
+      </div>
+    {% endif %}
   <div class="iq-food__groups">
     {% for group in groups %}
       <div class="iq-food__group iq-food__group--{{ group }}">
         <div class="iq-food__group-head">
-          {% if group == 'reward' and section.settings.reward_image != blank %}
-            {{ section.settings.reward_image | image_url: width: 180 | image_tag: widths: '90,180', sizes: '72px', loading: 'lazy', class: 'iq-food__moment', alt: reward_alt }}
-          {% endif %}
           <div>
             <h3>{% if group == 'daily' %}{% if en %}{{ section.settings.daily_heading_en | escape }}{% else %}{{ section.settings.daily_heading | escape }}{% endif %}{% else %}{% if en %}{{ section.settings.reward_heading_en | escape }}{% else %}{{ section.settings.reward_heading | escape }}{% endif %}{% endif %}</h3>
             <p>{% if group == 'daily' %}{% if en %}{{ section.settings.daily_body_en | escape }}{% else %}{{ section.settings.daily_body | escape }}{% endif %}{% else %}{% if en %}{{ section.settings.reward_body_en | escape }}{% else %}{{ section.settings.reward_body | escape }}{% endif %}{% endif %}</p>
@@ -45,6 +45,8 @@
       </div>
     {% endfor %}
   </div>
+  </div>
+  {% if section.settings.link != blank %}<div class="iq-food__footer"><a class="iq-food__all" href="{{ section.settings.link }}">{% if en %}{{ section.settings.cta_en | escape }}{% else %}{{ section.settings.cta | escape }}{% endif %}<span aria-hidden="true"> →</span></a></div>{% endif %}
 </section>
 {% stylesheet %}
 .iq-food{box-sizing:border-box;max-width:1360px;margin:0 auto;padding:28px 24px 36px;color:#171717;font-family:Archivo,sans-serif}
@@ -72,6 +74,22 @@
 .iq-food__availability{margin:5px 0 0;font:400 13px/1.4 Archivo,sans-serif}
 @media(max-width:989px){.iq-food__groups{gap:24px}.iq-food__group--reward{padding-left:24px}.iq-food__products{gap:12px}.iq-food__group-head h3{font-size:19px}}
 @media(max-width:749px){.iq-food{padding:24px 20px 30px}.iq-food__head{display:block;margin-bottom:22px}.iq-food__head h2{font-size:28px}.iq-food .iq-food__all{display:inline-block;margin-top:14px;min-height:44px;padding:10px 0}.iq-food__groups{grid-template-columns:minmax(0,1fr);gap:24px}.iq-food__group--reward{padding:22px 0 0;border-left:0;border-top:1px solid #DCDBD7}.iq-food__group-head{min-height:0;margin-bottom:12px}.iq-food__group-head h3{font-size:20px}.iq-food__group-head p{font-size:13px}.iq-food__products{gap:12px}.iq-food__image{aspect-ratio:1}.iq-food__product h4{font-size:14px;margin-top:10px}.iq-food__price{font-size:15px;margin-top:8px}.iq-food__group--reward .iq-food__image{height:100px;aspect-ratio:auto}}
+
+.iq-food__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.iq-food__layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:center}
+.iq-food__portrait{min-width:0;aspect-ratio:4/3}
+.iq-food__portrait img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.iq-food__group-head{display:block;min-height:110px;margin-bottom:12px}
+.iq-food__group-head h3{font:italic 800 clamp(23px,2.1vw,28px)/1.14 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+.iq-food__image{height:110px;aspect-ratio:auto}
+.iq-food__product h4{font-size:14px}
+.iq-food__price{font-size:15px}
+.iq-food__group--reward{padding-left:24px}
+.iq-food__groups{gap:24px}
+.iq-food__footer{margin-top:20px;text-align:right}
+.iq-food .iq-food__all{display:inline-block;min-height:44px;padding:10px 0}
+@media(min-width:750px) and (max-width:989px){.iq-food__layout{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}.iq-food__groups{grid-template-columns:minmax(0,1fr);gap:20px}.iq-food__group-head{min-height:0}.iq-food__group--reward{padding:18px 0 0;border-left:0;border-top:1px solid #DCDBD7}}
+@media(max-width:749px){.iq-food__layout{grid-template-columns:minmax(0,1fr);gap:24px}.iq-food__group-head{min-height:0}.iq-food__group-head h3{font-size:25px}.iq-food__group-head p{font-size:14px}.iq-food__group--reward{padding:22px 0 0}.iq-food__image{height:110px}.iq-food .iq-food__all{margin-top:0}.iq-food__footer{text-align:left;margin-top:12px}}
 {% endstylesheet %}
 
 {% schema %}
@@ -167,6 +185,21 @@
       "type": "text",
       "id": "reward_alt_en",
       "label": "Bildbeschreibung · EN"
+    },
+    {
+      "type": "image_picker",
+      "id": "personal_image",
+      "label": "Gemeinsames Foto · 4:3"
+    },
+    {
+      "type": "text",
+      "id": "personal_alt",
+      "label": "Foto · Beschreibung DE"
+    },
+    {
+      "type": "text",
+      "id": "personal_alt_en",
+      "label": "Photo · description EN"
     }
   ],
   "blocks": [

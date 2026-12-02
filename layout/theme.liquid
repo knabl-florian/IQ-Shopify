@@ -42,6 +42,14 @@
 {% endif %}
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    {%- if request.page_type == 'collection' and collection.handle == 'hundesport-jacken-herren' -%}
+      {%- assign iq_herren_mobile = images['iq-herrenjacken-winter-xerach-mobil-1600x1200.jpg'] -%}
+      {%- assign iq_herren_desktop = images['iq-herrenjacken-winter-xerach-desktop-1920x600.jpg'] -%}
+      {%- if iq_herren_mobile != blank and iq_herren_desktop != blank and content_for_layout contains 'iq-herrenjacken-winter-xerach-mobil-1600x1200.jpg' and content_for_layout contains 'iq-herrenjacken-winter-xerach-desktop-1920x600.jpg' -%}
+        <link rel="preload" as="image" media="(max-width:749px)" fetchpriority="high" href="{{ iq_herren_mobile | image_url: width: 750 }}" imagesrcset="{{ iq_herren_mobile | image_url: width: 400 }} 400w, {{ iq_herren_mobile | image_url: width: 600 }} 600w, {{ iq_herren_mobile | image_url: width: 750 }} 750w, {{ iq_herren_mobile | image_url: width: 800 }} 800w, {{ iq_herren_mobile | image_url: width: 1000 }} 1000w, {{ iq_herren_mobile | image_url: width: 1200 }} 1200w" imagesizes="100vw">
+        <link rel="preload" as="image" media="(min-width:750px)" fetchpriority="high" href="{{ iq_herren_desktop | image_url: width: 1920 }}" imagesrcset="{{ iq_herren_desktop | image_url: width: 800 }} 800w, {{ iq_herren_desktop | image_url: width: 1200 }} 1200w, {{ iq_herren_desktop | image_url: width: 1600 }} 1600w, {{ iq_herren_desktop | image_url: width: 1920 }} 1920w" imagesizes="100vw">
+      {%- endif -%}
+    {%- endif -%}
      <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
     <meta name="google-site-verification" content="pzxo5ahC87ULU_nUDTTV5fKkDHIlP43lZPnuFKEMPME" />  
@@ -310,6 +318,14 @@ document.addEventListener('click', function (e) {
           }
 
           function translateBundleHeader(lang) {
+            {%- assign iq_herren_product = product.collections | where: 'id', 566472016136 | first -%}
+            {%- if request.locale.iso_code == 'en' and iq_herren_product != blank %}
+            document.querySelectorAll('.xb_checkbox_upsell_discount_message').forEach(function (message) {
+              if (message.textContent.trim() === 'Der Rabatt wird beim Checkout angewendet.') {
+                message.textContent = {{ 'iq_translation.options.bundle_discount' | t | json }};
+              }
+            });
+            {%- endif %}
             var headers = document.querySelectorAll('.xb_bundle_header');
             if (!headers.length) return false;
 

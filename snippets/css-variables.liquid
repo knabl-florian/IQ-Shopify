@@ -480,12 +480,12 @@
 
 {%- unless settings.type_body_font.system? -%}
   {% comment %}theme-check-disable AssetPreload{% endcomment %}
-  <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin{% if request.page_type == 'product' %} media="(min-width: 768px)"{% endif %}>
+  <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin{% if request.page_type == 'product' %} media="(min-width: 768px)"{% elsif collection.handle == 'hundesport-jacken-herren' and request.page_type == 'collection' %} media="(min-width: 750px)"{% endif %}>
   {% comment %}theme-check-enable AssetPreload{% endcomment %}
 {%- endunless -%}
 {%- unless settings.type_header_font.system? -%}
   {% comment %}theme-check-disable AssetPreload{% endcomment %}
-  <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin{% if request.page_type == 'product' %} media="(min-width: 768px)"{% endif %}>
+  <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin{% if request.page_type == 'product' %} media="(min-width: 768px)"{% elsif collection.handle == 'hundesport-jacken-herren' and request.page_type == 'collection' %} media="(min-width: 750px)"{% endif %}>
   {% comment %}theme-check-enable AssetPreload{% endcomment %}
 {%- endunless -%}
 
@@ -494,7 +494,7 @@
     {%- assign iq_collection_bold_font = settings.type_body_font | font_modify: 'weight', '700' -%}
     {%- if iq_collection_bold_font != blank and iq_collection_bold_font != settings.type_body_font -%}
       {% comment %}theme-check-disable AssetPreload{% endcomment %}
-      <link rel="preload" as="font" href="{{ iq_collection_bold_font | font_url }}" type="font/woff2" crossorigin>
+      <link rel="preload" as="font" href="{{ iq_collection_bold_font | font_url }}" type="font/woff2" crossorigin{% if collection.handle == 'hundesport-jacken-herren' %} media="(min-width: 750px)"{% endif %}>
       {% comment %}theme-check-enable AssetPreload{% endcomment %}
     {%- endif -%}
   {%- endunless -%}
