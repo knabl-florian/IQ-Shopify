@@ -71,12 +71,6 @@
             "heading_size": "h3"
           }
         },
-        "iq_coat_fit": {
-          "type": "custom_liquid",
-          "settings": {
-            "custom_liquid": "{% if product.id == 10709846753544 %}\n<div class=\"iq-coat-fit\" style=\"padding:12px 16px;border-left:3px solid #A51D1B;background:#F3F3F1;color:#171717;line-height:1.5;\">\n{% if request.locale.iso_code == 'de' %}<strong>Hinweis zur Größe</strong><br>Der Wintermantel fällt gut eine halbe Größe größer aus als die IQ Multifunktionsjacke.{% else %}<strong>Sizing note</strong><br>The winter coat runs a generous half size larger than the IQ multifunctional jacket.{% endif %}\n</div>\n{% endif %}"
-          }
-        },
         "judge_me_reviews_preview_badge_f9Nc6i": {
           "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
           "settings": {}
@@ -119,11 +113,25 @@
             "custom_liquid": "{% if product.id == 10709813788936 or product.id == 10709814739208 %}\n{% assign sold_out_sizes = product.variants | where: 'available', false %}\n{% if sold_out_sizes.size > 0 %}\n<p class=\"iq-vest-restock\" style=\"margin:0;padding:12px 16px;border-left:3px solid #A51D1B;background:#F3F3F1;color:#171717;font-size:14px;line-height:1.5;\">\n{% if request.locale.iso_code == 'de' %}<strong>Deine Größe ist ausverkauft?</strong><br>Die ausverkauften Größen kommen im Laufe des Dezembers wieder.{% else %}<strong>Is your size sold out?</strong><br>Sold-out sizes will be back in stock during December.{% endif %}\n</p>\n{% endif %}\n{% endif %}"
           }
         },
+        "text_ph4K4H": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "{{ product.metafields.custom.sizing_note_text.value }}",
+            "text_style": "body"
+          }
+        },
+        "iq_coat_fit": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% assign iq_info = product.metafields.custom.iq_product_information %}\n\n{% if iq_info.value != blank %}\n\n  <style>\n    .iq-product-information p {\n      margin: 0 !important;\n    }\n\n    .iq-product-information p + p {\n      margin-top: 4px !important;\n    }\n  </style>\n\n  <div class=\"iq-product-information rte\"\n    style=\"padding:12px 16px;\n    border-left:3px solid #A51D1B;\n    background:#F3F3F1;\n    color:#171717;\n    line-height:1.5;\">\n\n    {{ iq_info | metafield_tag }}\n\n  </div>\n\n{% endif %}"
+          }
+        },
         "iq_xs_restock": {
           "type": "custom_liquid",
           "name": "Winter & MagDock – Nachschub",
           "settings": {
-            "custom_liquid": "{% if product.id == 10709846753544 %}\n<p class=\"iq-coat-restock\" style=\"margin:0;padding:12px 16px;border-left:3px solid #A51D1B;background:#F3F3F1;color:#171717;font-size:14px;line-height:1.5;\">\n{% if request.locale.iso_code == 'de' %}<strong>Deine Größe ist ausverkauft?</strong><br>Nachschub kommt in den ersten beiden Novemberwochen.{% else %}<strong>Is your size sold out?</strong><br>Restock arriving in the first two weeks of November.{% endif %}\n</p>\n{% endif %}\n{% assign iq_restock_now = 'now' | date: '%s' | plus: 0 %}\n{% assign iq_restock_sold_out = product.variants | where: 'available', false %}\n{% if iq_restock_now < 1794178800 and iq_restock_sold_out.size > 0 %}\n{% if product.id == 10709846688008 or product.id == 12082391908616 %}\n<p class=\"iq-week-restock\" style=\"margin:0;padding:12px 16px;border-left:3px solid #A51D1B;background:#F3F3F1;color:#171717;font-size:14px;line-height:1.5;\">\n{% if request.locale.iso_code == 'de' %}<strong>Nachschub wird diese Woche erwartet.</strong><br>Voraussichtliche Ankunft: 2.–8. November.{% else %}<strong>Restock expected this week.</strong><br>Expected arrival: 2–8 November.{% endif %}\n</p>\n{% endif %}\n{% endif %}"
+            "custom_liquid": "{% assign iq_restock = product.metafields.custom.iq_restock_information %}\n\n{% if iq_restock.value != blank %}\n\n  <style>\n    .iq-restock-information p {\n      margin: 0 !important;\n    }\n\n    .iq-restock-information p + p {\n      margin-top: 4px !important;\n    }\n  </style>\n\n  <div class=\"iq-restock-information rte\"\n    style=\"margin:0;\n    padding:12px 16px;\n    border-left:3px solid #A51D1B;\n    background:#F3F3F1;\n    color:#171717;\n    font-size:14px;\n    line-height:1.5;\">\n\n    {{ iq_restock | metafield_tag }}\n\n  </div>\n\n{% endif %}"
           }
         },
         "xboost_bundle_checkbox_upsell_fXe6aY": {
@@ -268,13 +276,14 @@
       },
       "block_order": [
         "title_4AQrFC",
-        "iq_coat_fit",
         "judge_me_reviews_preview_badge_f9Nc6i",
         "badges",
         "price",
         "inventory",
         "variant_picker",
         "iq_vest_restock",
+        "text_ph4K4H",
+        "iq_coat_fit",
         "iq_xs_restock",
         "xboost_bundle_checkbox_upsell_fXe6aY",
         "mini_image_upload_app_block_ztmB3F",

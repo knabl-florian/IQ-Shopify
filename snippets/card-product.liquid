@@ -168,6 +168,15 @@
 
   assign custom_tags = product.tags | where: 'tag__'
 
+  assign iq_show_new_badge = false
+  for product_tag in product.tags
+    assign normalized_tag = product_tag | downcase | strip
+    if normalized_tag == 'new'
+      assign iq_show_new_badge = true
+      break
+    endif
+  endfor
+
   assign atc_button_tag = 'a'
   unless settings.pcard_choose_options_actions == 'product_page'
     assign atc_button_tag = 'button'
@@ -347,8 +356,18 @@
           }
         </style>
       {%- endif -%}
-      {%- if product.available == false or on_sale or custom_tags.size > 0 -%}
+      {%- if product.available == false or on_sale or custom_tags.size > 0 or iq_show_new_badge -%}
         <div class="product-card__badge">
+
+          {%- if iq_show_new_badge -%}
+            <span class="f-badge f-badge--new">
+              {%- if request.locale.iso_code == 'de' -%}
+                NEU
+              {%- else -%}
+                NEW
+              {%- endif -%}
+            </span>
+        {%- endif -%}
           {%- if product.available == false and show_soldout -%}
             <span class="f-badge f-badge--soldout" aria-hidden="true">
               {{- 'products.product.sold_out' | t -}}
@@ -380,6 +399,9 @@
               assign tag_content = tag | split: '__' | last
               assign type = tag_content | split: '_' | first
               assign tag_name = tag_content | split: '_' | last
+              if type == 'new'
+                continue
+              endif
               if tag_name == 'auch als E-Book'
                 assign tag_name = 'products.product.also_as_ebook' | t
               endif

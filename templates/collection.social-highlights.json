@@ -15,8 +15,8 @@
         "button_BKKxf8": {
           "type": "button",
           "settings": {
-            "button_label": "Black Friday entdecken",
-            "button_link": "shopify://collections/black-friday-15-rabatt",
+            "button_label": "Jetzt entdecken",
+            "button_link": "https://iq-dogsport.de/",
             "button_style": "btn--primary"
           }
         }
@@ -32,7 +32,7 @@
       "name": "t:sections.image-with-text-overlay.name",
       "settings": {
         "container": "full",
-        "image": "shopify://shop_images/IQ-Black-Friday-Desktop-Final-1920x650.jpg",
+        "image": "shopify://shop_images/patricia-cafka-futter-DSC0377-beauty-1600x1200.jpg",
         "desktop_height": "adapt",
         "overlay_opacity": 0,
         "enable_parallax": false,
@@ -40,11 +40,36 @@
         "color_scheme": "",
         "content_position": "middle-left",
         "content_alignment": "left",
-        "image_mobile": "shopify://shop_images/IQ-Black-Friday-Mobile-Final-480x650.jpg",
+        "image_mobile": "shopify://shop_images/patricia-lucan-futter-hell-weich-1600x1200.jpg",
         "mobile_height": "adapt",
         "padding_top": 0,
         "padding_bottom": 0,
         "custom_class": ""
+      }
+    },
+    "iq_home_newsletter_rtT3VP": {
+      "type": "iq-home-newsletter",
+      "custom_css": [
+        "section {max-width: 1350px; margin: 0 auto !important;}"
+      ],
+      "name": "IQ Start · Newsletter",
+      "settings": {
+        "heading": "Mehr Wissen.",
+        "heading_en": "More knowledge.",
+        "heading_accent": "Früher dran.",
+        "heading_accent_en": "One step ahead.",
+        "intro": "Trainingstipps · Neue Produkte · Exklusive Vorteile",
+        "intro_en": "Training tips · New products · Exclusive benefits",
+        "cta": "Insider werden",
+        "cta_en": "Become an Insider",
+        "offer_amount": "10 %",
+        "offer_amount_en": "10 %",
+        "offer": "auf Deine erste Bestellung",
+        "offer_en": "off your first order",
+        "legal": "<p>Mit Deiner Anmeldung akzeptierst Du unsere <a href=\"/policies/privacy-policy\">Datenschutzbestimmungen</a>.</p>",
+        "legal_en": "<p>By signing up you accept our <a href=\"/en/policies/privacy-policy\">privacy policy</a>.</p>",
+        "offer_conditions": "IQ Dogsport Produkte (Drittprodukte ausgeschlossen)",
+        "offer_conditions_en": "IQ Dogsport products (third-party products excluded)"
       }
     },
     "breadcrumbs_Gxg9wp": {
@@ -521,31 +546,6 @@
         "heading_de": "",
         "heading_en": "",
         "replace_seo_collection": ""
-      }
-    },
-    "iq_home_newsletter_rtT3VP": {
-      "type": "iq-home-newsletter",
-      "custom_css": [
-        "section {max-width: 1350px; margin: 0 auto !important;}"
-      ],
-      "name": "IQ Start · Newsletter",
-      "settings": {
-        "heading": "Mehr Wissen.",
-        "heading_en": "More knowledge.",
-        "heading_accent": "Früher dran.",
-        "heading_accent_en": "One step ahead.",
-        "intro": "Trainingstipps · Neue Produkte · Exklusive Vorteile",
-        "intro_en": "Training tips · New products · Exclusive benefits",
-        "cta": "Insider werden",
-        "cta_en": "Become an Insider",
-        "offer_amount": "10 %",
-        "offer_amount_en": "10 %",
-        "offer": "auf Deine erste Bestellung",
-        "offer_en": "off your first order",
-        "legal": "<p>Mit Deiner Anmeldung akzeptierst Du unsere <a href=\"/policies/privacy-policy\">Datenschutzbestimmungen</a>.</p>",
-        "legal_en": "<p>By signing up you accept our <a href=\"/en/policies/privacy-policy\">privacy policy</a>.</p>",
-        "offer_conditions": "IQ Dogsport Produkte (Drittprodukte ausgeschlossen)",
-        "offer_conditions_en": "IQ Dogsport products (third-party products excluded)"
       }
     }
   },

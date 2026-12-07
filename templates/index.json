@@ -173,7 +173,7 @@
       ],
       "custom_css": [
         ".section--slideshow {padding-top: var(--header-height, 88px); background: #ffffff;}",
-        "@media (max-width: 749px) {:lang(en) .slideshow__title {font-size: 24px; line-height: 1.15; text-wrap: balance;}}"
+        "@media (max-width: 749px) {:lang(en) .slideshow__title {font-size: 24px; line-height: 1.15; text-wrap: balance; }}"
       ],
       "name": "Hero",
       "settings": {
@@ -428,25 +428,105 @@
       }
     },
     "iq_home_magdock_video": {
-  "type": "iq-product-film",
-  "name": "MagDock · Video in Aktion",
-  "settings": {
-    "button_color": "red",
-    "only_collection": "",
-    "video": "shopify://files/videos/iq-magdock-in-aktion-20261108_f9d121f5-4703-4539-8577-908a9f4cd91f.mp4",
-    "poster": "shopify://shop_images/iq-magdock-film-poster-20261108.jpg",
-    "product": "iq-futtertasche-magdock",
-    "heading_de": "Die Futtertasche zum Andocken.",
-    "heading_en": "The treat pouch that docks.",
-    "body_de": "<p>Magnetisch andocken. Mechanisch verriegeln. Per Lasche lösen. Im Video siehst Du, wie Du die Futtertasche befestigst und beim Training nutzt.</p>",
-    "body_en": "<p>Dock magnetically. Lock mechanically. Release with the pull tab. See how to attach the treat pouch and use it during training.</p>",
-    "button_de": "MagDock entdecken",
-    "button_en": "Discover MagDock"
-  },
-  "custom_css": [
-    "@media (min-width: 750px) { .iq-product-film__inner { grid-template-columns: max-content minmax(0, 1fr); column-gap: 32px; } .iq-product-film__media { justify-self: start; } }"
-  ]
-},
+      "type": "iq-product-film",
+      "custom_css": [
+        "@media (min-width: 750px) {.iq-product-film__inner {grid-template-columns: max-content minmax(0, 1fr); column-gap: 32px; } .iq-product-film__media {justify-self: start; }}"
+      ],
+      "name": "MagDock · Video in Aktion",
+      "settings": {
+        "button_color": "red",
+        "only_collection": "",
+        "video": "shopify://files/videos/iq-magdock-in-aktion-20261108_f9d121f5-4703-4539-8577-908a9f4cd91f.mp4",
+        "poster": "shopify://shop_images/iq-magdock-film-poster-20261108.jpg",
+        "product": "iq-futtertasche-magdock",
+        "heading_de": "Die Futtertasche zum Andocken.",
+        "heading_en": "The treat pouch that docks.",
+        "body_de": "<p>Magnetisch andocken. Mechanisch verriegeln. Per Lasche lösen. Im Video siehst Du, wie Du die Futtertasche befestigst und beim Training nutzt.</p>",
+        "body_en": "<p>Dock magnetically. Lock mechanically. Release with the pull tab. See how to attach the treat pouch and use it during training.</p>",
+        "button_de": "MagDock entdecken",
+        "button_en": "Discover MagDock"
+      }
+    },
+    "iq_new_drops_hxqdeK": {
+      "type": "iq-home-food",
+      "blocks": {
+        "food_horse": {
+          "type": "product",
+          "settings": {
+            "group": "daily",
+            "product": "farrado-pferd-getreidefrei-trockenfutter",
+            "title": "Sensitive Pferd · 12 kg",
+            "title_en": "Sensitive Horse · 12 kg"
+          }
+        },
+        "food_buffalo": {
+          "type": "product",
+          "settings": {
+            "group": "daily",
+            "product": "farrado-sensitive-bueffel-glutenfrei-trockenfutter",
+            "title": "Sensitive Büffel · 12 kg",
+            "title_en": "Sensitive Buffalo · 12 kg"
+          }
+        },
+        "food_performance": {
+          "type": "product",
+          "settings": {
+            "group": "daily",
+            "product": "farrado-sportcrock-performance-trockenfutter",
+            "title": "Sportcrock Performance · 14 kg",
+            "title_en": "Sportcrock Performance · 14 kg"
+          }
+        },
+        "reward_beef": {
+          "type": "product",
+          "settings": {
+            "group": "reward",
+            "product": "iq-pure-bites-rinderlunge-trainingshappen-mini",
+            "title": "Pure Bites Rinderlunge Mini",
+            "title_en": "Pure Bites Mini beef lung"
+          }
+        },
+        "reward_horse": {
+          "type": "product",
+          "settings": {
+            "group": "reward",
+            "product": "iq-pure-bites-pferdelunge-mini",
+            "title": "Pure Bites Pferdelunge Mini",
+            "title_en": "Pure Bites Mini horse lung"
+          }
+        }
+      },
+      "block_order": [
+        "food_horse",
+        "food_buffalo",
+        "food_performance",
+        "reward_beef",
+        "reward_horse"
+      ],
+      "name": "Futter & Belohnung · kompakt",
+      "settings": {
+        "heading": "Futter & Snacks",
+        "heading_en": "Food & training rewards",
+        "cta": "Futter & Snacks entdecken",
+        "cta_en": "Explore food & treats",
+        "link": "shopify://collections/trainingsfutter-supplemente",
+        "daily_heading": "Das füttern wir.",
+        "daily_heading_en": "What we feed.",
+        "daily_body": "Farrado für die tägliche Mahlzeit unserer Hunde.",
+        "daily_body_en": "Farrado for our dogs’ daily meals.",
+        "reward_heading": "Damit belohnen wir.",
+        "reward_heading_en": "How we reward.",
+        "reward_body": "Pure Bites als Belohnung in unserem Training.",
+        "reward_body_en": "Pure Bites as rewards in our training.",
+        "reward_alt": "Schwarzer Schäferhund fängt eine Belohnung.",
+        "sold_out": "Aktuell ausverkauft",
+        "sold_out_en": "Currently sold out",
+        "reward_alt_en": "Black German Shepherd catching a reward.",
+        "personal_image": "shopify://shop_images/patricia-lucan-futter-hell-weich-1600x1200.jpg",
+        "personal_alt": "Patricia Knabl mit Lucan von den Hexenjägern – Futter aus unserem Hundealltag.",
+        "personal_alt_en": "Patricia Knabl with Lucan von den Hexenjägern – food we use with our own dogs."
+      }
+    },
     "iq_home_snacks": {
       "type": "iq-home-feature",
       "blocks": {
@@ -491,6 +571,7 @@
         "beef",
         "horse"
       ],
+      "disabled": true,
       "name": "Snack-Fokus · Pure Bites",
       "settings": {
         "style": "snacks",
@@ -521,8 +602,7 @@
         "heading_accent": "",
         "heading_accent_en": "",
         "first_scale": 100
-      },
-      "disabled": true
+      }
     },
     "iq_home_knowledge": {
       "type": "iq-home-knowledge",
@@ -983,7 +1063,7 @@
     "iq_home_newsletter": {
       "type": "iq-home-newsletter",
       "custom_css": [
-        "section {max-width: 1350px;}"
+        "section {max-width: 1350px; margin: 0 auto !important;}"
       ],
       "name": "IQ Insider – kompakt",
       "settings": {
@@ -1126,80 +1206,6 @@
         "padding_bottom": 0,
         "custom_class": ""
       }
-    },
-    "iq_new_drops_hxqdeK": {
-      "type": "iq-home-food",
-      "name": "Futter & Belohnung · kompakt",
-      "settings": {
-        "heading": "Futter & Snacks",
-        "heading_en": "Food & training rewards",
-        "cta": "Futter & Snacks entdecken",
-        "cta_en": "Explore food & treats",
-        "link": "shopify://collections/trainingsfutter-supplemente",
-        "daily_heading": "Das füttern wir.",
-        "daily_heading_en": "What we feed.",
-        "daily_body": "Farrado für die tägliche Mahlzeit unserer Hunde.",
-        "daily_body_en": "Farrado for our dogs’ daily meals.",
-        "reward_heading": "Damit belohnen wir.",
-        "reward_heading_en": "How we reward.",
-        "reward_body": "Pure Bites als Belohnung in unserem Training.",
-        "reward_body_en": "Pure Bites as rewards in our training.",
-        "reward_alt": "Schwarzer Schäferhund fängt eine Belohnung.",
-        "reward_alt_en": "Black German Shepherd catching a reward.",
-        "sold_out": "Aktuell ausverkauft",
-        "sold_out_en": "Currently sold out",
-        "personal_image": "shopify://shop_images/patricia-lucan-futter-hell-weich-1600x1200.jpg",
-        "personal_alt": "Patricia Knabl mit Lucan von den Hexenjägern – Futter aus unserem Hundealltag.",
-        "personal_alt_en": "Patricia Knabl with Lucan von den Hexenjägern – food we use with our own dogs."
-      },
-      "blocks": {
-        "food_performance": {
-          "type": "product",
-          "settings": {
-            "group": "daily",
-            "product": "farrado-sportcrock-performance-trockenfutter",
-            "title": "Sportcrock Performance · 14 kg",
-            "title_en": "Sportcrock Performance · 14 kg"
-          }
-        },
-        "food_horse": {
-          "type": "product",
-          "settings": {
-            "group": "daily",
-            "product": "farrado-pferd-getreidefrei-trockenfutter",
-            "title": "Sensitive Pferd · 12 kg",
-            "title_en": "Sensitive Horse · 12 kg"
-          }
-        },
-        "food_buffalo": {
-          "type": "product",
-          "settings": {
-            "group": "daily",
-            "product": "farrado-sensitive-bueffel-glutenfrei-trockenfutter",
-            "title": "Sensitive Büffel · 12 kg",
-            "title_en": "Sensitive Buffalo · 12 kg"
-          }
-        },
-        "reward_beef": {
-          "type": "product",
-          "settings": {
-            "group": "reward",
-            "product": "iq-pure-bites-rinderlunge-trainingshappen-mini",
-            "title": "Pure Bites Rinderlunge Mini",
-            "title_en": "Pure Bites Mini beef lung"
-          }
-        },
-        "reward_horse": {
-          "type": "product",
-          "settings": {
-            "group": "reward",
-            "product": "iq-pure-bites-pferdelunge-mini",
-            "title": "Pure Bites Pferdelunge Mini",
-            "title_en": "Pure Bites Mini horse lung"
-          }
-        }
-      },
-      "block_order": ["food_horse", "food_buffalo", "food_performance", "reward_beef", "reward_horse"]
     },
     "video_with_text_wXUEBJ": {
       "type": "video-with-text",
