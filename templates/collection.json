@@ -261,50 +261,6 @@
         "desktop_uncropped": false
       }
     },
-    "iq_hosen_herren": {
-      "type": "iq-collection-hero",
-      "disabled": true,
-      "custom_css": [
-        "@media (max-width: 749px) {.iqcb .iqcb__copy .iqcb__title, .iqcb .iqcb__copy .iqcb__title span, .iqcb .iqcb__copy .iqcb__label, .iqcb .iqcb__copy .iqcb__description {text-shadow: 0 2px 6px rgba(23, 23, 23, 0.55); }}"
-      ],
-      "name": "IQ Collection Banner",
-      "settings": {
-        "only_collection": "zz-hosen-herren",
-        "require_collection": true,
-        "desktop_image": "shopify://shop_images/hosedesktop.jpg",
-        "mobile_image": "shopify://shop_images/hosemobil.jpg",
-        "mobile_layout": "below",
-        "text_tone": "light",
-        "accent_style": "brand",
-        "overlay_desktop": 0,
-        "overlay_mobile": 0,
-        "desktop_position": "center",
-        "show_mobile_label": true,
-        "focus_y": 50,
-        "title_de": "DIE HOSE,",
-        "accent_de": "DIE MEHR KANN.",
-        "description_de": "Stretch-Anteile, herausnehmbare Futtertaschen und eine versteckte Rückentasche.",
-        "mobile_description_de": "Stretch-Anteile, herausnehmbare Futtertaschen und eine versteckte Rückentasche.",
-        "label_de": "HUNDESPORTHOSEN",
-        "alt_de": "IQ Hundesporthosen im Einsatz beim Training mit Hund.",
-        "title_en": "TROUSERS THAT",
-        "accent_en": "DO MORE.",
-        "description_en": "Added stretch, removable treat pockets and a hidden back pocket.",
-        "mobile_description_en": "Added stretch, removable treat pockets and a hidden back pocket.",
-        "label_en": "DOG TRAINING TROUSERS",
-        "alt_en": "IQ dog training trousers in use during training with a dog.",
-        "mobile_position": "top",
-        "mobile_alignment": "left",
-        "mobile_tone": "light",
-        "heading_tag": "h1",
-        "button_de": "Hose entdecken",
-        "button_en": "Explore trousers",
-        "button_url": "",
-        "mobile_crop_4_3": false,
-        "mobile_focus_x": 50,
-        "desktop_uncropped": false
-      }
-    },
     "iq_hosen_main": {
       "type": "iq-collection-hero",
       "disabled": true,
@@ -1000,16 +956,6 @@
             "intro_en": ""
           }
         },
-        "iq_heading_5": {
-          "type": "iq_collection_heading",
-          "settings": {
-            "collection_handle": "hundesportbekleidung-damen",
-            "title_de": "Hundesportbekleidung für Damen",
-            "title_en": "Women’s dog training clothing",
-            "intro_de": "",
-            "intro_en": ""
-          }
-        },
         "iq_heading_6": {
           "type": "iq_collection_heading",
           "settings": {
@@ -1170,7 +1116,6 @@
         "iq_heading_1",
         "iq_heading_2",
         "iq_heading_4",
-        "iq_heading_5",
         "iq_heading_6",
         "iq_heading_7",
         "iq_heading_8",
@@ -1473,6 +1418,7 @@
             "alt_en": "IQ Multifunctional Jacket 4.0 Unisex in grey – front view",
             "cta_en": "Explore the MFJ 4.0",
             "benefits_en": "<ul><li>Waterproof to 20,000 mm with tough nylon Taslon fabric</li><li>Removable treat pockets, magnet compartments and a large rear pocket</li><li>Two MOLLE loops for the optional IQ MagDock Treat Pouch</li><li>Interchangeable sleeve patch for your own style, club or team</li></ul>",
+            "photo": "shopify://shop_images/Jacke-MFJ-Hundesport-grau-Unisex.jpg",
             "photo_url": "https://cdn.shopify.com/s/files/1/0625/2806/1688/files/Jacke-MFJ-Hundesport-grau-Unisex.jpg?v=1794323071",
             "photo_width": 1000,
             "photo_height": 1000,
@@ -1484,8 +1430,7 @@
             "link_primary_de": "",
             "link_primary_en": "",
             "link_secondary_de": "",
-            "link_secondary_en": "",
-            "photo": "shopify://shop_images/Jacke-MFJ-Hundesport-grau-Unisex.jpg"
+            "link_secondary_en": ""
           }
         },
         "men_training": {
@@ -1573,6 +1518,7 @@
             "alt_en": "IQ Softshell Jacket 3.0 Unisex – product view",
             "cta_en": "Explore the Softshell 3.0",
             "benefits_en": "<ul><li>Windproof and water-repellent with a stretchy outer fabric</li><li>Coated treat pockets and a rear pocket that expands with a zip</li><li>MOLLE attachment for the optional IQ MagDock Treat Pouch</li></ul>",
+            "photo": "shopify://shop_images/IQ-Softshell-schwarz-olive-unisex.jpg",
             "photo_url": "https://cdn.shopify.com/s/files/1/0625/2806/1688/files/IQ-Softshell-schwarz-olive-unisex.jpg?v=1795697599",
             "photo_width": 1000,
             "photo_height": 1000,
@@ -1584,8 +1530,7 @@
             "link_primary_de": "",
             "link_primary_en": "",
             "link_secondary_de": "",
-            "link_secondary_en": "",
-            "photo": "shopify://shop_images/IQ-Softshell-schwarz-olive-unisex.jpg"
+            "link_secondary_en": ""
           }
         }
       },
@@ -1901,9 +1846,9 @@
           "settings": {
             "only_collection": "hundesport-trainingszubehoer",
             "heading_de": "Fußarbeit und Belohnung: welches Zubehör passt?",
-            "text_de": "<p>Für den Aufbau der Fußposition in IGP und Obedience dient der <a href=\"/products/iq-positionsstab\">IQ Positionsstab</a> als visuelle Orientierung. Für die Belohnung mit Spielzeug kommen der <a href=\"/products/iq-magnetizer\">IQ Magnetizer</a> mit passendem Magnetsystem oder die <a href=\"/products/iq-magnettasche\">IQ Balltasche</a> infrage. Der <a href=\"/products/iq-premium-ringclicker\">IQ Ringclicker</a> sitzt am Finger und markiert den richtigen Moment.</p>",
+            "text_de": "<p>Für den Aufbau der Fußposition in IGP und Obedience dient der <a href=\"/products/iq-positionsstab\">IQ Positionsstab</a> als visuelle Orientierung. Für die Belohnung mit Spielzeug kommen der <a href=\"/products/iq-magnetizer\">IQ Magnetizer</a> mit passendem Magnetsystem oder die <a href=\"/products/iq-magnettasche\">IQ Balltasche</a> infrage. Der <a href=\"/products/iq-premium-ringclicker\">IQ Ringclicker</a> sitzt am Finger und markiert den richtigen Moment.</p><p><strong>Futter schnell griffbereit:</strong> <a href=\"/products/iq-futtertasche-magdock\">IQ MagDock</a> hat zwei Futterfächer und eine Öffnung, die beim Training offen bleibt. Ein Clip ist enthalten. Er passt an MOLLE-Loops, Gurtband bis 25 mm Breite und geeigneten Stoff bis Jeansstärke. Mit zusätzlichen Clips wechselst Du die Tasche zwischen Kleidungsstücken.</p><p><strong>Spielzeug verdeckt für die Fußarbeit:</strong> Die <a href=\"/products/iq-magnettasche\">IQ Balltasche</a> wird am linken Armausschnitt kompatibler Westen und Trainingsjacken befestigt, auch an der <a href=\"/products/iq-hundesportweste-4-0-unisex\">Hundesportweste 4.0</a>. Die Zugkordel gibt das Spielzeug frei. Bälle bis ca. 8 cm passen; das Spielzeug muss frei herausfallen können. MagDock und Balltasche haben unterschiedliche Befestigungen und Aufgaben.</p>",
             "heading_en": "Heelwork and rewards: which equipment fits?",
-            "text_en": "<p>For building heel position in IGP and obedience, the <a href=\"/en/products/metal-position-stick-igp-heel-training\">IQ Position Stick</a> provides a visual guide. For toy rewards, choose the <a href=\"/en/products/iq-magnetizer-magnetic-reward-adapter\">IQ Magnetizer</a> with a suitable magnetic system or the <a href=\"/en/products/magnet-pouch-hidden-reward-igp-heel-work\">IQ Ball Pouch</a>. The <a href=\"/en/products/ring-clicker-finger-mounted-igp-training\">IQ Ring Clicker</a> stays on your finger to mark the right moment.</p>",
+            "text_en": "<p>For building heel position in IGP and obedience, the <a href=\"/en/products/metal-position-stick-igp-heel-training\">IQ Position Stick</a> provides a visual guide. For toy rewards, choose the <a href=\"/en/products/iq-magnetizer-magnetic-reward-adapter\">IQ Magnetizer</a> with a suitable magnetic system or the <a href=\"/en/products/magnet-pouch-hidden-reward-igp-heel-work\">IQ Ball Pouch</a>. The <a href=\"/en/products/ring-clicker-finger-mounted-igp-training\">IQ Ring Clicker</a> stays on your finger to mark the right moment.</p><p><strong>Quick access to food rewards:</strong> <a href=\"/en/products/iq-magdock-treat-pouch\">IQ MagDock</a> has two treat compartments and an opening that stays open during training. One clip is included. It attaches to MOLLE loops, webbing up to 25 mm wide and suitable fabric up to denim thickness. Extra clips let you move the pouch between garments.</p><p><strong>Concealed toy rewards for heelwork:</strong> The <a href=\"/en/products/magnet-pouch-hidden-reward-igp-heel-work\">IQ Ball Pouch</a> attaches at the left arm opening of compatible vests and training jackets, including the <a href=\"/en/products/iq-hundesportweste-4-0-unisex\">Dog Training Vest 4.0</a>. Its drawcord releases the toy. Balls up to approximately 8 cm fit; the toy must be able to fall out freely. MagDock and the Ball Pouch have different attachments and purposes.</p>",
             "replace_description": false,
             "replace_seo": false
           }
@@ -2065,16 +2010,97 @@
         "heading_en": "",
         "replace_seo_collection": "hundesport-trainingszubehoer"
       }
+    },
+    "iq_damen_bekleidung_hero": {
+      "type": "iq-collection-hero",
+      "name": "IQ Collection Banner",
+      "settings": {
+        "only_collection": "hundesportbekleidung-damen",
+        "require_collection": true,
+        "desktop_image": "shopify://shop_images/iq-damen-03-desktop-clean.jpg",
+        "mobile_image": "shopify://shop_images/iq-damen-03-mobile-clean.jpg",
+        "mobile_layout": "below",
+        "text_tone": "light",
+        "accent_style": "marker",
+        "overlay_desktop": 0,
+        "overlay_mobile": 0,
+        "desktop_position": "center",
+        "show_mobile_label": false,
+        "focus_y": 45,
+        "title_de": "DU HAST VIEL VOR. DEINE BEKLEIDUNG MUSS MITHALTEN.",
+        "accent_de": "",
+        "description_de": "Robuste Stoffe, hochwertige Verarbeitung und Taschen dort, wo Du sie beim Training und unterwegs mit Deinem Hund brauchst. Entwickelt von aktiven Hundesportlern.",
+        "mobile_description_de": "Robuste Stoffe, hochwertige Verarbeitung und Taschen dort, wo Du sie beim Training und unterwegs mit Deinem Hund brauchst. Entwickelt von aktiven Hundesportlern.",
+        "label_de": "DAMENBEKLEIDUNG",
+        "alt_de": "Hundesportlerin mit Hund in IQ Softshelljacke.",
+        "title_en": "YOU HAVE PLANS. YOUR CLOTHING NEEDS TO KEEP UP.",
+        "accent_en": "",
+        "description_en": "Durable fabrics, quality workmanship and pockets where you need them when training or out with your dog. Developed by active dog sport enthusiasts.",
+        "mobile_description_en": "Durable fabrics, quality workmanship and pockets where you need them when training or out with your dog. Developed by active dog sport enthusiasts.",
+        "label_en": "WOMEN’S CLOTHING",
+        "alt_en": "Dog handler wearing an IQ softshell jacket with her dog.",
+        "mobile_position": "bottom",
+        "mobile_alignment": "center",
+        "mobile_tone": "light",
+        "heading_tag": "h1",
+        "button_de": "",
+        "button_en": "",
+        "button_url": "",
+        "mobile_crop_4_3": false,
+        "mobile_focus_x": 50,
+        "desktop_uncropped": false
+      }
+    },
+    "iq_herren_bekleidung_hero": {
+      "type": "iq-collection-hero",
+      "name": "IQ Collection Banner",
+      "settings": {
+        "only_collection": "hundesportbekleidung-herren",
+        "require_collection": true,
+        "desktop_image": "shopify://shop_images/herren-desktop-original.jpg",
+        "mobile_image": "shopify://shop_images/herren-mobile-original.jpg",
+        "mobile_layout": "below",
+        "text_tone": "light",
+        "accent_style": "marker",
+        "overlay_desktop": 0,
+        "overlay_mobile": 0,
+        "desktop_position": "center",
+        "show_mobile_label": false,
+        "focus_y": 45,
+        "title_de": "DEIN TRAINING VERLANGT QUALITÄT.",
+        "accent_de": "",
+        "description_de": "Robuste Stoffe, hochwertige Verarbeitung und Taschen dort, wo Du sie brauchst. Von aktiven Hundesportlern entwickelt – für Deine Arbeit mit Hund.",
+        "mobile_description_de": "Robuste Stoffe, hochwertige Verarbeitung und Taschen dort, wo Du sie brauchst. Von aktiven Hundesportlern entwickelt – für Deine Arbeit mit Hund.",
+        "label_de": "HERRENBEKLEIDUNG",
+        "alt_de": "Hundesportler in IQ Softshelljacke mit Malinois beim Training.",
+        "title_en": "YOUR TRAINING DEMANDS QUALITY.",
+        "accent_en": "",
+        "description_en": "Durable fabrics, quality workmanship and pockets where you need them. Developed by active dog sport enthusiasts – for working with your dog.",
+        "mobile_description_en": "Durable fabrics, quality workmanship and pockets where you need them. Developed by active dog sport enthusiasts – for working with your dog.",
+        "label_en": "MEN’S CLOTHING",
+        "alt_en": "Dog handler wearing an IQ softshell jacket while training with a Malinois.",
+        "mobile_position": "bottom",
+        "mobile_alignment": "center",
+        "mobile_tone": "light",
+        "heading_tag": "h1",
+        "button_de": "",
+        "button_en": "",
+        "button_url": "",
+        "mobile_crop_4_3": false,
+        "mobile_focus_x": 50,
+        "desktop_uncropped": false
+      }
     }
   },
   "order": [
+    "iq_damen_bekleidung_hero",
+    "iq_herren_bekleidung_hero",
     "iq_collection_hero_mkUEaN",
     "iq_damen_hero",
     "iq_collection_hero_JeepWE",
     "iq_collection_hero_pQ6Nc6",
     "iq_collection_hero_Vc6pjz",
     "iq_collection_hero_wA8hfy",
-    "iq_hosen_herren",
     "iq_hosen_main",
     "iq_collection_hero_Jm6jqA",
     "iq_collection_navigation_WCq9Pa",

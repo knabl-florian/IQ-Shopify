@@ -42,6 +42,27 @@
 {% endif %}
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    {%- liquid
+      assign iq_mobile_loading_collections = 'hundesport-westen,hundesport-jacken,hundesport-jacken-damen' | split: ','
+      assign iq_mobile_loading_priority = false
+      if request.page_type == 'collection' and iq_mobile_loading_collections contains collection.handle
+        assign iq_mobile_loading_priority = true
+      endif
+    -%}
+    {%- if iq_mobile_loading_priority -%}
+      {%- comment -%}Use the rendered hero source so editor image changes and responsive sizes stay in sync.{%- endcomment -%}
+      {%- assign iq_hero_parts = content_for_layout | split: '<picture class="iqcb__picture">' -%}
+      {%- if iq_hero_parts.size > 1 -%}
+        {%- assign iq_hero_picture = iq_hero_parts[1] | split: '</picture>' | first -%}
+        {%- assign iq_hero_source = iq_hero_picture | split: '<source ' | last | split: '>' | first -%}
+        {%- if iq_hero_source contains 'media="(max-width:749px)"' and iq_hero_source contains 'srcset="' and iq_hero_source contains 'sizes="' -%}
+          {%- assign iq_hero_srcset = iq_hero_source | split: 'srcset="' | last | split: '"' | first | replace: '&amp;', '&' -%}
+          {%- assign iq_hero_sizes = iq_hero_source | split: 'sizes="' | last | split: '"' | first -%}
+          {%- assign iq_hero_fallback = iq_hero_srcset | split: ', ' | first | split: ' ' | first -%}
+          <link rel="preload" as="image" media="(max-width:749px)" fetchpriority="high" href="{{ iq_hero_fallback | escape }}" imagesrcset="{{ iq_hero_srcset | escape }}" imagesizes="{{ iq_hero_sizes | escape }}">
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
     {%- if request.page_type == 'collection' and collection.handle == 'hundesport-jacken-herren' -%}
       {%- assign iq_herren_mobile = images['iq-herrenjacken-winter-xerach-mobil-1600x1200.jpg'] -%}
       {%- assign iq_herren_desktop = images['iq-herrenjacken-winter-xerach-desktop-1920x600.jpg'] -%}
@@ -110,7 +131,13 @@
       endif
       render 'css-variables'
 
-      echo 'vendor.css' | asset_url | stylesheet_tag: preload: true
+      if iq_mobile_loading_priority
+        echo '<style data-iq-inline-vendor>'
+        echo 'vendor.css' | inline_asset_content
+        echo '</style>'
+      else
+        echo 'vendor.css' | asset_url | stylesheet_tag: preload: true
+      endif
       echo 'theme.css' | asset_url | stylesheet_tag: preload: true
       echo 'custom.css' | asset_url | stylesheet_tag: preload: true
       assign iq_collection_standard = false
@@ -448,6 +475,7 @@ document.addEventListener('click', function (e) {
     {% section 'iq-button-colors' %}
     </body>
 </html>
+
 
 
 

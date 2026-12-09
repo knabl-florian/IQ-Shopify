@@ -6,6 +6,16 @@
   endif
 -%}
 <section class="iqh iqh-wrap iqh-products"><header class="iqh-head"><p class="iqh-eyebrow">{% if en and section.settings.eyebrow_en != blank %}{{ section.settings.eyebrow_en | escape }}{% else %}{{ section.settings.eyebrow | escape }}{% endif %}</p><h2 class="iqh-heading">{% if en and section.settings.heading_en != blank %}{{ section.settings.heading_en | escape }}{% else %}{{ section.settings.heading | escape }}{% endif %}</h2></header><p class="iqh-intro">{% if en and section.settings.intro_en != blank %}{{ section.settings.intro_en | escape }}{% else %}{{ section.settings.intro | escape }}{% endif %}</p><div class="iqh-product-grid">{% for block in section.blocks %}{% assign item = block.settings.product %}{% if item != blank %}<article class="iqh-product" {{ block.shopify_attributes }}><a class="iqh-product-image" href="{{ item.url }}">{% assign product_image = block.settings.image | default: item.featured_image %}{{ product_image | image_url: width: 900 | image_tag: widths: '240,360,540,720,900', sizes: '(min-width: 990px) 390px, (min-width: 750px) 30vw, 80vw', loading: 'lazy', alt: item.title }}{% if block.settings.badge != blank %}<span class="iqh-badge">{% if en and block.settings.badge_en != blank %}{{ block.settings.badge_en | escape }}{% else %}{{ block.settings.badge | escape }}{% endif %}</span>{% endif %}</a><div class="iqh-product-copy"><h3><a href="{{ item.url }}">{% if block.settings.title != blank %}{% if en and block.settings.title_en != blank %}{{ block.settings.title_en | escape }}{% else %}{{ block.settings.title | escape }}{% endif %}{% else %}{{ item.title | escape }}{% endif %}</a></h3><p>{% if en and block.settings.description_en != blank %}{{ block.settings.description_en | escape }}{% else %}{{ block.settings.description | escape }}{% endif %}</p><div class="iqh-product-bottom"><span class="iqh-price">{% if item.price_varies %}{% if en %}From {% else %}Ab {% endif %}{% endif %}{{ item.price | money }}</span></div>{% unless item.available %}<p class="iqh-availability">{% if en %}Currently sold out{% else %}Aktuell ausverkauft{% endif %}</p>{% endunless %}{% if block.settings.extra_link != blank %}<a class="iqh-text-link iqh-product-extra" href="{% if en and block.settings.extra_link_en != blank %}{{ block.settings.extra_link_en }}{% else %}{{ block.settings.extra_link }}{% endif %}">{% if en %}{{ block.settings.extra_cta_en | escape }}{% else %}{{ block.settings.extra_cta | escape }}{% endif %} →</a>{% endif %}</div></article>{% endif %}{% endfor %}</div>{% if section.settings.link != blank %}<a class="iqh-text-link iqh-products-link" href="{% if en and section.settings.link_en != blank %}{{ section.settings.link_en }}{% else %}{{ section.settings.link }}{% endif %}">{% if en and section.settings.cta_en != blank %}{{ section.settings.cta_en | escape }}{% else %}{{ section.settings.cta | escape }}{% endif %} <span aria-hidden="true">→</span></a>{% endif %}</section>
+{% style %}
+#shopify-section-{{ section.id }} .iqh-product-image { display:flex; align-items:center; justify-content:center; }
+#shopify-section-{{ section.id }} .iqh-product-image > img { object-position:50% 50% !important; margin-inline:auto; }
+#shopify-section-{{ section.id }} .iqh-product-copy { text-align:center; width:100%; min-width:0; }
+#shopify-section-{{ section.id }} .iqh-product h3 { width:100%; max-width:none; white-space:normal; word-break:normal; overflow-wrap:normal; hyphens:none; text-wrap:wrap; }
+#shopify-section-{{ section.id }} .iqh-product h3 a { display:inline; white-space:normal; word-break:normal; overflow-wrap:normal; hyphens:none; }
+#shopify-section-{{ section.id }} .iqh-product-copy > p { white-space:normal; word-break:normal; overflow-wrap:normal; hyphens:none; }
+#shopify-section-{{ section.id }} .iqh.iqh-products .iqh-product-bottom { justify-content:center; }
+@media(min-width:750px) and (max-width:989px) { #shopify-section-{{ section.id }} .iqh-product h3 { font-size:16px; } }
+{% endstyle %}
 {% schema %}
 {
   "name": "IQ Start · Neuheiten",
@@ -61,7 +71,7 @@
       "label": "Link · EN"
     }
   ],
-  "max_blocks": 6,
+  "max_blocks": 8,
   "blocks": [
     {
       "type": "product",
@@ -139,3 +149,10 @@
 }
 {% endschema %}
 
+
+
+
+
+{% style %}
+@media(min-width:990px){#shopify-section-{{ section.id }} .iqh-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#shopify-section-{{ section.id }} .iqh-product-image{height:250px;min-height:0;aspect-ratio:auto}}
+{% endstyle %}

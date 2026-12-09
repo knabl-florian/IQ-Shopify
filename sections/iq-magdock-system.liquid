@@ -1,0 +1,336 @@
+{{ 'iq-magdock-system.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'iq-magdock-system.js' | asset_url }}" defer></script>
+{% liquid
+  assign s = section.settings
+  assign suffix = '_de'
+  if request.locale.iso_code == 'en'
+    assign suffix = '_en'
+  endif
+  assign title_key = 'heading' | append: suffix
+  assign body_key = 'body' | append: suffix
+  assign kicker_key = 'eyebrow' | append: suffix
+  assign button_key = 'button' | append: suffix
+  assign feature_key = 'features' | append: suffix
+  assign models_key = 'models_heading' | append: suffix
+  assign note_key = 'note' | append: suffix
+  assign clip_key = 'clip_label' | append: suffix
+  assign video_key = 'video_alt' | append: suffix
+  assign heading = s[title_key]
+  assign film = s.video
+  assign poster = s.poster | default: film.preview_image
+  assign poster_url = poster | image_url: width: 800
+%}
+<section class="iqmd" aria-labelledby="IQMagDock-{{ section.id }}" style="--iqmd-surface:{{ s.background }};--iqmd-ink:{{ s.text_color }};--iqmd-accent:{{ s.accent }}">
+  <div class="iqmd__feature">
+    <div class="iqmd__media">
+      {% if film != blank %}
+        <iq-magdock-loop data-auto="{{ s.autoplay }}">
+          {{ film | video_tag: controls: true, autoplay: false, loop: true, muted: true, playsinline: true, preload: 'none', loading: 'lazy', poster: poster_url, image_size: '800x', aria-label: s[video_key] }}
+        </iq-magdock-loop>
+      {% elsif poster != blank %}
+        {{ poster | image_url: width: 800 | image_tag: loading: 'lazy', widths: '360,540,720,800', sizes: '(min-width: 750px) 360px, calc(100vw - 40px)', alt: s[video_key] }}
+      {% endif %}
+    </div>
+    <div class="iqmd__copy">
+      <p class="iqmd__eyebrow">{{ s[kicker_key] | escape }}</p>
+      <h2 id="IQMagDock-{{ section.id }}">{{ heading | escape | newline_to_br }}</h2>
+      <div class="iqmd__benefits"><div class="iqmd__benefit"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16h32l-3 27H11z M8 16c0-10 32-10 32 0 M16 9v9 M32 9v9"/></svg><div><h3>{% assign benefit_title = 'benefit_1_title' | append: suffix %}{% assign benefit_body = 'benefit_1_body' | append: suffix %}{{ s[benefit_title] | escape }}</h3><p>{{ s[benefit_body] | escape }}</p></div></div><div class="iqmd__benefit"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15v20c0 10 18 10 18 0V15 M15 25h18 M10 8l5 7 6-7 M27 8l6 7 6-7"/></svg><div><h3>{% assign benefit_title = 'benefit_2_title' | append: suffix %}{% assign benefit_body = 'benefit_2_body' | append: suffix %}{{ s[benefit_title] | escape }}</h3><p>{{ s[benefit_body] | escape }}</p></div></div><div class="iqmd__benefit"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h27l-6-6 M37 17l-6 6 M38 33H11l6 6 M11 33l6-6"/></svg><div><h3>{% assign benefit_title = 'benefit_3_title' | append: suffix %}{% assign benefit_body = 'benefit_3_body' | append: suffix %}{{ s[benefit_title] | escape }}</h3><p>{{ s[benefit_body] | escape }}</p></div></div></div>
+      <div class="iqmd__body">{{ s[body_key] }}</div>
+      <div class="iqmd__features">{{ s[feature_key] }}</div>
+      {% if s.product != blank %}<a class="iqmd__cta" href="{{ s.product.url }}">{{ s[button_key] | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+      <div class="iqmd__note">{{ s[note_key] }}</div>
+      {% if s.clip != blank %}<a class="iqmd__clip" href="{{ s.clip.url }}">{{ s[clip_key] | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+    </div>
+  </div>
+  {% if section.blocks.size > 0 %}
+    <div class="iqmd__models">
+      <h3>{{ s[models_key] | escape }}</h3>
+      <div class="iqmd__grid">
+        {% for block in section.blocks %}
+          {% liquid
+            assign item = block.settings.product
+            assign image = block.settings.image | default: item.featured_image
+            assign label_key = 'label' | append: suffix
+            assign alt_key = 'alt' | append: suffix
+            assign second_key = 'second_label' | append: suffix
+            assign label = block.settings[label_key] | default: item.title
+            assign image_alt = block.settings[alt_key] | default: label
+          %}
+          {% if item != blank %}
+            <article class="iqmd__model" {{ block.shopify_attributes }}>
+              <a class="iqmd__product" href="{{ item.url }}">
+                {% if image != blank %}{{ image | image_url: width: 240 | image_tag: widths: '80,120,160,240', sizes: '(min-width:750px) 110px, 16vw', loading: 'lazy', alt: image_alt }}{% endif %}
+                <span>{{ label | escape }} <span aria-hidden="true">→</span></span>
+              </a>
+              {% if block.settings.second_product != blank %}<a class="iqmd__second" href="{{ block.settings.second_product.url }}">{{ block.settings[second_key] | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "IQ MagDock System",
+  "settings": [
+    {
+      "type": "video",
+      "id": "video",
+      "label": "MagDock-Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Startbild (optional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Stumm automatisch in Schleife abspielen",
+      "default": true
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "MagDock Futtertasche"
+    },
+    {
+      "type": "product",
+      "id": "clip",
+      "label": "Zusätzlicher Clip"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_de",
+      "label": "Dachzeile · DE"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_en",
+      "label": "Dachzeile · EN"
+    },
+    {
+      "type": "textarea",
+      "id": "heading_de",
+      "label": "Überschrift · DE"
+    },
+    {
+      "type": "textarea",
+      "id": "heading_en",
+      "label": "Überschrift · EN"
+    },
+    {
+      "type": "richtext",
+      "id": "body_de",
+      "label": "Erklärung · DE"
+    },
+    {
+      "type": "richtext",
+      "id": "body_en",
+      "label": "Erklärung · EN"
+    },
+    {
+      "type": "richtext",
+      "id": "features_de",
+      "label": "Weitere Funktionen · DE"
+    },
+    {
+      "type": "richtext",
+      "id": "features_en",
+      "label": "Weitere Funktionen · EN"
+    },
+    {
+      "type": "text",
+      "id": "button_de",
+      "label": "Hauptbutton · DE"
+    },
+    {
+      "type": "text",
+      "id": "button_en",
+      "label": "Hauptbutton · EN"
+    },
+    {
+      "type": "text",
+      "id": "models_heading_de",
+      "label": "Kompatible Modellreihen · DE"
+    },
+    {
+      "type": "text",
+      "id": "models_heading_en",
+      "label": "Kompatible Modellreihen · EN"
+    },
+    {
+      "type": "richtext",
+      "id": "note_de",
+      "label": "Lieferumfang-Hinweis · DE"
+    },
+    {
+      "type": "richtext",
+      "id": "note_en",
+      "label": "Lieferumfang-Hinweis · EN"
+    },
+    {
+      "type": "text",
+      "id": "clip_label_de",
+      "label": "Link zum Clip · DE"
+    },
+    {
+      "type": "text",
+      "id": "clip_label_en",
+      "label": "Link zum Clip · EN"
+    },
+    {
+      "type": "text",
+      "id": "video_alt_de",
+      "label": "Videobeschreibung / Alternativtext · DE"
+    },
+    {
+      "type": "text",
+      "id": "video_alt_en",
+      "label": "Videobeschreibung / Alternativtext · EN"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Hintergrund",
+      "default": "#F3F3F1"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#171717"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Akzent",
+      "default": "#A51D1B"
+    },
+    {
+      "type": "text",
+      "id": "benefit_1_title_de",
+      "label": "Vorteil 1 · title_de"
+    },
+    {
+      "type": "text",
+      "id": "benefit_1_body_de",
+      "label": "Vorteil 1 · body_de"
+    },
+    {
+      "type": "text",
+      "id": "benefit_1_title_en",
+      "label": "Vorteil 1 · title_en"
+    },
+    {
+      "type": "text",
+      "id": "benefit_1_body_en",
+      "label": "Vorteil 1 · body_en"
+    },
+    {
+      "type": "text",
+      "id": "benefit_2_title_de",
+      "label": "Vorteil 2 · title_de"
+    },
+    {
+      "type": "text",
+      "id": "benefit_2_body_de",
+      "label": "Vorteil 2 · body_de"
+    },
+    {
+      "type": "text",
+      "id": "benefit_2_title_en",
+      "label": "Vorteil 2 · title_en"
+    },
+    {
+      "type": "text",
+      "id": "benefit_2_body_en",
+      "label": "Vorteil 2 · body_en"
+    },
+    {
+      "type": "text",
+      "id": "benefit_3_title_de",
+      "label": "Vorteil 3 · title_de"
+    },
+    {
+      "type": "text",
+      "id": "benefit_3_body_de",
+      "label": "Vorteil 3 · body_de"
+    },
+    {
+      "type": "text",
+      "id": "benefit_3_title_en",
+      "label": "Vorteil 3 · title_en"
+    },
+    {
+      "type": "text",
+      "id": "benefit_3_body_en",
+      "label": "Vorteil 3 · body_en"
+    }
+  ],
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "compatible_product",
+      "name": "Kompatibles Produkt",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Hauptprodukt"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Produktbild (optional)"
+        },
+        {
+          "type": "text",
+          "id": "label_de",
+          "label": "Kurzer Produktname · DE"
+        },
+        {
+          "type": "text",
+          "id": "label_en",
+          "label": "Kurzer Produktname · EN"
+        },
+        {
+          "type": "text",
+          "id": "alt_de",
+          "label": "Bildbeschreibung · DE"
+        },
+        {
+          "type": "text",
+          "id": "alt_en",
+          "label": "Bildbeschreibung · EN"
+        },
+        {
+          "type": "product",
+          "id": "second_product",
+          "label": "Zweites Modell (optional)"
+        },
+        {
+          "type": "text",
+          "id": "second_label_de",
+          "label": "Link zum zweiten Modell · DE"
+        },
+        {
+          "type": "text",
+          "id": "second_label_en",
+          "label": "Link zum zweiten Modell · EN"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "IQ MagDock System"
+    }
+  ]
+}
+{% endschema %}
+
+
+

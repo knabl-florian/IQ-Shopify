@@ -56,6 +56,17 @@
     <div class="swiper-wrapper">
       {%- for block in section.blocks -%}
         {%- liquid
+          assign mobile_ice = false
+          assign mobile_summary = blank
+          assign mobile_product = blank
+          if block.settings.iq_mobile_ice and show_text_below and slider_layout != 'split'
+            assign mobile_ice = true
+            assign lang = request.locale.iso_code | slice: 0, 2
+            assign product_key = 'mobile_product_' | append: lang
+            assign summary_key = 'mobile_summary_' | append: lang
+            assign mobile_product = block.settings[product_key]
+            assign mobile_summary = block.settings[summary_key]
+          endif
           assign image_element = 'image-lazy'
           assign loading = 'lazy'
           assign fetchpriority = 'low'
@@ -71,7 +82,7 @@
           endif
         -%}
         <div
-          class="swiper-slide"
+          class="swiper-slide{% if mobile_ice %} iq-slide-ice{% endif %}"
           role="group"
           data-index="{{ forloop.index0 }}"
           aria-roledescription="{{ 'sections.slideshow.slide' | t }}"
@@ -200,7 +211,7 @@
               tabindex="-1"
             >
               <div class="slideshow__text rich-text text-{{ text_alignment_mobile }} md:text-{{ text_alignment }}">
-                {%- unless block.settings.subheading == blank -%}
+                {%- unless block.settings.subheading == blank and mobile_product == blank -%}
                   <div class="slideshow__subtitle rich-text__subheading text-subheading">
                     {% if iq_static_hero %}<div class="block">{% else %}<motion-element
                       data-motion="fade-up"
@@ -209,7 +220,12 @@
                       hold
                       class="block"
                     >{% endif %}
-                      {{- block.settings.subheading -}}
+                      {%- if mobile_product != blank -%}
+                        <span class="iq-hero-full-copy">{{ block.settings.subheading }}</span>
+                        <span class="iq-hero-mobile-copy" hidden>{{ mobile_product | escape }}</span>
+                      {%- else -%}
+                        {{- block.settings.subheading -}}
+                      {%- endif -%}
                     {% if iq_static_hero %}</div>{% else %}</motion-element>{% endif %}
                   </div>
                   {%- assign animate_delay = animate_delay | plus: 100 -%}
@@ -228,7 +244,7 @@
                   </h1>
                   {%- assign animate_delay = animate_delay | plus: 100 -%}
                 {%- endunless -%}
-                {%- unless block.settings.description == blank -%}
+                {%- unless block.settings.description == blank and mobile_summary == blank -%}
                   {% if iq_static_hero %}<div class="block slideshow__description {{ description_size }} rich-text__text rte">{% else %}<motion-element
                     class="block slideshow__description {{ description_size }} rich-text__text rte"
                     data-motion="fade-up"
@@ -236,7 +252,12 @@
                     data-text
                     hold
                   >{% endif %}
-                    {{- block.settings.description -}}
+                    {%- if mobile_summary != blank -%}
+                      <div class="iq-hero-full-copy">{{ block.settings.description }}</div>
+                      <p class="iq-hero-mobile-copy" hidden>{{ mobile_summary | escape }}</p>
+                    {%- else -%}
+                      {{- block.settings.description -}}
+                    {%- endif -%}
                   {% if iq_static_hero %}</div>{% else %}</motion-element>{% endif %}
                   {%- assign animate_delay = animate_delay | plus: 100 -%}
                 {%- endunless -%}
@@ -735,6 +756,11 @@
           ],
           "default": "btn--primary"
         },
+        {"type": "checkbox", "id": "iq_mobile_ice", "label": "Kompakter weißer Textblock mit großem Mobilbild", "default": false},
+        {"type": "text", "id": "mobile_product_de", "label": "Produktzeile mobil · DE"},
+        {"type": "text", "id": "mobile_product_en", "label": "Produktzeile mobil · EN"},
+        {"type": "text", "id": "mobile_summary_de", "label": "Kurzbeschreibung mobil · DE"},
+        {"type": "text", "id": "mobile_summary_en", "label": "Kurzbeschreibung mobil · EN"},
         {
           "type": "checkbox",
           "id": "split_title",
@@ -1017,3 +1043,137 @@
 .iq-home-trust-main{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.iq-home-trust-rating{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}.iq-home-trust-count{white-space:nowrap}.iq-home-hero-stars{color:#FFB400;font-size:25px;letter-spacing:1px;white-space:nowrap}.iq-home-hero-trust>div:last-child{font-size:14px;font-weight:400;margin-top:4px}
 @media(max-width:749px){.iq-home-hero-trust{font-size:15px;margin-top:16px}.iq-home-trust-main{flex-direction:column;align-items:flex-start;gap:2px}.iq-home-hero-stars{font-size:22px}.iq-home-hero-trust>div:last-child{font-size:13px}}
 {% endstylesheet %}
+
+
+{% style %}
+@media(min-width:990px){
+#shopify-section-{{ section.id }} .slideshow__item-wrap,#shopify-section-{{ section.id }} .slideshow__bg,#shopify-section-{{ section.id }} .slideshow__content{height:min(52vw,940px);min-height:0;max-height:940px}
+#shopify-section-{{ section.id }} .slideshow__bg img{object-fit:cover;object-position:center 25%}
+#shopify-section-{{ section.id }} .slideshow__bg{background:#F3F3F1}
+}
+#shopify-section-{{ section.id }} .iq-home-hero-trust{color:#171717;text-shadow:none}
+{% endstyle %}
+
+
+{% style %}
+@media (max-width:767.98px) {
+  #shopify-section-{{ section.id }} .slideshow-content-mobile--below .slideshow__text { padding-top:18px; }
+  #shopify-section-{{ section.id }} .slideshow-content-mobile--below .slideshow__subtitle { margin-bottom:8px; }
+  #shopify-section-{{ section.id }} .slideshow-content-mobile--below .slideshow__subtitle,
+  #shopify-section-{{ section.id }} .slideshow-content-mobile--below .slideshow__subtitle > * { font-family:Archivo,sans-serif;font-size:13px;font-weight:700;font-style:normal;line-height:1.35; }
+  #shopify-section-{{ section.id }} .slideshow-content-mobile--below .slideshow__description { margin-top:8px; }
+  #shopify-section-{{ section.id }} .slideshow-content-mobile--below .slideshow__buttons { margin-top:12px; }
+  #shopify-section-{{ section.id }} .slideshow-content-mobile--below .iq-home-hero-trust { margin-top:10px; }
+  #shopify-section-{{ section.id }} .slideshow-content-mobile--below .iq-home-hero-trust > div:last-child { display:none; }
+}
+
+@media (max-width:767.98px) {
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__bg {
+    --aspect-ratio-mobile:1.04!important;
+    aspect-ratio:1.04;
+    height:auto;
+    min-height:0;
+    max-height:none;
+    padding:0;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__bg::before { display:none; }
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__bg img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__content {
+    padding:0;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__text {
+    box-sizing:border-box;
+    width:100%;
+    max-width:none;
+    padding:14px 19px 0;
+    text-align:left;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__content,
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__text,
+  #shopify-section-{{ section.id }} .iq-slide-ice .iq-home-hero-trust,
+  #shopify-section-{{ section.id }}:has(.iq-static-hero .iq-slide-ice, .iq-slide-ice.swiper-slide-active) + .shopify-section .iq-trust-wrap {
+    background-color:#fff;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice .iq-hero-mobile-copy {
+    display:block;
+    margin:0;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice .iq-hero-full-copy { display:none; }
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__subtitle { margin:0 0 4px; }
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__subtitle,
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__subtitle > * {
+    font-size:12px;
+    line-height:1.35;
+    text-transform:none;
+    letter-spacing:.045em;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__title {
+    max-width:none;
+    margin:0;
+    font-size:clamp(20px,6.1vw,25px);
+    line-height:1.07;
+    letter-spacing:-.032em;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__description {
+    margin-top:5px;
+    font-size:15px;
+    line-height:1.32;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__buttons {
+    margin-top:8px;
+    justify-content:flex-start;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__buttons .btn {
+    width:fit-content;
+    min-height:44px;
+    padding:0 18px;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice .iq-home-hero-trust {
+    width:auto;
+    margin:8px -19px 0;
+    padding:5px 19px 6px;
+    border-top:0;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice .iq-home-trust-main {
+    justify-content:flex-start;
+  }
+  #shopify-section-{{ section.id }}:has(.iq-static-hero .iq-slide-ice, .iq-slide-ice.swiper-slide-active) + .shopify-section .iq-trust-wrap {
+    padding-block:0;
+    border-top:1px solid #dcdbd7;
+  }
+  #shopify-section-{{ section.id }}:has(.iq-static-hero .iq-slide-ice, .iq-slide-ice.swiper-slide-active) + .shopify-section .iq-trust-wrap .iq-trust { padding-block:10px; }
+}
+@media (min-width:768px) {
+  #shopify-section-{{ section.id }} .iq-slide-ice .iq-home-hero-trust {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:4px 12px;
+    width:max-content;
+    max-width:calc(100vw - 64px);
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice .iq-home-hero-trust > div:last-child {
+    margin-top:0;
+    font:inherit;
+    white-space:nowrap;
+  }
+}
+@media (min-width:1024px) and (max-width:1399px) {
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__text { padding-bottom:16px; }
+  html:lang(en) #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__text { width:43.5%; max-width:43.5%; }
+  html:lang(en) #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__title { max-width:100%; font-size:2.44vw; }
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__subtitle { margin-bottom:6px; }
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__description { margin-top:10px; }
+  #shopify-section-{{ section.id }} .iq-slide-ice .slideshow__buttons { margin-top:12px; }
+  #shopify-section-{{ section.id }} .iq-slide-ice .iq-home-hero-trust { margin-top:10px; }
+}
+@media (min-width:768px) and (max-width:1439px) {
+  #shopify-section-{{ section.id }} .iq-slide-ice .iq-home-hero-trust { font-size:14px; }
+  #shopify-section-{{ section.id }} .iq-slide-ice .iq-home-hero-stars { font-size:19px; }
+}
+{% endstyle %}

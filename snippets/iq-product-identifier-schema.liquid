@@ -1,0 +1,26 @@
+{% doc %}
+  Removes internal Odoo identifiers incorrectly exported as GTINs for two IQ products.
+  Preserves Shopify's dynamic structured data and does not change product barcodes.
+
+  @param {product} product - The product whose structured data is rendered.
+{% enddoc %}
+{%- liquid
+  assign iq_identifier_schema = product | structured_data
+  assign iq_gtin_keys = 'gtin,gtin8,gtin12,gtin13,gtin14' | split: ','
+-%}
+{%- if product.id == 10709846688008 or product.id == 10709846753544 -%}
+  {%- for iq_variant in product.variants -%}
+    {%- if iq_variant.sku != blank and iq_variant.sku contains 'IQD-' -%}
+      {%- assign iq_identifier_value = iq_variant.sku | json -%}
+      {%- for iq_gtin_key in iq_gtin_keys -%}
+        {%- capture iq_gtin_property -%}"{{ iq_gtin_key }}":{{ iq_identifier_value }}{%- endcapture -%}
+        {%- liquid
+          assign iq_gtin_leading = iq_gtin_property | prepend: ','
+          assign iq_gtin_trailing = iq_gtin_property | append: ','
+          assign iq_identifier_schema = iq_identifier_schema | remove: iq_gtin_leading | remove: iq_gtin_trailing
+        -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{{- iq_identifier_schema -}}

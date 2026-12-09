@@ -211,9 +211,9 @@
             "compact_guide": true,
             "photo_square": true,
             "heading_de": "Welche Weste passt?",
-            "body_de": "<p><strong>Hundesportweste oder Sommerweste:</strong> Beide 3.0-Modelle bieten die patentierte Brusttasche für Belohnung aus der Körpermitte. Die Sommerweste ergänzt Mesh für warme Trainingstage.</p><p><strong>Verdeckt in der Fußposition belohnen:</strong> Die <a href=\"/products/iq-magnettasche\">IQ Balltasche</a> ergänzt beide Modelle und ist separat erhältlich.</p><p><a href=\"/blogs/news/hundesportwesten-vergleich\">Westen vergleichen</a> · <a href=\"/collections/k9-diensthundefuehrer-ausruestung\">K9-Ausrüstung für den Dienst</a></p>",
+            "body_de": "<p><strong><a href=\"/products/iq-hundesportweste-4-0-unisex\">IQ Hundesportweste 4.0 Unisex</a> – das aktuelle Modell:</strong> zwei MOLLE-Loops für die optionale MagDock Futtertasche und eine per Reißverschluss erweiterbare Rückentasche. Wähle die 4.0, wenn Du die Futtertasche schnell andocken oder mehr Platz für Trainingszubehör nutzen möchtest.</p><p><strong>Vorsitz und Fußarbeit:</strong> Die patentierte Brusttasche mit Zugsystem unterstützt das Training eines geraden Vorsitzes. Die separat erhältliche <a href=\"/products/iq-magnettasche\">IQ Balltasche</a> ergänzt verdeckte Spielzeugbelohnungen für eine saubere Fußposition.</p><p><strong>Alternativen:</strong> Das Vorgängermodell 3.0 bietet die bewährten Trainingsfunktionen ohne die beiden Erweiterungen der 4.0. Die Sommerweste 3.0 ergänzt Mesh für warme Trainingstage. MagDock ist separat erhältlich.</p><p><a href=\"/products/iq-hundesportweste-4-0-unisex\">Hundesportweste 4.0 ansehen</a> · <a href=\"/blogs/news/hundesportwesten-vergleich\">Westen vergleichen</a> · <a href=\"/collections/k9-diensthundefuehrer-ausruestung\">K9-Ausrüstung für den Dienst</a></p>",
             "heading_en": "Which vest suits your training?",
-            "body_en": "<p><strong>Dogsport Vest or Summer Vest:</strong> Both 3.0 models feature the patented chest pocket for rewards from the centre of your body. The Summer Vest adds mesh for warm training days.</p><p><strong>Concealed rewards at heel:</strong> The <a href=\"/en/products/iq-magnettasche\">IQ Ball Pocket</a> complements both models and is sold separately.</p><p><a href=\"/en/blogs/news/hundesportwesten-vergleich\">Compare vests</a> · <a href=\"/en/collections/k9-diensthundefuehrer-ausruestung\">K9 duty equipment</a></p>",
+            "body_en": "<p><strong><a href=\"/en/products/iq-hundesportweste-4-0-unisex\">IQ Dog Training Vest 4.0 Unisex</a> – the current model:</strong> two MOLLE loops for the optional MagDock Treat Pouch and a zip-expandable rear pocket. Choose the 4.0 if you want to dock your treat pouch quickly or make more room for training gear.</p><p><strong>Front sit and heelwork:</strong> The patented chest pocket with cord release supports training a straight front sit. The separately sold <a href=\"/en/products/magnet-pouch-hidden-reward-igp-heel-work\">IQ Ball Pouch</a> adds concealed toy rewards for a precise heel position.</p><p><strong>Alternatives:</strong> The previous 3.0 model offers the established training functions without the two additions in the 4.0. The Summer Vest 3.0 adds mesh for warm training days. MagDock is sold separately.</p><p><a href=\"/en/products/iq-hundesportweste-4-0-unisex\">View Dog Training Vest 4.0</a> · <a href=\"/en/blogs/news/best-dog-training-vest\">Compare vests</a> · <a href=\"/en/collections/k9-diensthundefuehrer-ausruestung\">K9 duty equipment</a></p>",
             "eyebrow_de": "MODELL & FUNKTION",
             "eyebrow_en": "MODELS & FEATURES",
             "alt_de": "Hundeführer mit IQ Weste und Hund beim Belohnen aus der Balltasche",
@@ -391,7 +391,7 @@
         "part1": {
           "type": "part1",
           "settings": {
-            "link_1": "/en/products/dog-sport-vest-3-0-patented-pocket-system",
+            "link_1": "/en/products/iq-hundesportweste-4-0-unisex",
             "link_2": "/collections/hundesport-jacken",
             "link_3": "/en/collections/hundesport-jacken",
             "link_4": "/collections/hundesport-hosen",
@@ -399,7 +399,7 @@
             "link_6": "/collections/hundesport-zubehoer-damen",
             "link_7": "/en/collections/hundesport-zubehoer-damen",
             "link_8": "/en/pages/what-is-igp",
-            "link_9": "/products/iq-hundesportweste-3-0-unisex",
+            "link_9": "/products/iq-hundesportweste-4-0-unisex",
             "link_10": "/pages/igp-hundesport",
             "text_11": "KNOWLEDGE & FEATURES",
             "text_12": "MORE ABOUT",
@@ -408,7 +408,7 @@
             "text_15": "MEHR ÜBER",
             "text_16": "IQ WESTEN.",
             "text_17": "Dog sport vests, training vests and handler vests",
-            "text_18": "A dog sport vest is more than clothing. It is a training tool for the training field, everyday use and competition. IQ Dogsport dog sport vests and handler vests are developed for active dog sport handlers, trainers, dog handlers and K9 teams.",
+            "text_18": "A dog sport vest is a training tool for the training ground, everyday use and competition. The current IQ Dog Training Vest 4.0 Unisex is designed for IGP, obedience and dog training: with the patented chest pocket, two MOLLE loops for optional MagDock and a zip-expandable rear pocket.",
             "text_19": "The focus is on freedom of movement, robust materials and a smart pocket system for efficient dog training. Developed by a multiple IGP World Champion and tested under real training conditions.",
             "text_20": "Dog sport vests with large back pocket"
           }
@@ -416,12 +416,12 @@
         "part2": {
           "type": "part2",
           "settings": {
-            "text_21": "The large, full-width back pocket is one of the key features of IQ dog sport vests. It offers space for toys, leashes and training accessories and allows quick access during training.",
+            "text_21": "The large, full-width rear pocket holds toys, leads and training equipment. On the Dog Training Vest 4.0, a zip lets you expand the pocket when you need more space, for example for a retrieve dumbbell. Whether your particular dumbbell fits depends on its dimensions.",
             "text_22": "For women and men, a vest with a back pocket is especially practical when equipment needs to be stored securely but remain quickly accessible. In obedience, protection work and daily dog training, the back pocket supports clear routines on the training field.",
             "text_23": "Patented training solutions for precise timing",
             "text_24": "The",
-            "text_25": "IQ Dog Sport Vest 3.0",
-            "text_26": "features patented chest pockets for centered reinforcement without visible body help. The system is complemented by the IQ magnetic pocket for hidden reinforcement in heelwork and modular food pockets for flexible training.",
+            "text_25": "IQ Dog Training Vest 4.0",
+            "text_26": "has a patented chest pocket with drawcord release for rewards from the centre of your body when training a straight front sit. The optional IQ Ball Pouch adds concealed toy rewards for heelwork; MagDock is a separate treat pouch for quick access to food. Both accessories are sold separately.",
             "text_27": "This creates more than a classic training vest: the IQ dog sport vest is a modular training system for handlers, trainers and ambitious dog sport athletes.",
             "text_28": "Training vests for IGP, protection work and dog training",
             "text_29": "Whether IGP, working dog sport, protection work or professional dog training – a good training vest has to organize equipment, allow freedom of movement and make fast reinforcement possible. IQ dog sport vests are developed to make training more efficient, precise and repeatable.",
@@ -434,7 +434,7 @@
             "text_36": "Want to know what IGP is?",
             "text_37": "What is IGP",
             "text_38": "Hundesportwesten, Trainingswesten und Hundeführerwesten",
-            "text_39": "Eine Hundesportweste ist mehr als Bekleidung. Sie ist ein Trainingswerkzeug für Hundeplatz, Alltag und Wettkampf. Die Hundesportwesten und Hundeführerwesten von IQ Dogsport wurden für aktive Hundesportler, Hundetrainer, Hundeführer und K9-Teams entwickelt.",
+            "text_39": "Eine Hundesportweste ist ein Trainingswerkzeug für Hundeplatz, Alltag und Wettkampf. Die aktuelle IQ Hundesportweste 4.0 Unisex ist für IGP, Obedience und Hundetraining gemacht: mit patentierter Brusttasche, zwei MOLLE-Loops für die optionale MagDock und per Reißverschluss erweiterbarer Rückentasche.",
             "text_40": "Im Mittelpunkt stehen Bewegungsfreiheit, robuste Materialien und ein durchdachtes Taschensystem für effizientes Hundetraining. Entwickelt von einem mehrfachen IGP-Weltmeister und unter realen Trainingsbedingungen getestet."
           }
         },
@@ -442,12 +442,12 @@
           "type": "part3",
           "settings": {
             "text_41": "Hundesportwesten mit großer Rückentasche",
-            "text_42": "Die große, durchgängige Rückentasche gehört zu den wichtigsten Merkmalen der IQ Hundesportwesten. Sie bietet Platz für Spielzeug, Leinen und Trainingszubehör und ermöglicht schnellen Zugriff während des Trainings.",
+            "text_42": "Die große, durchgängige Rückentasche bietet Platz für Spielzeug, Leinen und Trainingszubehör. Bei der Hundesportweste 4.0 kannst Du sie per Reißverschluss erweitern, wenn Du mehr Stauraum brauchst – zum Beispiel für ein Apportierholz. Ob Dein konkretes Holz hineinpasst, hängt von seinen Maßen ab.",
             "text_43": "Für Damen und Herren ist eine Weste mit Rückentasche besonders praktisch, wenn Ausrüstung sicher verstaut, aber trotzdem schnell erreichbar sein muss. In Unterordnung, Schutzdienst und täglichem Hundetraining sorgt die Rückentasche für klare Abläufe auf dem Hundeplatz.",
             "text_44": "Patentierte Trainingslösungen für präzises Timing",
             "text_45": "Die",
-            "text_46": "IQ Hundesportweste 3.0",
-            "text_47": "verfügt über patentierte Brusttaschen für eine mittige Bestätigung ohne sichtbare Körperhilfen. Ergänzt wird das System durch die IQ Magnettasche für verdeckte Bestätigung beim Fußlaufen sowie modulare Futtertaschen für flexibles Training.",
+            "text_46": "IQ Hundesportweste 4.0",
+            "text_47": "hat eine patentierte Brusttasche mit Zugsystem für Belohnungen aus Deiner Körpermitte beim Training eines geraden Vorsitzes. Die optionale IQ Balltasche ergänzt verdeckte Spielzeugbelohnungen in der Fußarbeit; MagDock ist eine zusätzliche Futtertasche für schnellen Zugriff auf Leckerchen. Beide Zubehörteile sind separat erhältlich.",
             "text_48": "Dadurch entsteht mehr als eine klassische Trainingsweste: Die IQ Hundesportweste ist ein modulares Trainingssystem für Hundeführer, Hundetrainer und ambitionierte Hundesportler.",
             "text_49": "Trainingswesten für IGP, Schutzdienst und Hundeausbildung",
             "text_50": "Ob IGP, Gebrauchshundesport, Schutzdienst oder professionelle Hundeausbildung – eine gute Trainingsweste muss Ausrüstung organisieren, Bewegungsfreiheit bieten und schnelle Bestätigung ermöglichen. Die IQ Hundesportwesten wurden entwickelt, um Training effizienter, präziser und reproduzierbarer zu machen.",
@@ -471,8 +471,8 @@
       ],
       "name": "SEO akkordeon",
       "settings": {
-        "fit_advice_de": "<p><strong>Welche Hundesportweste passt Damen?</strong></p><p>Schlicht und funktional – für einen klaren, eleganten Look. Die Hundesportweste 3.0 und Sommerweste 3.0 kannst Du mit innenliegenden Zugbändern nach Wunsch taillieren.</p><p>Unsere Hundesportweste 3.0 und Sommerweste 3.0 sind Unisex-Modelle für Damen und Herren. Die Sommerweste fällt etwas kleiner aus als die reguläre Hundesportweste 3.0. Vergleiche deshalb die Größentabelle Deines Wunschmodells mit einer Weste, die Dir gut passt. Angegeben sind die Außenmaße der Weste, nicht Deine Körpermaße. Plane auch Platz für Kleidung darunter ein.</p><p><a href=\"/products/iq-hundesportweste-3-0-unisex\">Hundesportweste 3.0 – Modell und Größentabelle</a><br><a href=\"/products/iq-sommerweste-3-0-unisex\">Sommerweste 3.0 – Modell und Größentabelle</a></p>",
-        "fit_advice_en": "<p><strong>Which dog training vest fits women?</strong></p><p>Simple and functional, with a clean, elegant look. Internal drawcords let you adjust the waist of both the Dog Sport Vest 3.0 and Summer Vest 3.0 to suit your preferred fit.</p><p>Our Dog Sport Vest 3.0 and Summer Vest 3.0 are unisex styles for women and men. The Summer Vest has a slightly smaller fit than the regular Dog Sport Vest 3.0. Compare your chosen model’s size chart with a vest that fits you well. The chart shows the garment’s outer measurements, not your body measurements. Allow room for the layers you plan to wear underneath.</p><p><a href=\"/en/products/dog-sport-vest-3-0-patented-pocket-system\">Dog Sport Vest 3.0 – model and size chart</a><br><a href=\"/en/products/dog-sport-summer-vest-3-0-patented-pockets\">Summer Vest 3.0 – model and size chart</a></p>"
+        "fit_advice_de": "<p><strong>Passform:</strong> Die Hundesportwesten 4.0 und 3.0 sowie die Sommerweste 3.0 sind Unisex-Modelle. Die Hundesportweste 3.0 und Sommerweste 3.0 kannst Du mit innenliegenden Zugbändern taillieren; die Sommerweste fällt etwas kleiner aus als die reguläre 3.0. Vergleiche die Kleidungsmaße Deines Wunschmodells mit einer gut passenden Weste und plane Platz für die Kleidung darunter ein.</p><p><a href=\"/products/iq-hundesportweste-4-0-unisex\">Hundesportweste 4.0</a> · <a href=\"/products/iq-hundesportweste-3-0-unisex\">Hundesportweste 3.0</a> · <a href=\"/products/iq-sommerweste-3-0-unisex\">Sommerweste 3.0</a></p>",
+        "fit_advice_en": "<p><strong>Fit:</strong> The Dog Training Vests 4.0 and 3.0 and Summer Vest 3.0 are unisex styles. Internal drawcords let you adjust the waist of the Dog Sport Vest 3.0 and Summer Vest 3.0; the Summer Vest fits slightly smaller than the regular 3.0. Compare your chosen model’s garment measurements with a well-fitting vest and allow room for the layers underneath.</p><p><a href=\"/en/products/iq-hundesportweste-4-0-unisex\">Dog Training Vest 4.0</a> · <a href=\"/en/products/dog-sport-vest-3-0-patented-pocket-system\">Dog Sport Vest 3.0</a> · <a href=\"/en/products/dog-sport-summer-vest-3-0-patented-pockets\">Summer Vest 3.0</a></p>"
       }
     },
     "iq_pants_link": {

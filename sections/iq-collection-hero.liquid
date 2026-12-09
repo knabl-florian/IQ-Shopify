@@ -108,6 +108,9 @@
 @media(min-width:750px){.iqcb[data-desktop-uncropped="true"]{max-height:none}}
 @media(max-width:749px){.iqcb[data-mobile-layout="below"][data-mobile-crop="true"] .iqcb__image{object-fit:cover;object-position:var(--iqcb-mobile-x,50%) 50%}}
 @media(max-width:749px){.iqcb[data-mobile-layout="below"] .iqcb__copy .iqcb__title,.iqcb[data-mobile-layout="below"] .iqcb__copy .iqcb__title span,.iqcb[data-mobile-layout="below"] .iqcb__copy .iqcb__description{text-shadow:none!important}}
+.iqcb[data-accent="marker"] .iqcb__label{border-left:4px solid #A51D1B;padding-left:12px}
+.iqcb[data-accent="marker"] .iqcb__title span{color:inherit;text-shadow:inherit}
+@media(max-width:749px){.iqcb[data-accent="marker"] .iqcb__title::before{content:"";display:block;width:40px;height:4px;background:#A51D1B;margin-bottom:14px}}
 {% endstylesheet %}
 
 {% schema %}
@@ -187,6 +190,10 @@
         {
           "value": "brand",
           "label": "Markenrot"
+        },
+        {
+          "value": "marker",
+          "label": "Kleiner roter Akzent"
         },
         {
           "value": "text",

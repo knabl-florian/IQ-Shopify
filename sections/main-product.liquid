@@ -510,6 +510,8 @@
         | replace: 'Alle 235 Bewertungen lesen', 'Alle Bewertungen lesen'
         | replace: 'Read all 235 reviews', 'Read all reviews'
       }}
+    {%- elsif product.id == 10709846688008 or product.id == 10709846753544 -%}
+      {%- render 'iq-product-identifier-schema', product: product -%}
     {%- else -%}
       {{ product | structured_data }}
     {%- endif -%}

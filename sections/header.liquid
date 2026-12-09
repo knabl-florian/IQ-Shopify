@@ -60,6 +60,17 @@
     #shopify-section-{{ section.id }} .header--left-center .header__icons--right .rps-csb-target-element { display: none; }
     #shopify-section-{{ section.id }} .header--left-center .header__icons--right .iq-header-search-page-link { display: flex; }
   }
+  {% if request.page_type == 'index' %}
+    @media (min-width: 1024px) and (max-width: 1359px) {
+      #shopify-section-{{ section.id }} .header--left-center {
+        grid-template-columns: minmax(62px, 1fr) minmax(0, auto) minmax(124px, 1fr);
+        column-gap: 6px;
+      }
+      #shopify-section-{{ section.id }} .header--left-center .header__menu > ul > li .menu__item {
+        padding-inline: clamp(3px, calc(3vw - 27.72px), 10px);
+      }
+    }
+  {% endif %}
   @media (min-width: 1600px) {
     #shopify-section-{{ section.id }} .header--left-center {
       grid-template-columns: minmax(96px, 1fr) minmax(0, auto) minmax(232px, 1fr);

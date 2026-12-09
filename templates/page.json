@@ -9,6 +9,68 @@
  */
 {
   "sections": {
+    "iq_about_athletes": {
+      "type": "iq-home-athletes",
+      "blocks": {
+        "person0": {
+          "type": "athlete",
+          "settings": {
+            "image": "shopify://shop_images/jan-boehm.jpg",
+            "name": "Jany Böhm",
+            "role": "Hundeführer · Schutzdiensthelfer",
+            "role_en": "Handler · Protection helper",
+            "quote": "",
+            "quote_en": "",
+            "image_scale": 108
+          }
+        },
+        "person1": {
+          "type": "athlete",
+          "settings": {
+            "image": "shopify://shop_images/kate-morozov-bearbeitet.jpg",
+            "name": "Kate Morozova",
+            "role": "IGP-Sportlerin",
+            "role_en": "IGP competitor",
+            "quote": "",
+            "quote_en": "",
+            "image_scale": 119
+          }
+        },
+        "person2": {
+          "type": "athlete",
+          "settings": {
+            "image": "shopify://shop_images/marko-harmonisiert-v1.jpg",
+            "name": "Marko Koskensalo",
+            "role": "Trainer · Schutzdiensthelfer",
+            "role_en": "Trainer · Protection helper",
+            "quote": "",
+            "quote_en": "",
+            "image_scale": 100
+          }
+        }
+      },
+      "block_order": [
+        "person0",
+        "person1",
+        "person2"
+      ],
+      "name": "IQ Athletes",
+      "settings": {
+        "eyebrow": "IQ Athletes",
+        "eyebrow_en": "IQ Athletes",
+        "heading": "Im Training. Im Wettkampf. Mit IQ.",
+        "heading_en": "In training. In competition. With IQ.",
+        "intro": "Menschen aus unserer Community.",
+        "intro_en": "People from our community.",
+        "team_link": "",
+        "team_link_en": "",
+        "image_height": 280,
+        "image_height_mobile": 260,
+        "full_portraits": false,
+        "portraits_only": true,
+        "portraits_page": "uber-iq-dogsport"
+      }
+    },
     "image_with_text_overlay_tqyffi": {
       "type": "image-with-text-overlay",
       "blocks": {
@@ -147,6 +209,7 @@
     "image_with_text_overlay_tqyffi",
     "custom_liquid_gVc7Uy",
     "main",
+    "iq_about_athletes",
     "iq_home_newsletter_9QdYCK",
     "custom_liquid_FN9Dka",
     "custom_liquid_eK93kM",

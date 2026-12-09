@@ -1,0 +1,185 @@
+{{ 'iq-home-refresh.css' | asset_url | stylesheet_tag }}
+{% liquid
+ assign suffix='_de'
+ if request.locale.iso_code == 'en'
+ assign suffix='_en'
+ endif
+ assign heading='heading' | append:suffix
+ assign compare='compare' | append:suffix
+ assign compare_body='compare_body' | append:suffix
+ assign long_label='long_label' | append:suffix
+ assign short_label='short_label' | append:suffix
+ assign long_alt='long_alt' | append:suffix
+ assign short_alt='short_alt' | append:suffix
+%}
+<section class="iqh iqh-wrap iq-winter" aria-labelledby="Winter-{{ section.id }}"><h2 id="Winter-{{ section.id }}" class="iqh-heading">{{ section.settings[heading] | escape }}</h2><div class="iq-winter__products">
+{% for block in section.blocks %}{% liquid
+ assign item=block.settings.product
+ assign title='title' | append:suffix
+ assign body='body' | append:suffix
+ assign alt='alt' | append:suffix
+ assign cta='cta' | append:suffix
+%}{% if item != blank %}<article {{ block.shopify_attributes }}><a href="{{ item.url }}" class="iq-winter__image">{% if block.settings.image != blank %}{{ block.settings.image | image_url:width:1000 | image_tag:widths:'360,540,750,1000',sizes:'(min-width:990px) 430px,44vw',loading:'lazy',alt:block.settings[alt] }}{% endif %}</a><h3><a href="{{ item.url }}">{{ block.settings[title] | escape }}</a></h3><p>{{ block.settings[body] | escape }}</p><p class="iq-winter__price">{{ item.price | money }}</p>{% if block.settings[cta] != blank %}<a class="iqh-pill" href="{{ item.url }}">{{ block.settings[cta] | escape }} →</a>{% endif %}</article>{% endif %}{% endfor %}
+</div><div class="iq-winter__compare"><div><h3>{{ section.settings[compare] | escape }}</h3><p>{{ section.settings[compare_body] | escape }}</p></div><div class="iq-winter__pair"><figure>{{ section.settings.long_image | image_url:width:360 | image_tag:widths:'160,240,360',sizes:'(min-width:750px) 110px,80px',loading:'lazy',alt:section.settings[long_alt] }}<figcaption>{{ section.settings[long_label] | escape }}</figcaption></figure><span aria-hidden="true">↔</span><figure>{{ section.settings.short_image | image_url:width:360 | image_tag:widths:'160,240,360',sizes:'(min-width:750px) 110px,80px',loading:'lazy',alt:section.settings[short_alt] }}<figcaption>{{ section.settings[short_label] | escape }}</figcaption></figure></div></div></section>
+{% stylesheet %}
+.iq-winter{padding-block:24px 40px}.iq-winter__products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1000px;margin:24px auto}.iq-winter__image{display:block;height:390px;background:#F3F3F1;overflow:hidden}.iq-winter__image img{width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:scale(1.2);transform-origin:center bottom}.iq-winter h3{font:700 22px/1.3 Archivo,sans-serif;text-transform:none;letter-spacing:0;margin:16px 0 8px}.iq-winter p{font-size:15px;margin-top:8px}.iq-winter__price{font-weight:700}.iq-winter .iqh-pill{margin-top:16px;background:#A51D1B;border-color:#A51D1B;color:#FFFFFF;padding:12px 24px}.iq-winter .iqh-pill:hover{background:#171717;border-color:#171717}.iq-winter__compare{display:flex;justify-content:center;align-items:center;gap:40px;padding-top:12px;border-top:1px solid #DCDBD7}.iq-winter__compare h3{margin:0}.iq-winter__pair{display:flex;align-items:center;gap:12px}.iq-winter__pair figure{margin:0;text-align:center}.iq-winter__pair img{width:110px;height:110px;object-fit:contain}.iq-winter__pair figcaption{font-size:13px;font-weight:700}.iq-winter__pair>span{font-size:24px}
+@media(max-width:749px){.iq-winter{padding-block:16px 30px}.iq-winter__products{gap:14px;margin-top:20px;align-items:start}.iq-winter__image{height:260px}.iq-winter h3{font-size:17px;margin-top:12px}.iq-winter p{font-size:14px}.iq-winter__compare{gap:14px;justify-content:space-between}.iq-winter__compare>div:first-child{max-width:50%}.iq-winter__compare h3{font-size:18px}.iq-winter__pair{gap:2px}.iq-winter__pair img{width:68px;height:90px}.iq-winter__pair figcaption{font-size:11px}.iq-winter__pair>span{font-size:18px}}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "IQ Start · Winter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_de",
+      "label": "heading de"
+    },
+    {
+      "type": "text",
+      "id": "heading_en",
+      "label": "heading en"
+    },
+    {
+      "type": "image_picker",
+      "id": "long_image",
+      "label": "long image"
+    },
+    {
+      "type": "image_picker",
+      "id": "short_image",
+      "label": "short image"
+    },
+    {
+      "type": "text",
+      "id": "compare_de",
+      "label": "compare de"
+    },
+    {
+      "type": "text",
+      "id": "compare_en",
+      "label": "compare en"
+    },
+    {
+      "type": "text",
+      "id": "compare_body_de",
+      "label": "compare body de"
+    },
+    {
+      "type": "text",
+      "id": "compare_body_en",
+      "label": "compare body en"
+    },
+    {
+      "type": "text",
+      "id": "long_label_de",
+      "label": "long label de"
+    },
+    {
+      "type": "text",
+      "id": "long_label_en",
+      "label": "long label en"
+    },
+    {
+      "type": "text",
+      "id": "short_label_de",
+      "label": "short label de"
+    },
+    {
+      "type": "text",
+      "id": "short_label_en",
+      "label": "short label en"
+    },
+    {
+      "type": "text",
+      "id": "long_alt_de",
+      "label": "long alt de"
+    },
+    {
+      "type": "text",
+      "id": "long_alt_en",
+      "label": "long alt en"
+    },
+    {
+      "type": "text",
+      "id": "short_alt_de",
+      "label": "short alt de"
+    },
+    {
+      "type": "text",
+      "id": "short_alt_en",
+      "label": "short alt en"
+    }
+  ],
+  "max_blocks": 2,
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Winterprodukt",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "image"
+        },
+        {
+          "type": "text",
+          "id": "title_de",
+          "label": "title de"
+        },
+        {
+          "type": "text",
+          "id": "title_en",
+          "label": "title en"
+        },
+        {
+          "type": "text",
+          "id": "body_de",
+          "label": "body de"
+        },
+        {
+          "type": "text",
+          "id": "body_en",
+          "label": "body en"
+        },
+        {
+          "type": "text",
+          "id": "alt_de",
+          "label": "alt de"
+        },
+        {
+          "type": "text",
+          "id": "alt_en",
+          "label": "alt en"
+        },
+        {
+          "type": "text",
+          "id": "cta_de",
+          "label": "cta de"
+        },
+        {
+          "type": "text",
+          "id": "cta_en",
+          "label": "cta en"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "IQ Start · Winter"
+    }
+  ]
+}
+{% endschema %}
+
+{% style %}
+#shopify-section-{{ section.id }} .iq-winter .iq-winter__image img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+#shopify-section-{{ section.id }} .iq-winter .iqh-pill{background:#A51D1B;border-color:#A51D1B;color:#FFFFFF;padding:12px 24px}
+#shopify-section-{{ section.id }} .iq-winter .iqh-pill:hover{background:#171717;border-color:#171717}
+{% endstyle %}

@@ -1,16 +1,70 @@
 {{ 'iq-home-refresh.css' | asset_url | stylesheet_tag }}
 {% liquid
- assign en = false
+ assign s=section.settings
+ assign suffix=''
  if request.locale.iso_code == 'en'
- assign en = true
+ assign suffix='_en'
  endif
+ assign books_url_key='books_link' | append:suffix
+ assign books_title_key='books_title' | append:suffix
+ assign books_heading_key='books_heading' | append:suffix
+ assign books_body_key='books_body' | append:suffix
+ assign books_cta_key='books_cta' | append:suffix
+ assign blog_link_key='blog_link_text' | append:suffix
+ assign igp_link_key='igp_link' | append:suffix
+ assign igp_cta_key='igp_cta' | append:suffix
 %}
-<section class="iqh iqh-magazine"><div class="iqh-wrap"><div class="iqh-books-strip">{% if section.settings.books_image != blank %}<a class="iqh-books-image" href="{% if en and section.settings.books_link_en != blank %}{{ section.settings.books_link_en }}{% else %}{{ section.settings.books_link }}{% endif %}">{{ section.settings.books_image | image_url: width: 1600 | image_tag: widths: '540,750,1000,1200,1600', sizes: '(min-width:1360px) 850px, (min-width:750px) 65vw, 90vw', loading: 'lazy', alt: section.settings.books_image.alt }}</a>{% endif %}<div class="iqh-books-copy"><p class="iqh-books-heading">{% if en and section.settings.books_heading_en != blank %}{{ section.settings.books_heading_en | escape }}{% else %}{{ section.settings.books_heading | escape }}{% endif %}</p><h3>{% if en and section.settings.books_title_en != blank %}{{ section.settings.books_title_en | escape }}{% else %}{{ section.settings.books_title | escape }}{% endif %}</h3><p>{% if en and section.settings.books_body_en != blank %}{{ section.settings.books_body_en | escape }}{% else %}{{ section.settings.books_body | escape }}{% endif %}</p><a class="iqh-pill iqh-books-button" href="{% if en and section.settings.books_link_en != blank %}{{ section.settings.books_link_en }}{% else %}{{ section.settings.books_link }}{% endif %}">{% if en and section.settings.books_cta_en != blank %}{{ section.settings.books_cta_en | escape }}{% else %}{{ section.settings.books_cta | escape }}{% endif %} →</a><a class="iqh-text-link iqh-igp-entry" href="{% if en and section.settings.igp_link_en != blank %}{{ section.settings.igp_link_en }}{% else %}{{ section.settings.igp_link }}{% endif %}">{% if en and section.settings.igp_cta_en != blank %}{{ section.settings.igp_cta_en | escape }}{% else %}{{ section.settings.igp_cta | escape }}{% endif %} →</a></div></div>{% if section.settings.show_blog %}<header class="iqh-magazine-header"><div><p class="iqh-eyebrow">{% if en and section.settings.eyebrow_en != blank %}{{ section.settings.eyebrow_en | escape }}{% else %}{{ section.settings.eyebrow | escape }}{% endif %}</p><h2 class="iqh-heading"><a href="{% if en and section.settings.link_en != blank %}{{ section.settings.link_en }}{% else %}{{ section.settings.link | default: section.settings.blog.url }}{% endif %}">{% if en and section.settings.heading_en != blank %}{{ section.settings.heading_en | escape }}{% else %}{{ section.settings.heading | escape }}{% endif %}</a></h2>{% if section.settings.show_descriptions %}<p class="iqh-intro">{% if en and section.settings.intro_en != blank %}{{ section.settings.intro_en | escape }}{% else %}{{ section.settings.intro | escape }}{% endif %}</p>{% endif %}</div></header><div class="iqh-blog-edit">{% assign recent_posts = section.settings.blog.articles | sort: 'published_at' | reverse %}{% for slot in (0..1) %}{% assign block = section.blocks[slot] %}{% if section.settings.latest and section.settings.blog != blank %}{% assign post = recent_posts[slot] %}{% assign block = nil %}{% for candidate in section.blocks %}{% if candidate.settings.article.id == post.id %}{% assign block = candidate %}{% break %}{% endif %}{% endfor %}{% else %}{% assign post = block.settings.article %}{% endif %}{% if post != blank %}{% assign photo = block.settings.image | default: post.image %}{% assign post_title = block.settings.title | default: post.title %}{% if en %}{% assign post_title = block.settings.title_en | default: post_title %}{% endif %}{% assign preview_sizes = '(min-width:1360px) 636px, (min-width:750px) 46vw, calc(100vw - 40px)' %}{% if block.settings.crop_middle %}{% assign preview_sizes = '1600px' %}{% endif %}<article class="iqh-blog-card{% if block.settings.crop_middle %} iqh-blog-card--event{% endif %}" {{ block.shopify_attributes }}><a href="{{ post.url }}" aria-label="{{ post_title | escape }}"><div class="iqh-blog-card-media">{% if photo != blank %}{{ photo | image_url: width: 1600 | image_tag: widths: '540,750,1000,1200,1600', sizes: preview_sizes, loading: 'lazy', alt: '' }}{% endif %}{% unless block.settings.title_in_image %}<h3>{{ post_title | escape }}</h3>{% endunless %}</div>{% if block.settings.title_in_image %}<h3 class="iqh-sr-only">{{ post_title | escape }}</h3>{% endif %}</a></article>{% endif %}{% endfor %}</div>{% endif %}</div></section>
+<section class="iqh iqh-wrap iq-home-knowledge-compact{% if s.show_blog_link and s.show_blog == false %} iq-home-knowledge-compact--link-only{% endif %}">
+<div class="iq-home-knowledge-compact__grid">
+<article><a href="{{ s[books_url_key] }}">{% if s.books_image != blank %}{{ s.books_image | image_url:width:900 | image_tag:widths:'360,540,750,900',sizes:'(min-width:750px) 46vw,100vw',loading:'lazy',alt:s.books_image.alt }}{% endif %}</a><p class="iqh-eyebrow">{{ s[books_heading_key] | escape }}</p><h2>{{ s[books_title_key] | escape }}</h2><p>{{ s[books_body_key] | escape }}</p><a class="iqh-pill iqh-books-button" href="{{ s[books_url_key] }}">{{ s[books_cta_key] | escape }} →</a><a class="iqh-text-link iqh-igp-entry" href="{{ s[igp_link_key] }}">{{ s[igp_cta_key] | escape }} →</a></article>
+{% assign block=section.blocks.first %}{% assign post=block.settings.article %}{% if s.latest %}{% assign post=s.blog.articles.first %}{% assign block=nil %}{% endif %}{% if s.show_blog and post != blank %}{% assign title_key='title' | append:suffix %}{% assign excerpt_key='excerpt' | append:suffix %}{% assign photo=block.settings.image | default:post.image %}<article {{ block.shopify_attributes }}><a href="{{ post.url }}">{% if photo != blank %}{{ photo | image_url:width:900 | image_tag:widths:'360,540,750,900',sizes:'(min-width:750px) 46vw,90vw',loading:'lazy',alt:photo.alt }}{% endif %}</a><p class="iqh-eyebrow">{{ s.blog.title | escape }}</p><h2><a href="{{ post.url }}">{{ block.settings[title_key] | default:post.title | escape }}</a></h2>{% if s.show_descriptions %}<p>{{ block.settings[excerpt_key] | default:post.excerpt | strip_html | truncate:140 }}</p>{% endif %}</article>{% endif %}
+</div>
+{% if s.show_blog_link and s.blog != blank %}
+  <a class="iq-home-knowledge-compact__blog-link" href="{{ s.blog.url }}">{{ s[blog_link_key] | escape }} <span aria-hidden="true">→</span></a>
+{% endif %}
+</section>
+{% stylesheet %}
+.iq-home-knowledge-compact{padding-block:24px 36px}.iq-home-knowledge-compact__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.iq-home-knowledge-compact article{min-width:0}.iq-home-knowledge-compact article:first-child{padding:20px;background:#171717;color:#FFFFFF}.iq-home-knowledge-compact article:first-child .iqh-eyebrow{color:#FFFFFF}.iq-home-knowledge-compact h2{color:inherit}.iq-home-knowledge-compact article>a:first-child{display:block;aspect-ratio:2/1;overflow:hidden;margin-bottom:20px}.iq-home-knowledge-compact article>a:first-child img{width:100%;height:100%;object-fit:cover}.iq-home-knowledge-compact h2{font:700 23px/1.25 Archivo,sans-serif;letter-spacing:0;text-transform:none;margin:0 0 12px}.iq-home-knowledge-compact article>p:not(.iqh-eyebrow){font-size:15px;margin-bottom:16px}.iq-home-knowledge-compact .iqh-books-button{background:#FFFFFF;color:#171717;border-color:#FFFFFF;padding:10px 20px}.iq-home-knowledge-compact .iqh-books-button:hover{background:#171717;color:#FFFFFF}.iq-home-knowledge-compact .iqh-text-link{display:block;margin-top:16px}
+@media(max-width:749px){.iq-home-knowledge-compact__grid{grid-template-columns:1fr;gap:28px}.iq-home-knowledge-compact article>a:first-child{aspect-ratio:2.4/1;margin-bottom:16px}.iq-home-knowledge-compact h2{font-size:21px}}
+.iq-home-knowledge-compact__blog-link{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;min-height:44px;margin-top:12px;font:700 18px/1.35 Archivo,sans-serif;text-decoration:underline;text-underline-offset:4px}
+.iq-home-knowledge-compact .iq-home-knowledge-compact__blog-link{color:#A51D1B}
+.iq-home-knowledge-compact--link-only .iq-home-knowledge-compact__grid{grid-template-columns:1fr}
+@media(min-width:750px){
+  .iq-home-knowledge-compact--link-only article:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:32px;align-items:start}
+  .iq-home-knowledge-compact--link-only article:first-child>a:first-child{grid-column:1;grid-row:1/6;width:100%;align-self:center;margin-bottom:0}
+  .iq-home-knowledge-compact--link-only article:first-child>:not(:first-child){grid-column:2;justify-self:start}
+  .iq-home-knowledge-compact--link-only article:first-child>.iqh-eyebrow{align-self:end}
+}
+@media (max-width: 749px) {
+  .iqh-wrap.iq-home-knowledge-compact--link-only { padding-inline: 0; padding-top: 0; }
+  .iq-home-knowledge-compact--link-only article:first-child { padding: 0 20px 20px; }
+  .iq-home-knowledge-compact--link-only article:first-child > a:first-child { margin-inline: -20px; }
+  .iq-home-knowledge-compact--link-only .iq-home-knowledge-compact__blog-link { margin-inline: 20px; }
+}
+{% endstylesheet %}
 
 {% schema %}
 {
   "name": "IQ Start · Magazin",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_blog_link",
+      "label": "Kompakten Bloglink anzeigen",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "blog_link_text",
+      "label": "Bloglink · DE",
+      "default": "Zum IQ BLOG"
+    },
+    {
+      "type": "text",
+      "id": "blog_link_text_en",
+      "label": "Bloglink · EN",
+      "default": "IQ BLOG"
+    },
     {
       "type": "checkbox",
       "id": "show_blog",
@@ -28,63 +82,13 @@
       "id": "latest",
       "label": "Automatisch neueste Beiträge zuerst",
       "default": true,
-      "info": "Zeigt die zwei neuesten veröffentlichten Beiträge mit Bild. Ausgeschaltet: erste zwei manuelle Artikelblöcke verwenden."
+      "info": "Aktiviert: neuester Artikel. Ausgeschaltet: den ausgewählten Artikelblock verwenden."
     },
     {
       "type": "checkbox",
       "id": "show_descriptions",
       "label": "Zusätzliche Kurztexte anzeigen",
       "default": false
-    },
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Dachzeile · DE"
-    },
-    {
-      "type": "text",
-      "id": "eyebrow_en",
-      "label": "Dachzeile · EN"
-    },
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Überschrift · DE"
-    },
-    {
-      "type": "text",
-      "id": "heading_en",
-      "label": "Überschrift · EN"
-    },
-    {
-      "type": "textarea",
-      "id": "intro",
-      "label": "Einleitung · DE"
-    },
-    {
-      "type": "textarea",
-      "id": "intro_en",
-      "label": "Einleitung · EN"
-    },
-    {
-      "type": "text",
-      "id": "cta",
-      "label": "Bloglink Text · DE"
-    },
-    {
-      "type": "text",
-      "id": "cta_en",
-      "label": "Bloglink Text · EN"
-    },
-    {
-      "type": "url",
-      "id": "link",
-      "label": "Bloglink · DE"
-    },
-    {
-      "type": "url",
-      "id": "link_en",
-      "label": "Bloglink · EN"
     },
     {
       "type": "image_picker",
@@ -164,7 +168,7 @@
       "default": "Books"
     }
   ],
-  "max_blocks": 3,
+  "max_blocks": 1,
   "blocks": [
     {
       "type": "article",
@@ -179,21 +183,6 @@
           "type": "image_picker",
           "id": "image",
           "label": "Alternatives Vorschaubild"
-        },
-        {
-          "type": "image_picker",
-          "id": "mobile_image",
-          "label": "Alternatives Mobilbild"
-        },
-        {
-          "type": "text",
-          "id": "label",
-          "label": "Rubrik · DE"
-        },
-        {
-          "type": "text",
-          "id": "label_en",
-          "label": "Rubrik · EN"
         },
         {
           "type": "text",
@@ -214,20 +203,6 @@
           "type": "textarea",
           "id": "excerpt_en",
           "label": "Kurztext (optional) · EN"
-        },
-        {
-          "type": "checkbox",
-          "id": "title_in_image",
-          "label": "Titel steht bereits auf dem Bild",
-          "default": false,
-          "info": "Aktivieren, wenn das Bild den Titel bereits lesbar enthält. Sonst erscheint der Titel auf dem Bild als Text."
-        },
-        {
-          "type": "checkbox",
-          "id": "crop_middle",
-          "label": "Mittleres Bild aus Collage zeigen",
-          "default": false,
-          "info": "Nur für die bisherige Dogs-World-Collage. Bei einem einzelnen Originalfoto ausschalten."
         }
       ]
     }
@@ -239,3 +214,9 @@
   ]
 }
 {% endschema %}
+
+{% style %}
+#shopify-section-{{ section.id }} .iq-home-knowledge-compact article>a:first-child img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+#shopify-section-{{ section.id }} .iq-home-knowledge-compact .iqh-books-button{background:#FFFFFF;color:#171717;border-color:#FFFFFF;padding:10px 20px}
+#shopify-section-{{ section.id }} .iq-home-knowledge-compact .iqh-books-button:hover{background:#DCDBD7;color:#171717}
+{% endstyle %}

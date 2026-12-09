@@ -1,0 +1,251 @@
+{{ 'iq-home-refresh.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign lang = 'de'
+  if request.locale.iso_code contains 'en'
+    assign lang = 'en'
+  endif
+  assign name_key = 'name_' | append: lang
+  assign title_key = 'title_' | append: lang
+  assign accent_key = 'accent_' | append: lang
+  assign summary_key = 'summary_' | append: lang
+  assign cta_key = 'cta_' | append: lang
+  assign coat = section.settings.product
+  assign long_label_key = 'long_label_' | append: lang
+  assign short_label_key = 'short_label_' | append: lang
+  assign has_pair = false
+  if section.settings.long_image != blank and section.settings.short_image != blank
+    assign has_pair = true
+  endif
+-%}
+<section class="iqh iqh-wrap iq-zip-coat" aria-labelledby="coat-title-{{ section.id }}">
+  <header class="iq-zip-coat__header">
+    {% if section.settings[name_key] != blank %}<p class="iq-zip-coat__name">{{ section.settings[name_key] | escape }}</p>{% endif %}
+    <h2 class="iqh-heading" id="coat-title-{{ section.id }}">{{ section.settings[title_key] | escape }} <span>{{ section.settings[accent_key] | escape }}</span></h2>
+  </header>
+  <iq-coat-gallery>
+    <div class="iq-zip-coat__media">
+      <div class="iq-zip-coat__pair{% if has_pair %} iq-zip-coat__pair--swipe{% endif %}">
+        {%- assign lengths = 'short,long' | split: ',' -%}
+        {%- for length in lengths -%}
+          {%- liquid
+            assign image_key = length | append: '_image'
+            assign alt_key = length | append: '_alt_' | append: lang
+            assign photo = section.settings[image_key]
+          -%}
+          {% if photo != blank %}
+            <figure id="coat-{{ length }}-{{ section.id }}" data-coat-length="{{ length }}">
+              {{ photo | image_url: width: 1000 | image_tag: widths: '200,320,480,640,800,1000', sizes: '(min-width: 1200px) 584px, (min-width: 750px) 47vw, calc(100vw - 36px)', loading: 'lazy', alt: section.settings[alt_key] }}
+            </figure>
+          {% endif %}
+        {%- endfor -%}
+      </div>
+      {% if has_pair %}
+        <a class="iq-zip-coat__arrow" href="#coat-long-{{ section.id }}" aria-controls="coat-long-{{ section.id }}"
+          aria-label="{% if lang == 'en' %}Show the long coat{% else %}Langen Mantel zeigen{% endif %}"
+          data-long="{% if lang == 'en' %}Show the long coat{% else %}Langen Mantel zeigen{% endif %}"
+          data-short="{% if lang == 'en' %}Show the short coat{% else %}Kurzen Mantel zeigen{% endif %}">
+          <svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="#fff" d="M3 12h25M19 3l9 9-9 9"/></svg>
+        </a>
+      {% endif %}
+    </div>
+    {% if has_pair %}
+      <div class="iq-zip-coat__lengths" role="group" aria-labelledby="coat-title-{{ section.id }}">
+        <a href="#coat-short-{{ section.id }}" aria-controls="coat-short-{{ section.id }}" aria-current="true">{{ section.settings[short_label_key] | escape }}</a>
+        <a href="#coat-long-{{ section.id }}" aria-controls="coat-long-{{ section.id }}">{{ section.settings[long_label_key] | escape }}</a>
+      </div>
+    {% endif %}
+  </iq-coat-gallery>
+  <div class="iq-zip-coat__footer">
+    {% if section.settings[summary_key] != blank %}
+      <p class="iq-zip-coat__summary">{{ section.settings[summary_key] | escape }}</p>
+    {% endif %}
+    {% if coat != blank and section.settings[cta_key] != blank %}<a class="iqh-pill" href="{{ coat.url }}">{{ section.settings[cta_key] | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+  </div>
+</section>
+{% stylesheet %}
+  .iq-zip-coat { max-width: 1200px; margin-inline: auto; padding-block: 28px 40px; }
+  .iq-zip-coat__header { margin-bottom: 16px; }
+  .iq-zip-coat__name { margin: 0 0 6px; font: 700 15px/1.35 Archivo,sans-serif; }
+  .iq-zip-coat .iqh-heading { margin: 0; text-align: left; }
+  .iq-zip-coat .iqh-heading span { display: inline-block; color: #A51D1B; }
+  .iq-zip-coat iq-coat-gallery { display:block; }
+  .iq-zip-coat__lengths, .iq-zip-coat__arrow { display:none; }
+  .iq-zip-coat__pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(10px,1.4vw,20px); }
+  .iq-zip-coat figure { margin: 0; }
+  .iq-zip-coat__pair img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
+  .iq-zip-coat__footer { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 12px; }
+  .iq-zip-coat__summary { margin: 0; max-width: 62ch; font: 400 16px/1.45 Archivo,sans-serif; }
+  .iq-zip-coat .iqh-pill { background: #A51D1B; border-color: #A51D1B; color: #fff; padding: 12px 24px; }
+  .iq-zip-coat .iqh-pill:hover { background: #171717; border-color: #171717; }
+  @media(max-width: 749px) {
+    .iq-zip-coat { padding-block: 20px 30px; }
+    .iq-zip-coat__header { margin-bottom: 12px; }
+    .iq-zip-coat .iqh-heading span { display:block; }
+    .iq-zip-coat__media { position:relative; margin-inline:-20px; }
+    .iq-zip-coat__pair { display:block; }
+    .iq-zip-coat__pair--swipe {
+      display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory;
+      overscroll-behavior-x:contain; scrollbar-width:none;
+    }
+    .iq-zip-coat__pair--swipe::-webkit-scrollbar { display:none; }
+    .iq-zip-coat__pair--swipe figure { flex:0 0 calc(100% - 36px); scroll-snap-align:start; min-width:0; }
+    .iq-zip-coat__pair--swipe figure:last-child { scroll-snap-align:end; }
+    .iq-zip-coat__arrow {
+      display:grid; place-items:center; position:absolute; top:50%; right:38px; transform:translateY(-50%);
+      width:44px; height:44px; color:#fff; touch-action:pan-y;
+    }
+    .iq-zip-coat__arrow svg { filter:drop-shadow(0 0 1px #171717) drop-shadow(0 1px 1.5px #171717); }
+    .iq-zip-coat__arrow[data-back] { right:auto; left:38px; }
+    .iq-zip-coat__arrow[data-back] svg { transform:rotate(180deg); }
+    .iq-zip-coat__arrow:focus-visible { outline:2px solid #fff; outline-offset:1px; }
+    .iq-zip-coat__lengths { display:flex; align-items:center; gap:16px; }
+    .iq-zip-coat__lengths a {
+      display:inline-flex; align-items:center; min-height:44px; min-width:44px;
+      color:#171717; font:400 15px/1.35 Archivo,sans-serif; text-decoration:none;
+    }
+    .iq-zip-coat__lengths a[aria-current="true"] { font-weight:700; text-decoration:underline; text-decoration-color:#A51D1B; text-decoration-thickness:2px; text-underline-offset:5px; }
+    .iq-zip-coat__lengths a:focus-visible { outline:2px solid #A51D1B; outline-offset:2px; }
+    .iq-zip-coat iq-coat-gallery:has(.iq-zip-coat__lengths) + .iq-zip-coat__footer { margin-top:0; }
+  }
+{% endstylesheet %}
+{% javascript %}
+  if (!customElements.get('iq-coat-gallery')) {
+    class IQCoatGallery extends HTMLElement {
+      connectedCallback() {
+        this.track = this.querySelector('.iq-zip-coat__pair--swipe');
+        if (!this.track) return;
+        this.links = Array.from(this.querySelectorAll('.iq-zip-coat__lengths a'));
+        this.arrow = this.querySelector('.iq-zip-coat__arrow');
+        this.track.addEventListener('scroll', this.sync, { passive:true });
+        this.addEventListener('click', this.navigate);
+        this.sync();
+      }
+      disconnectedCallback() {
+        this.track?.removeEventListener('scroll', this.sync);
+        this.removeEventListener('click', this.navigate);
+      }
+      sync = () => {
+        const travel = this.track.scrollWidth - this.track.clientWidth;
+        const active = travel > 0 && this.track.scrollLeft > travel / 2 ? 1 : 0;
+        const target = this.links[1 - active];
+        this.arrow.setAttribute('href', target.hash);
+        this.arrow.setAttribute('aria-controls', target.getAttribute('aria-controls'));
+        this.arrow.setAttribute('aria-label', active ? this.arrow.dataset.short : this.arrow.dataset.long);
+        this.arrow.toggleAttribute('data-back', active === 1);
+        this.links.forEach((link, index) => {
+          if (index === active) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      };
+      navigate = (event) => {
+        const link = event.target.closest('.iq-zip-coat__lengths a, .iq-zip-coat__arrow');
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const left = link.hash === this.links[0].hash ? 0 : this.track.scrollWidth - this.track.clientWidth;
+        this.track.scrollTo({ left, behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      };
+    }
+    customElements.define('iq-coat-gallery', IQCoatGallery);
+  }
+{% endjavascript %}
+{% schema %}
+{
+  "name": "IQ · Zip-off-Wintermantel",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Wintermantel"
+    },
+    {
+      "type": "image_picker",
+      "id": "short_image",
+      "label": "Bild · kurz"
+    },
+    {
+      "type": "image_picker",
+      "id": "long_image",
+      "label": "Bild · lang"
+    },
+    { "type":"text", "id":"long_label_de", "label":"Längenwahl · lang · DE", "default":"Lang" },
+    { "type":"text", "id":"short_label_de", "label":"Längenwahl · kurz · DE", "default":"Kurz" },
+    { "type":"text", "id":"long_label_en", "label":"Längenwahl · lang · EN", "default":"Long" },
+    { "type":"text", "id":"short_label_en", "label":"Längenwahl · kurz · EN", "default":"Short" },
+    {
+      "type": "text",
+      "id": "name_de",
+      "label": "Produktname · DE"
+    },
+    {
+      "type": "text",
+      "id": "name_en",
+      "label": "Produktname · EN"
+    },
+    {
+      "type": "text",
+      "id": "title_de",
+      "label": "Überschrift · DE"
+    },
+    {
+      "type": "text",
+      "id": "title_en",
+      "label": "Überschrift · EN"
+    },
+    {
+      "type": "text",
+      "id": "accent_de",
+      "label": "Überschrift in Rot · DE"
+    },
+    {
+      "type": "text",
+      "id": "accent_en",
+      "label": "Überschrift in Rot · EN"
+    },
+    {
+      "type": "text",
+      "id": "short_alt_de",
+      "label": "Alternativtext · kurz · DE"
+    },
+    {
+      "type": "text",
+      "id": "short_alt_en",
+      "label": "Alternativtext · kurz · EN"
+    },
+    {
+      "type": "text",
+      "id": "long_alt_de",
+      "label": "Alternativtext · lang · DE"
+    },
+    {
+      "type": "text",
+      "id": "long_alt_en",
+      "label": "Alternativtext · lang · EN"
+    },
+    {
+      "type": "textarea",
+      "id": "summary_de",
+      "label": "Gemeinsamer Bildtext · DE"
+    },
+    {
+      "type": "textarea",
+      "id": "summary_en",
+      "label": "Gemeinsamer Bildtext · EN"
+    },
+    {
+      "type": "text",
+      "id": "cta_de",
+      "label": "Buttontext · DE"
+    },
+    {
+      "type": "text",
+      "id": "cta_en",
+      "label": "Buttontext · EN"
+    }
+  ],
+  "presets": [
+    {
+      "name": "IQ · Zip-off-Wintermantel"
+    }
+  ]
+}
+{% endschema %}
