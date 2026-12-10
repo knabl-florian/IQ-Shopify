@@ -113,6 +113,8 @@
 @media(max-width:749px){.iqcb[data-accent="marker"] .iqcb__title::before{content:"";display:block;width:40px;height:4px;background:#A51D1B;margin-bottom:14px}}
 {% endstylesheet %}
 
+
+<style>@media(min-width:750px){.iqcb[data-position="right"] .iqcb__copy{left:auto;right:6%}.iqcb[data-position="right"]::before{background:linear-gradient(270deg,rgba(23,23,23,var(--iqcb-shade,0)),transparent 70%)}}</style>
 {% schema %}
 {
   "name": "IQ Collection Banner",
@@ -240,6 +242,10 @@
         {
           "value": "bottom",
           "label": "Unten links"
+        },
+        {
+          "value": "right",
+          "label": "Mittig rechts"
         }
       ],
       "default": "center"
@@ -448,4 +454,5 @@
     }
   ]
 }
+
 {% endschema %}

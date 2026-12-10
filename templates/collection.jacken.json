@@ -58,35 +58,35 @@
       "settings": {
         "only_collection": "",
         "require_collection": false,
-        "desktop_image": "shopify://shop_images/mfj_4.0__martin_cafka_desktop.jpg",
-        "mobile_image": "shopify://shop_images/mfj4-martin-cafka-mobile.jpg",
+        "desktop_image": "shopify://shop_images/zip-off-wintermantel_quer_Jennie-auf-Bruecke_1900x1200_7d1edae9-6934-4dde-a35c-6a748134c3c1.jpg",
+        "mobile_image": "shopify://shop_images/zip-off-wintermantel_quer_Jennie-auf-Bruecke_1500x1200_1683a615-f9a9-43fa-9d6f-7b12d309989a.jpg",
         "mobile_layout": "below",
         "text_tone": "light",
         "accent_style": "text",
-        "overlay_desktop": 0,
+        "overlay_desktop": 45,
         "overlay_mobile": 0,
         "desktop_position": "center",
         "show_mobile_label": true,
         "focus_y": 30,
-        "title_de": "Robust im Training.",
-        "accent_de": "Stark im Look.",
-        "description_de": "Entdecke die Multifunktionsjacke 4.0 – kompatibel mit IQ MagDock.",
-        "mobile_description_de": "Entdecke die Multifunktionsjacke 4.0 – kompatibel mit IQ MagDock.",
+        "title_de": "Ein Mantel.",
+        "accent_de": "Zwei Längen.",
+        "description_de": "Extra-warm beim Warten, kurz abgezippt im Training. MOLLE-Anbindung für die MagDock Futtertasche und getrennte Fächer für Hände und Futter.",
+        "mobile_description_de": "Entdecke den Zip-off Wintermantel – kompatibel mit IQ MagDock.",
         "label_de": "Hundesportjacken für Damen & Herren",
-        "alt_de": "Martin in der grauen IQ Multifunktionsjacke 4.0 beim Hundetraining mit Cafka.",
-        "title_en": "Tough in training.",
-        "accent_en": "Strong on style.",
-        "description_en": "Discover the Multifunctional Jacket 4.0 – compatible with IQ MagDock.",
-        "mobile_description_en": "Discover the Multifunctional Jacket 4.0 – compatible with IQ MagDock.",
+        "alt_de": "jenny im Wintermantel mit hund auf arm auf Brücke",
+        "title_en": "One coat.",
+        "accent_en": "Two lengths.",
+        "description_en": "Long and extra warm for walks and waiting at the training field. Zip off the lower part and train in a short parka.",
+        "mobile_description_en": "Long and extra warm for walks. Zip off the lower part for training.",
         "label_en": "Dog training jackets for women & men",
-        "alt_en": "Martin wearing the grey IQ Multifunctional Jacket 4.0 while training with Cafka.",
+        "alt_en": "Jenny wearing zip-off winter coat standing on a bridge",
         "mobile_position": "bottom",
         "mobile_alignment": "center",
         "mobile_tone": "light",
         "heading_tag": "h1",
-        "button_de": "MFJ 4.0 entdecken",
-        "button_en": "Explore the MFJ 4.0",
-        "button_url": "shopify://products/mfj-4-0-unisex-wasserdichte-winterjacke-hundesport",
+        "button_de": "",
+        "button_en": "",
+        "button_url": "",
         "mobile_crop_4_3": false,
         "mobile_focus_x": 50,
         "desktop_uncropped": true
@@ -342,6 +342,12 @@
           "type": "iq_product_film",
           "name": "MFJ 4.0 nach Mänteln",
           "settings": {
+            "after_products": [
+              "iq-zipp-off-wintermantel-damen",
+              "iq-winter-parka-unisex"
+            ],
+            "after_product": "",
+            "position": 2,
             "button_color": "red",
             "only_collection": "hundesport-jacken",
             "video": "shopify://files/videos/iq-mfj4-damen-grau-in-aktion-20261116.mp4",
@@ -352,12 +358,7 @@
             "body_de": "<p>Die Multifunktionsjacke 4.0 Damen in Grau: Sieh Dir Taschen, Ärmelpatch und die Anbindung für IQ MagDock im Video an.</p><p><a href=\"/products/iq-futtertasche-magdock\">IQ MagDock</a> ist optional und separat erhältlich.</p>",
             "body_en": "<p>The women’s Multifunctional Jacket 4.0 in grey: see its pockets, sleeve patch and IQ MagDock attachment in the video.</p><p><a href=\"/en/products/iq-futtertasche-magdock\">IQ MagDock</a> is optional and sold separately.</p>",
             "button_de": "MFJ 4.0 Damen entdecken",
-            "button_en": "Explore the women’s MFJ 4.0",
-            "after_products": [
-              "iq-zipp-off-wintermantel-damen",
-              "iq-winter-parka-unisex"
-            ],
-            "position": 2
+            "button_en": "Explore the women’s MFJ 4.0"
           }
         }
       },
@@ -371,7 +372,7 @@
         "iq_mfj4_after_coats"
       ],
       "custom_css": [
-        "@media(max-width:749px){.iq-product-film__media{width:100%;height:auto}}"
+        "@media (max-width: 749px) {.iq-product-film__media {width: 100%; height: auto; }}"
       ],
       "settings": {
         "related_collection_url": "",
@@ -405,6 +406,7 @@
     },
     "iq_mfj4_video": {
       "type": "iq-product-film",
+      "disabled": true,
       "custom_css": [
         "@media (max-width: 749px) {.iq-product-film__media {width: 100%; height: auto; }}"
       ],
@@ -421,8 +423,7 @@
         "body_en": "<p>The women’s Multifunctional Jacket 4.0 in grey: see its pockets, sleeve patch and IQ MagDock attachment in the video.</p><p><a href=\"/en/products/iq-futtertasche-magdock\">IQ MagDock</a> is optional and sold separately.</p>",
         "button_de": "MFJ 4.0 Damen entdecken",
         "button_en": "Explore the women’s MFJ 4.0"
-      },
-      "disabled": true
+      }
     },
     "iq_pants_link": {
       "type": "iq-collection-links",

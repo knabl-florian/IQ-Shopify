@@ -210,11 +210,11 @@
           "type": "category",
           "settings": {
             "collection": "hundesport-jacken",
-            "image": "shopify://shop_images/kategorie-jacken-iq-dogsport.jpg",
+            "image": "shopify://shop_images/iq-kategorie-jacken-winter-2026.jpg",
             "title": "Jacken",
             "title_en": "Jackets",
-            "alt": "Hundeführerin in IQ Multifunktionsjacke mit Schäferhund",
-            "alt_en": "Handler in an IQ jacket with a German Shepherd",
+            "alt": "Hundeführer in einer IQ Jacke mit seinem Hund auf einer bereiften Wiese",
+            "alt_en": "Handler in an IQ jacket walking with his dog on frosty grass",
             "position_y": 0,
             "mobile_position_y": 0
           }
@@ -223,11 +223,11 @@
           "type": "category",
           "settings": {
             "collection": "hundesport-westen",
-            "image": "shopify://shop_images/iq-weste-regulaer-startseite.jpg",
+            "image": "shopify://shop_images/iq-kategorie-westen-winter-2026.jpg",
             "title": "Westen",
             "title_en": "Vests",
-            "alt": "Hundeführerin mit IQ Hundesportweste und Schäferhund",
-            "alt_en": "Handler in an IQ dog sport vest with a German Shepherd",
+            "alt": "Hundeführerin in einer dunklen IQ Hundesportweste mit sitzendem Schäferhund",
+            "alt_en": "Handler in a dark IQ dog sport vest beside a seated German Shepherd",
             "position_y": 0,
             "mobile_position_y": 0
           }
@@ -236,11 +236,11 @@
           "type": "category",
           "settings": {
             "collection": "hundesport-t-shirts-hoodies",
-            "image": "shopify://shop_images/kategorie-shirts-hoodies-iq-dogsport.jpg",
+            "image": "shopify://shop_images/iq-kategorie-hoodies-winter-2026-hell.jpg",
             "title": "Shirts & Hoodies",
             "title_en": "Shirts & hoodies",
-            "alt": "IQ Hoodie im Einsatz mit Hund",
-            "alt_en": "IQ hoodie in use with a dog",
+            "alt": "Schwarzer IQ Hoodie mit Rückenprint und Malinois im Abendlicht",
+            "alt_en": "Black IQ hoodie with a back print and a Belgian Malinois at sunset",
             "position_y": 0,
             "mobile_position_y": 0
           }
@@ -249,11 +249,11 @@
           "type": "category",
           "settings": {
             "collection": "hundesport-trainingszubehoer",
-            "image": "shopify://shop_images/kategorie-training-iq-dogsport.jpg",
+            "image": "shopify://shop_images/iq-kategorie-training-winter-2026.jpg",
             "title": "Training",
             "title_en": "Training",
-            "alt": "IQ Trainingsausrüstung",
-            "alt_en": "IQ training equipment",
+            "alt": "Hund mit Apportierholz im Fang",
+            "alt_en": "Dog holding a training dumbbell in its mouth",
             "position_y": 0,
             "mobile_position_y": 0
           }
@@ -262,11 +262,11 @@
           "type": "category",
           "settings": {
             "collection": "trainingsfutter-supplemente",
-            "image": "shopify://shop_images/kategorie-futter-iq-dogsport_jpg.jpg",
+            "image": "shopify://shop_images/iq-kategorie-futter-winter-2026.jpg",
             "title": "Snacks & Futter",
             "title_en": "Treats & food",
-            "alt": "Hund mit IQ Trainingssnacks",
-            "alt_en": "Dog with IQ training treats",
+            "alt": "Hund trägt eine Packung Hundefutter",
+            "alt_en": "Dog carrying a bag of dog food",
             "position_y": 0,
             "mobile_position_y": 0
           }
@@ -275,11 +275,11 @@
           "type": "category",
           "settings": {
             "collection": "hundesport-spielzeug",
-            "image": "shopify://shop_images/kategorie-spielzeug-iq-dogsport_jpg.jpg",
+            "image": "shopify://shop_images/iq-kategorie-spielzeug-winter-2026.jpg",
             "title": "Spielzeug",
             "title_en": "Toys",
-            "alt": "Hund mit IQ Hundeball",
-            "alt_en": "Dog with an IQ dog toy",
+            "alt": "Hund blickt zu einem Ball an einer Schnur",
+            "alt_en": "Dog looking up at a ball on a string",
             "position_y": 0,
             "mobile_position_y": 0
           }

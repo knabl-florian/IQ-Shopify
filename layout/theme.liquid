@@ -131,7 +131,7 @@
       endif
       render 'css-variables'
 
-      if iq_mobile_loading_priority
+      if iq_mobile_loading_priority or product.id == 10709846491400
         echo '<style data-iq-inline-vendor>'
         echo 'vendor.css' | inline_asset_content
         echo '</style>'

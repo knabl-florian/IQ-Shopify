@@ -263,5 +263,19 @@ if (!customElements.get('iq-home-cards')) {customElements.define('iq-home-cards'
   #shopify-section-{{ section.id }} .iqh-athlete img { height: var(--iqh-athlete-height-mobile); }
 }
 #shopify-section-{{ section.id }} .iqh-athletes--portraits .iqh-athlete img{height:auto;aspect-ratio:4/5}
+{% if template.name == 'index' %}
+@media (min-width: 750px) {
+  #shopify-section-{{ section.id }} .iq-team-founder {
+    grid-template-columns: clamp(280px, 32vw, 420px) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 64px);
+  }
+  #shopify-section-{{ section.id }} .iq-team-founder > img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+}
+{% endif %}
 {% endstyle %}
 {% endif %}

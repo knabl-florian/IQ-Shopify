@@ -219,4 +219,16 @@
 #shopify-section-{{ section.id }} .iq-home-knowledge-compact article>a:first-child img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
 #shopify-section-{{ section.id }} .iq-home-knowledge-compact .iqh-books-button{background:#FFFFFF;color:#171717;border-color:#FFFFFF;padding:10px 20px}
 #shopify-section-{{ section.id }} .iq-home-knowledge-compact .iqh-books-button:hover{background:#DCDBD7;color:#171717}
+{% if template.name == 'index' %}
+@media (min-width: 750px) {
+  #shopify-section-{{ section.id }} .iq-home-knowledge-compact--link-only {
+    padding-top: 0;
+  }
+  #shopify-section-{{ section.id }} .iq-home-knowledge-compact--link-only .iq-home-knowledge-compact__grid {
+    background: #171717;
+    box-shadow: 0 0 0 100vmax #171717;
+    clip-path: inset(0 -100vmax);
+  }
+}
+{% endif %}
 {% endstyle %}

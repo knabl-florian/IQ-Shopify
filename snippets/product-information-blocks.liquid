@@ -252,6 +252,45 @@
                     | replace: 'Read all 235 reviews', 'Read all reviews'
                   -%}
                   {{ iq_vest_description }}
+                {%- elsif product.id == 10709846491400 and block.settings.heading == 'Highlights' -%}
+                  {%- comment -%}Keep the live DE/EN copy intact; defer its below-fold explanation images and reserve their native proportions.{%- endcomment -%}
+                  {%- liquid
+                    assign iq_vest_image_parts = block.settings.content | split: '<img '
+                    for iq_vest_image_part in iq_vest_image_parts
+                      unless forloop.first
+                        assign iq_vest_image_tag = iq_vest_image_part | split: '>' | first
+                        assign iq_vest_image_src = iq_vest_image_tag | split: 'src="' | last | split: '"' | first
+                        assign iq_vest_image_filename = iq_vest_image_src | split: '/' | last | split: '?' | first
+                        assign iq_vest_image = images[iq_vest_image_filename]
+                        echo '<img '
+                        if iq_vest_image != blank
+                          unless iq_vest_image_tag contains 'loading='
+                            echo 'loading="lazy" '
+                          endunless
+                          unless iq_vest_image_tag contains 'decoding='
+                            echo 'decoding="async" '
+                          endunless
+                          unless iq_vest_image_tag contains 'width=' or iq_vest_image_tag contains 'height='
+                            echo 'width="'
+                            echo iq_vest_image.width
+                            echo '" height="'
+                            echo iq_vest_image.height
+                            echo '" '
+                          endunless
+                          unless iq_vest_image_tag contains 'srcset='
+                            echo 'srcset="'
+                            echo iq_vest_image | image_url: width: 400 | escape
+                            echo ' 400w, '
+                            echo iq_vest_image | image_url: width: 800 | escape
+                            echo ' 800w, '
+                            echo iq_vest_image | image_url: width: 1000 | escape
+                            echo ' 1000w" sizes="(min-width:768px) 50vw, calc(100vw - 30px)" '
+                          endunless
+                        endif
+                      endunless
+                      echo iq_vest_image_part
+                    endfor
+                  -%}
                 {%- elsif product.id == 12082391908616 and block.settings.heading == 'Highlights' -%}
                   {{ block.settings.content
                     | remove: '<p><strong>Erhältlich ab Ende Oktober 2026.</strong></p>'
