@@ -1,0 +1,122 @@
+{% doc %}
+  Christmas video card on the homepage.
+  @param {block} slide - Current gift card slide.
+  @param {section} hero - Home section and trust settings.
+{% enddoc %}
+{%- liquid
+  assign en = false
+  if request.locale.iso_code == 'en'
+    assign en = true
+  endif
+  assign photo = slide.settings.background_mobile
+  assign portrait = images['iq-videogruss-standbild.jpg']
+  assign alt = 'IQ Gutschein und Weihnachtskugel'
+  assign clip = 'https://cdn.shopify.com/videos/c/o/v/a3338e5bd41c41d0b7ed18fd4250638f.mp4'
+  assign label = 'Videogruß ansehen'
+  assign rating = hero.settings.trust_reviews
+  assign followers = hero.settings.trust_followers
+  if en
+    assign alt = 'IQ gift card and Christmas bauble'
+    assign clip = 'https://cdn.shopify.com/videos/c/o/v/a4e87fbb57b04a8b915617a106b7022d.mp4'
+    assign label = 'Watch video message'
+    assign rating = hero.settings.trust_reviews_en
+    assign followers = hero.settings.trust_followers_en
+  endif
+-%}
+<style>
+.gv-headroom{display:block!important;height:max(88px,var(--header-height,88px));background:#171717}
+@media(max-width:1023px){.gv-headroom{height:max(64px,var(--header-height,64px))}}
+.iq-gv{display:grid;grid-template-columns:52% 48%;max-width:1700px;margin:auto;background:#f3f3f1;color:#171717;font-family:Archivo,sans-serif}
+.iq-gv *{box-sizing:border-box}
+.iq-gv .gv-img{position:relative;min-height:clamp(370px,33vw,570px);overflow:hidden;background:white}
+.iq-gv .gv-img img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:48% center}
+.iq-gv .gv-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;padding:clamp(32px,4vw,70px)}
+.iq-gv .gv-label{font:700 clamp(12px,1vw,16px)/1.3 Archivo,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#a51d1b}
+.iq-gv .gv-title{font:italic 800 clamp(29px,3.55vw,60px)/1.04 Montserrat,sans-serif;letter-spacing:-.03em;text-transform:uppercase;color:#171717;margin:15px 0 0}
+.iq-gv .gv-summary{font:400 clamp(16px,1.3vw,21px)/1.45 Archivo,sans-serif;max-width:42ch;margin:20px 0 24px}
+.iq-gv .gv-actions{width:100%;max-width:540px;display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:14px;align-items:center}
+.iq-gv .gv-buy,.iq-gv .gv-watch{display:flex;justify-content:center;align-items:center;cursor:pointer;text-decoration:none;min-height:64px;border-radius:48px;font:700 15px/1.15 Archivo,sans-serif}
+.iq-gv .gv-buy{background:#a51d1b;color:white;padding:14px 12px;letter-spacing:.04em;text-transform:uppercase;text-align:center}
+.iq-gv .gv-watch{background:white;color:#171717;border:2px solid #a51d1b;padding:4px 12px 4px 5px;gap:10px;font-size:16px;text-align:left}
+.iq-gv .gv-watch small{display:block;font:400 13px/1.2 Archivo,sans-serif;margin-top:3px}
+.iq-gv .gv-teaser{position:relative;width:72px;height:72px;flex:none;margin-right:10px}
+.iq-gv .gv-teaser img{width:100%;height:100%;object-fit:cover;object-position:50% 6%;border-radius:50%}
+.iq-gv .gv-disc{position:absolute;bottom:-2px;right:-14px;width:34px;height:34px;border-radius:50%;border:3px solid white;display:grid;place-items:center;background:#a51d1b}
+.iq-gv .gv-disc:before{content:"";border-left:11px solid white;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.iq-gv .gv-watch:hover{box-shadow:0 0 0 2px #a51d1b}
+.iq-gv .gv-actions :focus-visible{outline:3px solid #171717;outline-offset:4px}
+.iq-gv .gv-trust{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:16px;font:700 14px/1.45 Archivo,sans-serif}
+.iq-gv .gv-stars{color:#ffb400}
+.iq-gv .gv-modal{position:fixed;inset:0;margin:auto;background:#171717;color:white;padding:0;border:0;border-radius:10px;width:min(92vw,48vh);max-height:92vh;max-height:92dvh}
+.iq-gv .gv-modal:not([open]){display:none}
+.iq-gv .gv-modal::backdrop{background:#171717cc}
+.iq-gv .gv-modal video{display:block;width:100%;max-height:90vh;max-height:90dvh;aspect-ratio:9/16}
+.iq-gv .gv-close{cursor:pointer;position:absolute;right:9px;top:9px;background:#171717;color:white;width:44px;height:44px;border:1px solid white;border-radius:50%;font:700 23px/1 Archivo,sans-serif}
+@media(max-width:850px){
+.iq-gv{grid-template-columns:100%}
+.iq-gv .gv-img{min-height:0;aspect-ratio:1.52}
+.iq-gv .gv-copy{align-items:center;text-align:center;padding:25px 16px 30px}
+.iq-gv .gv-title{font-size:clamp(25px,7vw,41px);margin-top:11px}
+.iq-gv .gv-summary{margin:14px auto 19px;max-width:38ch}
+.iq-gv .gv-buy{font-size:14px}
+.iq-gv .gv-trust{justify-content:center}
+.iq-gv .gv-followers{display:none}
+}
+@media(min-width:851px) and (max-width:1249px),(max-width:540px){
+.iq-gv .gv-actions{grid-template-columns:100%;gap:12px;max-width:380px}
+.iq-gv .gv-buy{min-height:54px}
+}
+@media(max-width:355px){.iq-gv .gv-teaser{width:60px;height:60px}.iq-gv .gv-watch{font-size:15px}}
+</style>
+<div class="gv-headroom" aria-hidden="true">&#8203;</div>
+<div id="IQGift-{{ hero.id }}" class="iq-gv" {{ slide.shopify_attributes }}>
+  <div class="gv-img">
+    {{ photo | image_url: width: 1600 | image_tag: alt: alt, widths: '375, 480, 640, 750, 850, 960, 1200, 1440, 1600', sizes: '(max-width: 850px) 100vw, (max-width: 1700px) 52vw, 884px', loading: 'eager', fetchpriority: 'high' }}
+  </div>
+  <div class="gv-copy">
+    <div class="gv-label">{% if en %}IQ gift card with a video message{% else %}IQ Gutschein mit Videogruß{% endif %}</div>
+    <h1 class="gv-title">{% if en %}A gift from<br>both of you.{% else %}Ein Geschenk<br>von Euch beiden.{% endif %}</h1>
+    <p class="gv-summary">{% if en %}Record a Christmas message with your dog. We’ll email the gift card with your video on the day you choose, even on Christmas Eve.{% else %}Nimm mit Deinem Hund einen Weihnachtsgruß auf. Wir verschicken den Gutschein mit Eurem Video per E-Mail – auf Wunsch direkt an Heiligabend.{% endif %}</p>
+    <div class="gv-actions">
+      <a class="gv-buy" href="{{ slide.settings.button_link | escape }}">{{ slide.settings.button_label | escape }}</a>
+      <a class="gv-watch" href="{{ clip }}" aria-haspopup="dialog">
+        <span class="gv-teaser" aria-hidden="true">
+          {{ portrait | image_url: width: 180 | image_tag: alt: '', loading: 'eager', fetchpriority: 'low' }}
+          <span class="gv-disc"></span>
+        </span>
+        <span>{{ label }}<small>{% if en %}11 sec · Sound on{% else %}11 Sek. · Mit Ton{% endif %}</small></span>
+      </a>
+    </div>
+    {% if hero.settings.show_trust %}
+      <div class="gv-trust"><span><span class="gv-stars" aria-hidden="true">★★★★★</span> {{ rating | escape }}</span><span class="gv-followers">{{ followers | escape }}</span></div>
+    {% endif %}
+  </div>
+  <dialog class="gv-modal" aria-label="{{ label }}">
+    <video controls playsinline preload="none" aria-label="{{ label }}"></video>
+    <button class="gv-close" type="button" aria-label="{% if en %}Close{% else %}Schließen{% endif %}">×</button>
+  </dialog>
+  <script>
+    (() => {
+      const root = document.getElementById('IQGift-{{ hero.id }}');
+      const watch = root.querySelector('.gv-watch');
+      const dialog = root.querySelector('dialog');
+      const film = dialog.querySelector('video');
+      if (!dialog.showModal) return;
+      watch.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        dialog.showModal();
+        film.src = watch.href;
+        film.play().catch(() => {});
+      });
+      dialog.querySelector('button').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+      dialog.addEventListener('close', () => {
+        film.pause();
+        film.removeAttribute('src');
+        film.load();
+        watch.focus({ preventScroll: true });
+      });
+    })();
+  </script>
+</div>

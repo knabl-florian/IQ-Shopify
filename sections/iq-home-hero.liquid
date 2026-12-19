@@ -25,6 +25,17 @@
     assign autoplay = section.settings.autoplay_delay | times: 1000
   endif
 -%}
+{%- liquid
+  assign iq_video_gift = false
+  if request.page_type == 'index' and section.blocks.size == 1 and first_block.type == 'slide' and first_block.settings.background_mobile.src contains 'iq-gutscheine-weihnachtskugel-mobil-1600x900-v1'
+    if first_block.settings.button_link contains 'geschenkgutschein' or first_block.settings.button_link contains 'iq-dogsport-gift-card'
+      assign iq_video_gift = true
+    endif
+  endif
+-%}
+{%- if iq_video_gift -%}
+  {% render 'iq-gift-video', slide: first_block, hero: section %}
+{%- else -%}
 {{ 'section-slideshow.css' | asset_url | stylesheet_tag }}
 {% unless iq_static_hero %}<script src="{{ 'slideshow-component.js' | asset_url }}" defer="defer"></script>{% endunless %}
 {% if iq_static_hero %}
@@ -305,6 +316,7 @@
   </{{ iq_hero_tag }}>
 </div>
 
+{%- endif -%}
 {% schema %}
 {
   "name": "IQ Start · Hero",
