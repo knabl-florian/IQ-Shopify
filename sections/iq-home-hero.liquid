@@ -82,7 +82,7 @@
           endif
         -%}
         <div
-          class="swiper-slide{% if mobile_ice %} iq-slide-ice{% endif %}"
+          class="swiper-slide{% if mobile_ice %} iq-slide-ice{% if block.settings.iq_hoodie_campaign %} iq-hoodie-campaign{% endif %}{% endif %}"
           role="group"
           data-index="{{ forloop.index0 }}"
           aria-roledescription="{{ 'sections.slideshow.slide' | t }}"
@@ -757,6 +757,7 @@
           "default": "btn--primary"
         },
         {"type": "checkbox", "id": "iq_mobile_ice", "label": "Kompakter weißer Textblock mit großem Mobilbild", "default": false},
+        {"type": "checkbox", "id": "iq_hoodie_campaign", "label": "Hoodie-Hero mit mobilem Bildverlauf", "info": "Für das Weihnachtsmotiv mit kompaktem Mobiltext. Flacherer Desktop-Banner und wärmere Farben bei der Frau.", "default": false},
         {"type": "text", "id": "mobile_product_de", "label": "Produktzeile mobil · DE"},
         {"type": "text", "id": "mobile_product_en", "label": "Produktzeile mobil · EN"},
         {"type": "text", "id": "mobile_summary_de", "label": "Kurzbeschreibung mobil · DE"},
@@ -1175,5 +1176,75 @@
 @media (min-width:768px) and (max-width:1439px) {
   #shopify-section-{{ section.id }} .iq-slide-ice .iq-home-hero-trust { font-size:14px; }
   #shopify-section-{{ section.id }} .iq-slide-ice .iq-home-hero-stars { font-size:19px; }
+}
+{% endstyle %}
+
+{% style %}
+#shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__bg picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --iq-warmth: radial-gradient(ellipse 9vw 10.5vw at 43.5% 38%, #000 48%, transparent), radial-gradient(ellipse 4vw 3.4vw at 51% 74%, #000 35%, transparent);
+  -webkit-mask-image: var(--iq-warmth);
+  mask-image: var(--iq-warmth);
+  -webkit-backdrop-filter: sepia(.19) saturate(1.48) hue-rotate(-12deg);
+  backdrop-filter: sepia(.19) saturate(1.48) hue-rotate(-12deg);
+}
+@media (min-width: 990px) {
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__item-wrap,
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__bg,
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__content {
+    height: max(425px, 35vw, min(39vw, 68svh));
+    max-height: none;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__bg img { object-position: center 16%; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__text { padding-block: 10px; }
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__subtitle { font-size: 14px; margin-bottom: 8px; }
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__title { font-size: 4.12vw; line-height: 1.04; }
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__description { margin-top: 12px; font-size: 15px; line-height: 1.4; }
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__buttons,
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .iq-home-hero-trust { margin-top: 12px; }
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .iq-home-hero-trust { width: 100%; gap: 0; }
+}
+@media (max-width: 767.98px) {
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__bg picture::after {
+    --iq-warmth: radial-gradient(ellipse 17% 21% at 10% 37%, #000 54%, transparent), radial-gradient(ellipse 7% 6% at 24% 64%, #000 40%, transparent);
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__item-wrap {
+    --iq-overlap: min(31vw, 168px);
+    background-color: #171717;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__content {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(-1 * var(--iq-overlap));
+    background: transparent;
+    color: #fff;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__content::before {
+    content: "";
+    position: absolute;
+    inset: -18vw 0 auto;
+    height: calc(var(--iq-overlap) + 18vw + 1px);
+    background: linear-gradient(transparent, rgba(23,23,23,.69) 40%, rgba(23,23,23,.91) 76%, #171717);
+    pointer-events: none;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__text {
+    position: relative;
+    padding-bottom: 10px;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__text,
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .iq-home-hero-trust {
+    background: transparent;
+    color: #fff;
+  }
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__subtitle,
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__title,
+  #shopify-section-{{ section.id }} .iq-slide-ice.iq-hoodie-campaign .slideshow__description {
+    color: #fff;
+  }
 }
 {% endstyle %}

@@ -31,6 +31,7 @@
             "button_link": "",
             "button_style": "btn--primary",
             "iq_mobile_ice": false,
+            "iq_hoodie_campaign": false,
             "mobile_product_de": "",
             "mobile_product_en": "",
             "mobile_summary_de": "",
@@ -42,27 +43,28 @@
           "type": "slide",
           "name": "xerach",
           "settings": {
-            "color_scheme": "scheme-1",
-            "background": "shopify://shop_images/xerach-garcio-multifunktionsjacke-4.0.jpg",
-            "background_mobile": "shopify://shop_images/xerach-julia-mfj-4.jpg",
+            "color_scheme": "scheme-4",
+            "background": "shopify://shop_images/iq-hoodies-weihnachten-team-desktop.jpg",
+            "background_mobile": "shopify://shop_images/iq-hoodies-weihnachten-team-mobil.jpg",
             "image_overlay_opacity": 0,
-            "show_content_in_container": true,
-            "content_position": "bottom-left",
+            "show_content_in_container": false,
+            "content_position": "middle-left",
             "content_position_mobile": "bottom-center",
             "text_alignment": "left",
-            "title": "DEIN HUND GIBT ALLES. DEINE JACKE HÄLT MIT.",
-            "heading_size": "h1",
-            "subheading": "IQ MULTIFUNKTIONSJACKE",
-            "description": "<p>Warm gefüttert. Robuster Stoff. Belohnung griffbereit – für intensive Arbeit mit Deinem Hund.</p>",
-            "description_size": "text-base",
-            "button_label": "Jacke entdecken",
-            "button_link": "shopify://products/mfj-4-0-unisex-wasserdichte-winterjacke-hundesport",
+            "title": "<strong>10% AUF IQ HOODIES</strong>",
+            "heading_size": "hd3",
+            "subheading": "VON HERZEN. ZU WEIHNACHTEN.",
+            "description": "<p><strong>Auch auf den IQ Zip-Hoodie für Damen.</strong><br>Mit großer Rückentasche und beschichteten Futtertaschen.</p>",
+            "description_size": "text-lg",
+            "button_label": "HOODIES ENTDECKEN",
+            "button_link": "shopify://collections/hundesport-t-shirts-hoodies",
             "button_style": "btn--primary",
             "iq_mobile_ice": true,
-            "mobile_product_de": "IQ Multifunktionsjacke 4.0",
-            "mobile_product_en": "IQ Multifunctional Jacket 4.0",
-            "mobile_summary_de": "Warm gefüttert. Belohnung griffbereit.",
-            "mobile_summary_en": "Warm lining. Rewards within reach.",
+            "iq_hoodie_campaign": true,
+            "mobile_product_de": "VON HERZEN. ZU WEIHNACHTEN.",
+            "mobile_product_en": "STILL LOOKING FOR A CHRISTMAS GIFT?",
+            "mobile_summary_de": "Auch auf den IQ Zip-Hoodie für Damen. Mit großer Rückentasche und beschichteten Futtertaschen.",
+            "mobile_summary_en": "Includes the IQ Women’s Zip Hoodie. Large back pocket and coated treat pockets.",
             "split_title": true
           }
         },
@@ -88,6 +90,7 @@
             "button_link": "shopify://collections/hundesport-jacken",
             "button_style": "btn--primary",
             "iq_mobile_ice": false,
+            "iq_hoodie_campaign": false,
             "mobile_product_de": "",
             "mobile_product_en": "",
             "mobile_summary_de": "",
@@ -115,6 +118,7 @@
             "button_link": "shopify://products/iq-hundesportweste-3-0-unisex",
             "button_style": "btn--primary",
             "iq_mobile_ice": false,
+            "iq_hoodie_campaign": false,
             "mobile_product_de": "",
             "mobile_product_en": "",
             "mobile_summary_de": "",
@@ -142,6 +146,7 @@
             "button_link": "shopify://products/iq-zip-hoodie-damen-grau",
             "button_style": "btn--primary",
             "iq_mobile_ice": false,
+            "iq_hoodie_campaign": false,
             "mobile_product_de": "",
             "mobile_product_en": "",
             "mobile_summary_de": "",
@@ -158,8 +163,11 @@
         "slide_nNjJr8"
       ],
       "custom_css": [
-        ".section--slideshow {padding-top: var(--header-height, 88px); background: #ffffff;}",
-        "@media (max-width: 749px) {:lang(en) .slideshow__title {font-size: 24px; line-height: 1.15; text-wrap: balance; }}"
+        ".section--slideshow {padding-top: var(--header-height, 88px); background: #fff;}",
+        "@media (max-width: 749px) {:lang(en) .slideshow__title {font-size: 24px; line-height: 1.15; text-wrap: balance; }}",
+        ".iq-home-hero-trust {color: inherit !important;}",
+        "@media (max-width: 767.98px) {.slideshow__text {text-align: center !important; } .slideshow__buttons, .iq-home-trust-main {justify-content: center !important; align-items: center !important; }}",
+        "@media (min-width: 1024px) {.slideshow__title {font-size: 4.12vw !important; line-height: 1 !important; }}"
       ],
       "name": "Hero",
       "settings": {
@@ -308,6 +316,134 @@
         "label_en": "View all products"
       }
     },
+    "iq_home_gifts": {
+      "type": "iq-home-feature",
+      "blocks": {
+        "breed2": {
+          "type": "breed",
+          "settings": {
+            "image": "shopify://shop_images/Schaeferhundschwarz-vorne-web.jpg",
+            "label": "Schäferhund schwarz",
+            "label_en": "Black German Shepherd",
+            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646617915656",
+            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646617915656",
+            "show_full_image": false
+          }
+        },
+        "breed1": {
+          "type": "breed",
+          "settings": {
+            "image": "shopify://shop_images/Malinois-vorne-web.jpg",
+            "label": "Malinois",
+            "label_en": "Malinois",
+            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646600450312",
+            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646600450312",
+            "show_full_image": false
+          }
+        },
+        "breed3": {
+          "type": "breed",
+          "settings": {
+            "image": "shopify://shop_images/Rottweiler-vorneweb.jpg",
+            "label": "Rottweiler",
+            "label_en": "Rottweiler",
+            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646630138120",
+            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646630138120",
+            "show_full_image": false
+          }
+        },
+        "breed_border_collie": {
+          "type": "breed",
+          "settings": {
+            "image": "shopify://shop_images/Border-Collie.jpg",
+            "label": "Border Collie",
+            "label_en": "Border Collie",
+            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=59455677726984",
+            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=59455677726984",
+            "show_full_image": true
+          }
+        },
+        "breed0": {
+          "type": "breed",
+          "settings": {
+            "image": "shopify://shop_images/Schaeferhund-vorne-web.jpg",
+            "label": "Schäferhund braun",
+            "label_en": "Brown German Shepherd",
+            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646583705864",
+            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646583705864",
+            "show_full_image": false
+          }
+        },
+        "breed_boxer": {
+          "type": "breed",
+          "settings": {
+            "image": "shopify://shop_images/Boxer-Schluesselanhaenger.jpg",
+            "label": "Boxer",
+            "label_en": "Boxer",
+            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=59455677661448",
+            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=59455677661448",
+            "show_full_image": true
+          }
+        },
+        "breed4": {
+          "type": "breed",
+          "settings": {
+            "image": "shopify://shop_images/Dobermann-vorne-web.jpg",
+            "label": "Dobermann",
+            "label_en": "Dobermann",
+            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646638887176",
+            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646638887176",
+            "show_full_image": false
+          }
+        }
+      },
+      "block_order": [
+        "breed2",
+        "breed1",
+        "breed3",
+        "breed_border_collie",
+        "breed0",
+        "breed_boxer",
+        "breed4"
+      ],
+      "custom_css": [
+        ".iqh-feature--gifts .iqh-gift-breeds {flex-wrap: nowrap; overflow-x: auto; gap: 8px; max-width: 100%;}",
+        ".iqh-feature--gifts .iqh-feature-copy {min-width: 0;}",
+        ".iqh-feature--gifts .iqh-gift-breed[href*=\"77726984\"] img {transform: scale(2.2); transform-origin: 0% 75%;}",
+        ".iqh-feature--gifts .iqh-gift-breed[href*=\"77661448\"] img {transform: scale(2.2); transform-origin: 90% 65%;}"
+      ],
+      "name": "Geschenke · Gutschein & Extras",
+      "settings": {
+        "style": "gifts",
+        "image": "shopify://shop_images/iq-gutscheine-weihnachtskugel-desktop-1920x640-v2.jpg",
+        "mobile_image": "shopify://shop_images/iq-gutscheine-weihnachtskugel-mobil-1600x900-v1.jpg",
+        "alt": "IQ Geschenkideen: rote Weihnachtskugel, Metall-Gutscheinbox mit Schleife, Gutscheinkarte und Malinois-Schlüsselanhänger.",
+        "alt_en": "IQ gift ideas: red Christmas bauble, metal gift voucher tin with ribbon, gift card and Malinois keyring.",
+        "eyebrow": "IQ Gutscheine & Geschenke",
+        "eyebrow_en": "IQ gift vouchers & gifts",
+        "heading": "Für Menschen mit Hund.",
+        "heading_en": "For dog people.",
+        "body": "<p>IQ Gutscheine und Schlüsselanhänger mit verschiedenen Gebrauchshunderassen.</p>",
+        "body_en": "<p>IQ gift vouchers and keyrings featuring a range of working dog breeds.</p>",
+        "detail": "",
+        "detail_en": "",
+        "cta": "Geschenkideen entdecken",
+        "cta_en": "Discover gift ideas",
+        "link": "shopify://collections/gutschein-fun-stuff",
+        "link_en": "/en/collections/gutschein-fun-stuff",
+        "second_alt": "",
+        "second_alt_en": "",
+        "first_label": "",
+        "first_label_en": "",
+        "second_label": "",
+        "second_label_en": "",
+        "transition_text": "",
+        "transition_text_en": "",
+        "heading_accent": "",
+        "heading_accent_en": "",
+        "first_scale": 100
+      }
+    },
     "iq_home_coat": {
       "type": "iq-zip-off-coat",
       "name": "Zip-off-Wintermantel",
@@ -315,6 +451,10 @@
         "product": "iq-zipp-off-wintermantel-damen",
         "short_image": "shopify://shop_images/iq-zip-off-kurz-training-0321-1000.jpg",
         "long_image": "shopify://shop_images/iq-zip-off-lang-wintertraining-1000.jpg",
+        "long_label_de": "Lang",
+        "short_label_de": "Kurz",
+        "long_label_en": "Long",
+        "short_label_en": "Short",
         "name_de": "IQ Zip-off-Wintermantel",
         "name_en": "IQ Zip-Off Winter Coat",
         "title_de": "Ein Mantel.",
@@ -419,132 +559,187 @@
         "link_en": ""
       }
     },
-    "iq_home_gifts": {
-      "type": "iq-home-feature",
+    "iq_home_magdock_video": {
+      "type": "iq-magdock-system",
+      "custom_css": [
+        ".iqmd__features:empty {display: none;}"
+      ],
+      "name": "MagDock · Futtertasche",
+      "settings": {
+        "video": "shopify://files/videos/IQ-MagDock-Andocken-Training-12s.mp4",
+        "autoplay": true,
+        "product": "iq-futtertasche-magdock",
+        "clip": "",
+        "eyebrow_de": "Das IQ MagDock System",
+        "eyebrow_en": "The IQ MagDock system",
+        "heading_de": "IQ MagDock Futtertasche",
+        "heading_en": "IQ MagDock Treat Bag",
+        "body_de": "<p>Kein nerviges Kruschteln mehr: Im Training bleibt die Tasche geöffnet. Drückst Du den Rand zusammen, schließt sie magnetisch.</p>",
+        "body_en": "<p>No fumbling when timing matters. The treat bag stays open so you can reach in and reward your dog right on cue. Squeeze the rim to close it magnetically.</p>",
+        "features_de": "",
+        "features_en": "",
+        "button_de": "MagDock entdecken",
+        "button_en": "Discover MagDock",
+        "models_heading_de": "",
+        "models_heading_en": "",
+        "note_de": "",
+        "note_en": "",
+        "clip_label_de": "",
+        "clip_label_en": "",
+        "video_alt_de": "IQ MagDock Futtertasche an IQ Kleidung: Befestigung, Abnehmen, erneutes Andocken und die offen bleibende Futteröffnung.",
+        "video_alt_en": "IQ MagDock treat bag on IQ clothing: attachment, detachment, docking again and the treat opening held open.",
+        "background": "#f3f3f1",
+        "text_color": "#171717",
+        "accent": "#a51d1b",
+        "benefit_1_title_de": "Futter immer griffbereit",
+        "benefit_1_body_de": "Zwei Fächer. Die Tasche bleibt offen.",
+        "benefit_1_title_en": "Treats always within reach",
+        "benefit_1_body_en": "Two compartments. The treat bag stays open.",
+        "benefit_2_title_de": "Sicher befestigt",
+        "benefit_2_body_de": "Auch in Bewegung.",
+        "benefit_2_title_en": "Securely attached",
+        "benefit_2_body_en": "Even on the move.",
+        "benefit_3_title_de": "Schnell ab und wieder dran",
+        "benefit_3_body_de": "Abnehmen und wieder andocken.",
+        "benefit_3_title_en": "Quick to detach and reattach",
+        "benefit_3_body_en": "Remove it and dock it again."
+      }
+    },
+    "iq_new_drops_hxqdeK": {
+      "type": "iq-home-food",
       "blocks": {
-        "breed2": {
-          "type": "breed",
+        "food_horse": {
+          "type": "product",
           "settings": {
-            "image": "shopify://shop_images/Schaeferhundschwarz-vorne-web.jpg",
-            "label": "Schäferhund schwarz",
-            "label_en": "Black German Shepherd",
-            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646617915656",
-            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646617915656",
-            "show_full_image": false
+            "group": "daily",
+            "product": "farrado-pferd-getreidefrei-trockenfutter",
+            "title": "Sensitive Pferd · 12 kg",
+            "title_en": "Sensitive Horse · 12 kg"
           }
         },
-        "breed1": {
-          "type": "breed",
+        "reward_beef": {
+          "type": "product",
           "settings": {
-            "image": "shopify://shop_images/Malinois-vorne-web.jpg",
-            "label": "Malinois",
-            "label_en": "Malinois",
-            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646600450312",
-            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646600450312",
-            "show_full_image": false
+            "group": "reward",
+            "product": "iq-pure-bites-rinderlunge-trainingshappen-mini",
+            "title": "Pure Bites Rinderlunge Mini",
+            "title_en": "Pure Bites Mini beef lung"
           }
         },
-        "breed3": {
-          "type": "breed",
+        "food_buffalo": {
+          "type": "product",
           "settings": {
-            "image": "shopify://shop_images/Rottweiler-vorneweb.jpg",
-            "label": "Rottweiler",
-            "label_en": "Rottweiler",
-            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646630138120",
-            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646630138120",
-            "show_full_image": false
+            "group": "daily",
+            "product": "farrado-sensitive-bueffel-glutenfrei-trockenfutter",
+            "title": "Sensitive Büffel · 12 kg",
+            "title_en": "Sensitive Buffalo · 12 kg"
           }
         },
-        "breed_border_collie": {
-          "type": "breed",
+        "reward_horse": {
+          "type": "product",
           "settings": {
-            "image": "shopify://shop_images/Border-Collie.jpg",
-            "label": "Border Collie",
-            "label_en": "Border Collie",
-            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=59455677726984",
-            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=59455677726984",
-            "show_full_image": true
-          }
-        },
-        "breed0": {
-          "type": "breed",
-          "settings": {
-            "image": "shopify://shop_images/Schaeferhund-vorne-web.jpg",
-            "label": "Schäferhund braun",
-            "label_en": "Brown German Shepherd",
-            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646583705864",
-            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646583705864",
-            "show_full_image": false
-          }
-        },
-        "breed_boxer": {
-          "type": "breed",
-          "settings": {
-            "image": "shopify://shop_images/Boxer-Schluesselanhaenger.jpg",
-            "label": "Boxer",
-            "label_en": "Boxer",
-            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=59455677661448",
-            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=59455677661448",
-            "show_full_image": true
-          }
-        },
-        "breed4": {
-          "type": "breed",
-          "settings": {
-            "image": "shopify://shop_images/Dobermann-vorne-web.jpg",
-            "label": "Dobermann",
-            "label_en": "Dobermann",
-            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646638887176",
-            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646638887176",
-            "show_full_image": false
+            "group": "reward",
+            "product": "iq-pure-bites-pferdelunge-mini",
+            "title": "Pure Bites Pferdelunge Mini",
+            "title_en": "Pure Bites Mini horse lung"
           }
         }
       },
       "block_order": [
-        "breed2",
-        "breed1",
-        "breed3",
-        "breed_border_collie",
-        "breed0",
-        "breed_boxer",
-        "breed4"
+        "food_horse",
+        "reward_beef",
+        "food_buffalo",
+        "reward_horse"
       ],
-      "custom_css": [
-        ".iqh-feature--gifts .iqh-gift-breeds {flex-wrap: nowrap; overflow-x: auto; gap: 8px; max-width: 100%;}",
-        ".iqh-feature--gifts .iqh-feature-copy {min-width: 0;}",
-        ".iqh-feature--gifts .iqh-gift-breed[href*='77726984'] img {transform: scale(2.2); transform-origin: 0% 75%;}",
-        ".iqh-feature--gifts .iqh-gift-breed[href*='77661448'] img {transform: scale(2.2); transform-origin: 90% 65%;}"
-      ],
-      "name": "Geschenke · Gutschein & Extras",
+      "name": "Futter & Belohnung · kompakt",
       "settings": {
-        "style": "gifts",
-        "image": "shopify://shop_images/iq-gutscheine-weihnachtskugel-desktop-1920x640-v2.jpg",
-        "mobile_image": "shopify://shop_images/iq-gutscheine-weihnachtskugel-mobil-1600x900-v1.jpg",
-        "alt": "IQ Geschenkideen: rote Weihnachtskugel, Metall-Gutscheinbox mit Schleife, Gutscheinkarte und Malinois-Schlüsselanhänger.",
-        "alt_en": "IQ gift ideas: red Christmas bauble, metal gift voucher tin with ribbon, gift card and Malinois keyring.",
-        "eyebrow": "IQ Gutscheine & Geschenke",
-        "eyebrow_en": "IQ gift vouchers & gifts",
-        "heading": "Für Menschen mit Hund.",
-        "heading_en": "For dog people.",
-        "body": "<p>IQ Gutscheine und Schlüsselanhänger mit verschiedenen Gebrauchshunderassen.</p>",
-        "body_en": "<p>IQ gift vouchers and keyrings featuring a range of working dog breeds.</p>",
-        "detail": "",
-        "detail_en": "",
-        "cta": "Geschenkideen entdecken",
-        "cta_en": "Discover gift ideas",
-        "link": "shopify://collections/gutschein-fun-stuff",
-        "link_en": "/en/collections/gutschein-fun-stuff",
-        "second_alt": "",
-        "second_alt_en": "",
-        "first_label": "",
-        "first_label_en": "",
-        "second_label": "",
-        "second_label_en": "",
-        "transition_text": "",
-        "transition_text_en": "",
-        "heading_accent": "",
-        "heading_accent_en": "",
-        "first_scale": 100
+        "intro_title_de": "Futter & Snacks",
+        "intro_title_en": "Food & treats",
+        "intro_body_de": "Was wir unseren Hunden füttern und womit wir sie im Training belohnen.",
+        "intro_body_en": "What we feed our dogs and the treats we use in training.",
+        "cta": "Futter & Snacks entdecken",
+        "cta_en": "Explore food & treats",
+        "link": "shopify://collections/trainingsfutter-supplemente",
+        "reward_alt": "Schwarzer Schäferhund fängt eine Belohnung.",
+        "sold_out": "Aktuell ausverkauft",
+        "sold_out_en": "Currently sold out",
+        "reward_alt_en": "Black German Shepherd catching a reward.",
+        "personal_image": "shopify://shop_images/patricia-lucan-futter-hell-weich-1600x1200.jpg",
+        "personal_alt": "Patricia Knabl mit Lucan von den Hexenjägern – Futter aus unserem Hundealltag.",
+        "personal_alt_en": "Patricia Knabl with Lucan von den Hexenjägern – food we use with our own dogs."
+      }
+    },
+    "iq_home_athletes": {
+      "type": "iq-home-athletes",
+      "name": "IQ Athletes – Bildkarten",
+      "settings": {
+        "portraits_only": false,
+        "portraits_page": "",
+        "eyebrow": "IQ Athletes",
+        "eyebrow_en": "IQ Athletes",
+        "heading": "Im Training. Im Wettkampf. Mit IQ.",
+        "heading_en": "In training. In competition. With IQ.",
+        "intro": "Menschen aus unserer Community.",
+        "intro_en": "People from our community.",
+        "team_link": "",
+        "team_link_en": "",
+        "image_height": 280,
+        "image_height_mobile": 260,
+        "full_portraits": false,
+        "founder_image": "shopify://shop_images/About-us-Patricia-und-Florian-Knabl-FMBB.jpg",
+        "founder_alt": "Patricia und Florian Knabl mit ihrem Hund",
+        "founder_alt_en": "Patricia and Florian Knabl with their dog",
+        "founder_heading": "„Wir entwickeln nur, was wir selbst im Training vermissen.“",
+        "founder_heading_en": "“We only develop what we miss in our own training.”",
+        "founder_detail": "Patricia & Dr. Florian Knabl · IQ Dogsport",
+        "founder_detail_en": "Patricia & Dr. Florian Knabl · IQ Dogsport",
+        "founder_cta": "Unsere Geschichte",
+        "founder_cta_en": "Our story",
+        "founder_link": "shopify://pages/uber-iq-dogsport",
+        "founder_link_en": "/en/pages/uber-iq-dogsport"
+      }
+    },
+    "iq_home_knowledge": {
+      "type": "iq-home-knowledge",
+      "blocks": {
+        "story2": {
+          "type": "article",
+          "settings": {
+            "article": "news/igp-hundesportbegriffe-deutsch-englisch",
+            "title": "IGP-Begriffe: Deutsch ↔ Englisch",
+            "title_en": "IGP terms: German ↔ English",
+            "excerpt": "",
+            "excerpt_en": ""
+          }
+        }
+      },
+      "block_order": [
+        "story2"
+      ],
+      "name": "Magazin · Artikel & Bücher",
+      "settings": {
+        "show_blog_link": true,
+        "blog_link_text": "Zum IQ BLOG",
+        "blog_link_text_en": "IQ BLOG",
+        "show_blog": false,
+        "blog": "news",
+        "latest": false,
+        "show_descriptions": true,
+        "books_image": "shopify://shop_images/B_cher_IQ_dogsport.jpg",
+        "books_title": "Unterordnung, Schutzdienst, BH",
+        "books_title_en": "Obedience, protection, BH",
+        "books_body": "Drei Bücher aus jahrzehntelanger Wettkampfpraxis.",
+        "books_body_en": "Three books from decades of competition practice.",
+        "books_cta": "Bücher entdecken",
+        "books_cta_en": "Discover books",
+        "books_link": "shopify://collections/bucher-deutsch",
+        "books_link_en": "/en/collections/bucher-deutsch",
+        "igp_cta": "Neu im Hundesport? Was ist IGP?",
+        "igp_cta_en": "New to dog sport? What is IGP?",
+        "igp_link": "shopify://pages/igp-hundesport",
+        "igp_link_en": "/en/pages/igp-hundesport",
+        "books_heading": "Bücher",
+        "books_heading_en": "Books"
       }
     },
     "iq_home_reviews": {
@@ -628,181 +823,6 @@
         "rating_en": "4.9 / 5",
         "review_count": "Über 3.000 Bewertungen",
         "review_count_en": "Over 3,000 reviews"
-      }
-    },
-    "iq_home_magdock_video": {
-      "type": "iq-magdock-system",
-      "name": "MagDock · Futtertasche",
-      "settings": {
-        "video": "shopify://files/videos/IQ-MagDock-Andocken-Training-12s.mp4",
-        "autoplay": true,
-        "product": "iq-futtertasche-magdock",
-        "clip": "",
-        "eyebrow_de": "Das IQ MagDock System",
-        "eyebrow_en": "The IQ MagDock system",
-        "heading_de": "IQ MagDock Futtertasche",
-        "heading_en": "IQ MagDock Treat Bag",
-        "body_de": "<p>Kein nerviges Kruschteln mehr: Im Training bleibt die Tasche geöffnet. Drückst Du den Rand zusammen, schließt sie magnetisch.</p>",
-        "body_en": "<p>No fumbling when timing matters. The treat bag stays open so you can reach in and reward your dog right on cue. Squeeze the rim to close it magnetically.</p>",
-        "features_de": "",
-        "features_en": "",
-        "button_de": "MagDock entdecken",
-        "button_en": "Discover MagDock",
-        "models_heading_de": "",
-        "models_heading_en": "",
-        "note_de": "",
-        "note_en": "",
-        "clip_label_de": "",
-        "clip_label_en": "",
-        "video_alt_de": "IQ MagDock Futtertasche an IQ Kleidung: Befestigung, Abnehmen, erneutes Andocken und die offen bleibende Futteröffnung.",
-        "video_alt_en": "IQ MagDock treat bag on IQ clothing: attachment, detachment, docking again and the treat opening held open.",
-        "background": "#f3f3f1",
-        "text_color": "#171717",
-        "accent": "#a51d1b",
-        "benefit_1_title_de": "Futter immer griffbereit",
-        "benefit_1_body_de": "Zwei Fächer. Die Tasche bleibt offen.",
-        "benefit_1_title_en": "Treats always within reach",
-        "benefit_1_body_en": "Two compartments. The treat bag stays open.",
-        "benefit_2_title_de": "Sicher befestigt",
-        "benefit_2_body_de": "Auch in Bewegung.",
-        "benefit_2_title_en": "Securely attached",
-        "benefit_2_body_en": "Even on the move.",
-        "benefit_3_title_de": "Schnell ab und wieder dran",
-        "benefit_3_body_de": "Abnehmen und wieder andocken.",
-        "benefit_3_title_en": "Quick to detach and reattach",
-        "benefit_3_body_en": "Remove it and dock it again."
-      },
-      "custom_css": [
-        ".iqmd__features:empty {display: none;}"
-      ]
-    },
-    "iq_new_drops_hxqdeK": {
-      "type": "iq-home-food",
-      "blocks": {
-        "food_horse": {
-          "type": "product",
-          "settings": {
-            "group": "daily",
-            "product": "farrado-pferd-getreidefrei-trockenfutter",
-            "title": "Sensitive Pferd · 12 kg",
-            "title_en": "Sensitive Horse · 12 kg"
-          }
-        },
-        "food_buffalo": {
-          "type": "product",
-          "settings": {
-            "group": "daily",
-            "product": "farrado-sensitive-bueffel-glutenfrei-trockenfutter",
-            "title": "Sensitive Büffel · 12 kg",
-            "title_en": "Sensitive Buffalo · 12 kg"
-          }
-        },
-        "reward_beef": {
-          "type": "product",
-          "settings": {
-            "group": "reward",
-            "product": "iq-pure-bites-rinderlunge-trainingshappen-mini",
-            "title": "Pure Bites Rinderlunge Mini",
-            "title_en": "Pure Bites Mini beef lung"
-          }
-        },
-        "reward_horse": {
-          "type": "product",
-          "settings": {
-            "group": "reward",
-            "product": "iq-pure-bites-pferdelunge-mini",
-            "title": "Pure Bites Pferdelunge Mini",
-            "title_en": "Pure Bites Mini horse lung"
-          }
-        }
-      },
-      "block_order": [
-        "food_horse",
-        "reward_beef",
-        "food_buffalo",
-        "reward_horse"
-      ],
-      "name": "Futter & Belohnung · kompakt",
-      "settings": {
-        "cta": "Futter & Snacks entdecken",
-        "cta_en": "Explore food & treats",
-        "link": "shopify://collections/trainingsfutter-supplemente",
-        "reward_alt": "Schwarzer Schäferhund fängt eine Belohnung.",
-        "sold_out": "Aktuell ausverkauft",
-        "sold_out_en": "Currently sold out",
-        "reward_alt_en": "Black German Shepherd catching a reward.",
-        "personal_image": "shopify://shop_images/patricia-lucan-futter-hell-weich-1600x1200.jpg",
-        "personal_alt": "Patricia Knabl mit Lucan von den Hexenjägern – Futter aus unserem Hundealltag.",
-        "personal_alt_en": "Patricia Knabl with Lucan von den Hexenjägern – food we use with our own dogs."
-      }
-    },
-    "iq_home_athletes": {
-      "type": "iq-home-athletes",
-      "name": "IQ Athletes – Bildkarten",
-      "settings": {
-        "eyebrow": "IQ Athletes",
-        "eyebrow_en": "IQ Athletes",
-        "heading": "Im Training. Im Wettkampf. Mit IQ.",
-        "heading_en": "In training. In competition. With IQ.",
-        "intro": "Menschen aus unserer Community.",
-        "intro_en": "People from our community.",
-        "team_link": "",
-        "team_link_en": "",
-        "image_height": 280,
-        "image_height_mobile": 260,
-        "full_portraits": false,
-        "founder_image": "shopify://shop_images/About-us-Patricia-und-Florian-Knabl-FMBB.jpg",
-        "founder_alt": "Patricia und Florian Knabl mit ihrem Hund",
-        "founder_alt_en": "Patricia and Florian Knabl with their dog",
-        "founder_heading": "„Wir entwickeln nur, was wir selbst im Training vermissen.“",
-        "founder_heading_en": "“We only develop what we miss in our own training.”",
-        "founder_detail": "Patricia & Dr. Florian Knabl · IQ Dogsport",
-        "founder_detail_en": "Patricia & Dr. Florian Knabl · IQ Dogsport",
-        "founder_cta": "Unsere Geschichte",
-        "founder_cta_en": "Our story",
-        "founder_link": "shopify://pages/uber-iq-dogsport",
-        "founder_link_en": "/en/pages/uber-iq-dogsport"
-      }
-    },
-    "iq_home_knowledge": {
-      "type": "iq-home-knowledge",
-      "blocks": {
-        "story2": {
-          "type": "article",
-          "settings": {
-            "article": "news/igp-hundesportbegriffe-deutsch-englisch",
-            "title": "IGP-Begriffe: Deutsch ↔ Englisch",
-            "title_en": "IGP terms: German ↔ English",
-            "excerpt": "",
-            "excerpt_en": ""
-          }
-        }
-      },
-      "block_order": [
-        "story2"
-      ],
-      "name": "Magazin · Artikel & Bücher",
-      "settings": {
-        "show_blog": false,
-        "show_blog_link": true,
-        "blog": "news",
-        "latest": false,
-        "show_descriptions": true,
-        "books_image": "shopify://shop_images/B_cher_IQ_dogsport.jpg",
-        "books_title": "Unterordnung, Schutzdienst, BH",
-        "books_title_en": "Obedience, protection, BH",
-        "books_body": "Drei Bücher aus jahrzehntelanger Wettkampfpraxis.",
-        "books_body_en": "Three books from decades of competition practice.",
-        "books_cta": "Bücher entdecken",
-        "books_cta_en": "Discover books",
-        "books_link": "shopify://collections/bucher-deutsch",
-        "books_link_en": "/en/collections/bucher-deutsch",
-        "igp_cta": "Neu im Hundesport? Was ist IGP?",
-        "igp_cta_en": "New to dog sport? What is IGP?",
-        "igp_link": "shopify://pages/igp-hundesport",
-        "igp_link_en": "/en/pages/igp-hundesport",
-        "books_heading": "Bücher",
-        "books_heading_en": "Books"
       }
     },
     "iq_home_newsletter": {
@@ -1267,9 +1287,9 @@
     "iq_home_categories",
     "iq_all_products_link",
     "iq_home_coat",
+    "iq_home_gifts",
     "iq_home_new",
     "iq_home_magdock_video",
-    "iq_home_gifts",
     "iq_new_drops_hxqdeK",
     "iq_home_athletes",
     "iq_home_knowledge",
