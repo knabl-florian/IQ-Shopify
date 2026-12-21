@@ -316,6 +316,33 @@
         "label_en": "View all products"
       }
     },
+    "iq_home_coat": {
+      "type": "iq-zip-off-coat",
+      "name": "Zip-off-Wintermantel",
+      "settings": {
+        "product": "iq-zipp-off-wintermantel-damen",
+        "short_image": "shopify://shop_images/iq-zip-off-kurz-training-0321-1000.jpg",
+        "long_image": "shopify://shop_images/iq-zip-off-lang-wintertraining-1000.jpg",
+        "long_label_de": "Lang",
+        "short_label_de": "Kurz",
+        "long_label_en": "Long",
+        "short_label_en": "Short",
+        "name_de": "IQ Zip-off-Wintermantel",
+        "name_en": "IQ Zip-Off Winter Coat",
+        "title_de": "Ein Mantel.",
+        "title_en": "One coat.",
+        "accent_de": "Zwei Längen.",
+        "accent_en": "Two lengths.",
+        "short_alt_de": "Patricia trainiert mit ihrem Hund und trägt den IQ Zip-off-Wintermantel in der kurzen Variante.",
+        "short_alt_en": "Patricia trains with her dog wearing the IQ Zip-Off Winter Coat with the lower section removed.",
+        "long_alt_de": "Eine Hundeführerin trägt den IQ Zip-off-Wintermantel in voller Länge. Ihr Hund steht vor ihr auf den Hinterbeinen.",
+        "long_alt_en": "A handler wears the full-length IQ Zip-Off Winter Coat as her dog stands on its hind legs in front of her.",
+        "summary_de": "Zum Training zippst Du das Unterteil ab. An kalten Tagen wärmt der lange Mantel auch Deine Beine.",
+        "summary_en": "Zip off the lower section for training. Wear the coat full length to keep your legs warm on cold days.",
+        "cta_de": "Mantel entdecken",
+        "cta_en": "Explore the coat"
+      }
+    },
     "iq_home_gifts": {
       "type": "iq-home-feature",
       "blocks": {
@@ -406,6 +433,7 @@
         "breed_boxer",
         "breed4"
       ],
+      "disabled": true,
       "custom_css": [
         ".iqh-feature--gifts .iqh-gift-breeds {flex-wrap: nowrap; overflow-x: auto; gap: 8px; max-width: 100%;}",
         ".iqh-feature--gifts .iqh-feature-copy {min-width: 0;}",
@@ -444,31 +472,50 @@
         "first_scale": 100
       }
     },
-    "iq_home_coat": {
-      "type": "iq-zip-off-coat",
-      "name": "Zip-off-Wintermantel",
+    "iq_home_magdock_video": {
+      "type": "iq-magdock-system",
+      "custom_css": [
+        ".iqmd__features:empty {display: none;}"
+      ],
+      "name": "MagDock · Futtertasche",
       "settings": {
-        "product": "iq-zipp-off-wintermantel-damen",
-        "short_image": "shopify://shop_images/iq-zip-off-kurz-training-0321-1000.jpg",
-        "long_image": "shopify://shop_images/iq-zip-off-lang-wintertraining-1000.jpg",
-        "long_label_de": "Lang",
-        "short_label_de": "Kurz",
-        "long_label_en": "Long",
-        "short_label_en": "Short",
-        "name_de": "IQ Zip-off-Wintermantel",
-        "name_en": "IQ Zip-Off Winter Coat",
-        "title_de": "Ein Mantel.",
-        "title_en": "One coat.",
-        "accent_de": "Zwei Längen.",
-        "accent_en": "Two lengths.",
-        "short_alt_de": "Patricia trainiert mit ihrem Hund und trägt den IQ Zip-off-Wintermantel in der kurzen Variante.",
-        "short_alt_en": "Patricia trains with her dog wearing the IQ Zip-Off Winter Coat with the lower section removed.",
-        "long_alt_de": "Eine Hundeführerin trägt den IQ Zip-off-Wintermantel in voller Länge. Ihr Hund steht vor ihr auf den Hinterbeinen.",
-        "long_alt_en": "A handler wears the full-length IQ Zip-Off Winter Coat as her dog stands on its hind legs in front of her.",
-        "summary_de": "Zum Training zippst Du das Unterteil ab. An kalten Tagen wärmt der lange Mantel auch Deine Beine.",
-        "summary_en": "Zip off the lower section for training. Wear the coat full length to keep your legs warm on cold days.",
-        "cta_de": "Mantel entdecken",
-        "cta_en": "Explore the coat"
+        "video": "shopify://files/videos/IQ-MagDock-Andocken-Training-12s.mp4",
+        "autoplay": true,
+        "product": "iq-futtertasche-magdock",
+        "clip": "",
+        "eyebrow_de": "Das IQ MagDock System",
+        "eyebrow_en": "The IQ MagDock system",
+        "heading_de": "IQ MagDock Futtertasche",
+        "heading_en": "IQ MagDock Treat Bag",
+        "body_de": "<p>Kein nerviges Kruschteln mehr: Im Training bleibt die Tasche geöffnet. Drückst Du den Rand zusammen, schließt sie magnetisch.</p>",
+        "body_en": "<p>No fumbling when timing matters. The treat bag stays open so you can reach in and reward your dog right on cue. Squeeze the rim to close it magnetically.</p>",
+        "features_de": "",
+        "features_en": "",
+        "button_de": "MagDock entdecken",
+        "button_en": "Discover MagDock",
+        "models_heading_de": "",
+        "models_heading_en": "",
+        "note_de": "",
+        "note_en": "",
+        "clip_label_de": "",
+        "clip_label_en": "",
+        "video_alt_de": "IQ MagDock Futtertasche an IQ Kleidung: Befestigung, Abnehmen, erneutes Andocken und die offen bleibende Futteröffnung.",
+        "video_alt_en": "IQ MagDock treat bag on IQ clothing: attachment, detachment, docking again and the treat opening held open.",
+        "background": "#f3f3f1",
+        "text_color": "#171717",
+        "accent": "#a51d1b",
+        "benefit_1_title_de": "Futter immer griffbereit",
+        "benefit_1_body_de": "Zwei Fächer. Die Tasche bleibt offen.",
+        "benefit_1_title_en": "Treats always within reach",
+        "benefit_1_body_en": "Two compartments. The treat bag stays open.",
+        "benefit_2_title_de": "Sicher befestigt",
+        "benefit_2_body_de": "Auch in Bewegung.",
+        "benefit_2_title_en": "Securely attached",
+        "benefit_2_body_en": "Even on the move.",
+        "benefit_3_title_de": "Schnell ab und wieder dran",
+        "benefit_3_body_de": "Abnehmen und wieder andocken.",
+        "benefit_3_title_en": "Quick to detach and reattach",
+        "benefit_3_body_en": "Remove it and dock it again."
       }
     },
     "iq_home_new": {
@@ -559,52 +606,6 @@
         "link_en": ""
       }
     },
-    "iq_home_magdock_video": {
-      "type": "iq-magdock-system",
-      "custom_css": [
-        ".iqmd__features:empty {display: none;}"
-      ],
-      "name": "MagDock · Futtertasche",
-      "settings": {
-        "video": "shopify://files/videos/IQ-MagDock-Andocken-Training-12s.mp4",
-        "autoplay": true,
-        "product": "iq-futtertasche-magdock",
-        "clip": "",
-        "eyebrow_de": "Das IQ MagDock System",
-        "eyebrow_en": "The IQ MagDock system",
-        "heading_de": "IQ MagDock Futtertasche",
-        "heading_en": "IQ MagDock Treat Bag",
-        "body_de": "<p>Kein nerviges Kruschteln mehr: Im Training bleibt die Tasche geöffnet. Drückst Du den Rand zusammen, schließt sie magnetisch.</p>",
-        "body_en": "<p>No fumbling when timing matters. The treat bag stays open so you can reach in and reward your dog right on cue. Squeeze the rim to close it magnetically.</p>",
-        "features_de": "",
-        "features_en": "",
-        "button_de": "MagDock entdecken",
-        "button_en": "Discover MagDock",
-        "models_heading_de": "",
-        "models_heading_en": "",
-        "note_de": "",
-        "note_en": "",
-        "clip_label_de": "",
-        "clip_label_en": "",
-        "video_alt_de": "IQ MagDock Futtertasche an IQ Kleidung: Befestigung, Abnehmen, erneutes Andocken und die offen bleibende Futteröffnung.",
-        "video_alt_en": "IQ MagDock treat bag on IQ clothing: attachment, detachment, docking again and the treat opening held open.",
-        "background": "#f3f3f1",
-        "text_color": "#171717",
-        "accent": "#a51d1b",
-        "benefit_1_title_de": "Futter immer griffbereit",
-        "benefit_1_body_de": "Zwei Fächer. Die Tasche bleibt offen.",
-        "benefit_1_title_en": "Treats always within reach",
-        "benefit_1_body_en": "Two compartments. The treat bag stays open.",
-        "benefit_2_title_de": "Sicher befestigt",
-        "benefit_2_body_de": "Auch in Bewegung.",
-        "benefit_2_title_en": "Securely attached",
-        "benefit_2_body_en": "Even on the move.",
-        "benefit_3_title_de": "Schnell ab und wieder dran",
-        "benefit_3_body_de": "Abnehmen und wieder andocken.",
-        "benefit_3_title_en": "Quick to detach and reattach",
-        "benefit_3_body_en": "Remove it and dock it again."
-      }
-    },
     "iq_new_drops_hxqdeK": {
       "type": "iq-home-food",
       "blocks": {
@@ -671,6 +672,7 @@
     },
     "iq_home_athletes": {
       "type": "iq-home-athletes",
+      "disabled": true,
       "name": "IQ Athletes – Bildkarten",
       "settings": {
         "portraits_only": false,
@@ -1288,8 +1290,8 @@
     "iq_all_products_link",
     "iq_home_coat",
     "iq_home_gifts",
-    "iq_home_new",
     "iq_home_magdock_video",
+    "iq_home_new",
     "iq_new_drops_hxqdeK",
     "iq_home_athletes",
     "iq_home_knowledge",
