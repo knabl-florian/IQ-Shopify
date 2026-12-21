@@ -788,6 +788,20 @@
             {%- endif -%}
             <!-- DEBUG mobile columns: {{ section.settings.columns_mobile }} -->
 
+            {%- liquid
+              assign iq_show_shelves = false
+              if current_filter_size == 0 and collection.sort_by == blank and paginate.current_page == 1 and collection.current_vendor == blank and collection.current_type == blank
+                for iq_shelf_block in section.blocks
+                  if iq_shelf_block.type == 'iq_shelf' and iq_shelf_block.settings.only_collection.id == collection.id
+                    assign iq_show_shelves = true
+                    break
+                  endif
+                endfor
+              endif
+            -%}
+            {%- if iq_show_shelves -%}
+              {% render 'iq-shelves', section: section %}
+            {%- else -%}
             <grid-list
               id="ProductsList"
               {% if section.settings.use_section_column_settings %}style="--iq-grid-columns-desktop:{{ columns_desktop }};--iq-grid-columns-tablet:{{ columns_tablet }};--iq-grid-columns-mobile:{{ columns_mobile }};"{% endif %}
@@ -866,6 +880,7 @@
                 render 'pagination', paginate: paginate, type: section.settings.pagination
               endif
             -%}
+            {%- endif -%}
             {%- if section.settings.iq_jv_enabled and card_count > 0 -%}
               {{ iq_jv_markup }}
             {%- endif -%}
@@ -876,7 +891,7 @@
   {%- assign current_app_position = 24 -%}
 
   {%- for block in section.blocks -%}
-{% if block.type == 'iq_collection_heading' or block.type == 'iq_responsive_video' or block.type == 'iq_product_feature' or block.type == 'iq_product_film' or block.settings.after_product != blank %}{% continue %}{% endif %}
+{% if block.type == 'iq_shelf' or block.type == 'iq_shelf_doors' or block.type == 'iq_collection_heading' or block.type == 'iq_responsive_video' or block.type == 'iq_product_feature' or block.type == 'iq_product_film' or block.settings.after_product != blank %}{% continue %}{% endif %}
 {%- if block.type == 'iq_editorial' or block.settings.only_collection != blank -%}
   {%- if block.settings.only_collection.handle != collection.handle -%}{%- continue -%}{%- endif -%}
 {%- endif -%}
@@ -1383,6 +1398,40 @@ document.addEventListener('webkitfullscreenchange', function () {
   "name": "t:sections.main-collection-product-grid.name",
   "class": "collection-section",
   "blocks": [
+    {
+      "type": "iq_shelf",
+      "name": "IQ Produktregal",
+      "settings": [
+        { "type": "collection", "id": "only_collection", "label": "Nur in dieser Collection", "info": "Sobald eine Collection Regale hat, ersetzen sie die lange Liste. Filter und Sortierung zeigen weiter die Liste." },
+        { "type": "text", "id": "title_de", "label": "Überschrift Deutsch" },
+        { "type": "text", "id": "title_en", "label": "Überschrift Englisch" },
+        { "type": "text", "id": "text_de", "label": "Kurzer Satz Deutsch" },
+        { "type": "text", "id": "text_en", "label": "Kurzer Satz Englisch" },
+        { "type": "product_list", "id": "products", "label": "Produkte", "limit": 16, "info": "Reihenfolge = Anzeige. Ausverkaufte werden übersprungen, das nächste Produkt rückt nach." },
+        { "type": "range", "id": "amount", "label": "Wie viele zeigen", "min": 2, "max": 16, "step": 2, "default": 4 },
+        { "type": "collection", "id": "link_collection", "label": "Link führt zu" },
+        { "type": "text", "id": "link_label_de", "label": "Linktext Deutsch" },
+        { "type": "text", "id": "link_label_en", "label": "Linktext Englisch" },
+        { "type": "collection", "id": "link_collection_2", "label": "Zweiter Link führt zu (optional)" },
+        { "type": "text", "id": "link_label_2_de", "label": "Zweiter Linktext Deutsch" },
+        { "type": "text", "id": "link_label_2_en", "label": "Zweiter Linktext Englisch" }
+      ]
+    },
+    {
+      "type": "iq_shelf_doors",
+      "name": "IQ Kacheln Damen/Herren",
+      "settings": [
+        { "type": "collection", "id": "only_collection", "label": "Nur in dieser Collection" },
+        { "type": "collection", "id": "collection_1", "label": "Kachel 1: Ziel" },
+        { "type": "image_picker", "id": "image_1", "label": "Kachel 1: Bild" },
+        { "type": "text", "id": "label_1_de", "label": "Kachel 1: Text Deutsch" },
+        { "type": "text", "id": "label_1_en", "label": "Kachel 1: Text Englisch" },
+        { "type": "collection", "id": "collection_2", "label": "Kachel 2: Ziel" },
+        { "type": "image_picker", "id": "image_2", "label": "Kachel 2: Bild" },
+        { "type": "text", "id": "label_2_de", "label": "Kachel 2: Text Deutsch" },
+        { "type": "text", "id": "label_2_en", "label": "Kachel 2: Text Englisch" }
+      ]
+    },
     {
       "type": "iq_collection_heading",
       "name": "IQ Hauptüberschrift DE/EN",

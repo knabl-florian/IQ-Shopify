@@ -1155,51 +1155,6 @@
         "custom_class": ""
       }
     },
-    "video_with_text_wXUEBJ": {
-      "type": "video-with-text",
-      "blocks": {
-        "heading_mbMG4G": {
-          "type": "heading",
-          "settings": {
-            "heading": "<strong>WARME JACKEN. </strong><em><strong>LANGE TAGE AM PLATZ.</strong></em>",
-            "heading_size": "h2",
-            "heading_highlight_style": "none"
-          }
-        },
-        "text_NwJjmY": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Dicke Feathertouch-Wattierung, robuster Stoff aus dem Jagdbereich und durchdachte Taschen für Futter, Spielzeug und warme Hände. Beim Damenmodell wird aus dem Parka mit einem Zip ein langer Wintermantel.</p><p><a href=\"/products/iq-zipp-off-wintermantel-damen\" title=\"IQ Zip-off-Wintermantel Damen – Parka für Hundesport\">Zip-off-Mantel Damen →</a><br/><a href=\"/products/iq-winter-parka-unisex\" title=\"IQ Winterparka Unisex – warme Hundesportjacke\">Winterparka Unisex →</a></p>",
-            "text_size": "text-base"
-          }
-        }
-      },
-      "block_order": [
-        "heading_mbMG4G",
-        "text_NwJjmY"
-      ],
-      "disabled": true,
-      "custom_css": [],
-      "name": "t:sections.video-with-text.name",
-      "settings": {
-        "color_scheme": "",
-        "video": "shopify://files/videos/IQ-Winterparka-Zip-off-4x5-Musik.mp4",
-        "video_url": "",
-        "video_ratio": "4/5",
-        "description": "IQ Winterparka Unisex und Zip-off-Wintermantel Damen mit abnehmbarer Mantelverlängerung.",
-        "enable_video_autoplay": false,
-        "enable_video_looping": false,
-        "video_placement": "first",
-        "enable_parallax": false,
-        "parallax_direction": "vertical",
-        "text_alignment": "left",
-        "padding_top": 48,
-        "padding_bottom": 48,
-        "show_section_divider": false,
-        "divider_width": "fixed",
-        "custom_class": "iq-winter-video"
-      }
-    },
     "multicolumn_biiEM8": {
       "type": "multicolumn",
       "blocks": {
@@ -1281,6 +1236,32 @@
         "divider_width": "fixed",
         "custom_class": "iq-athletes"
       }
+    },
+    "iq_home_coat_video": {
+      "type": "iq-coat-video",
+      "name": "Video Zip-off-Wintermantel",
+      "settings": {
+        "video": "shopify://files/videos/iq-zip-off-wintermantel-damen-action-tino-hildebrand-web-1080x1350-20261221.mp4",
+        "poster": "shopify://shop_images/iq-zip-off-wintermantel-damen-video-startbild-1080x1350-20261221.jpg",
+        "autoplay": true,
+        "product": "iq-zipp-off-wintermantel-damen",
+        "heading_de": "Zip ab.",
+        "accent_de": "Vollgas.",
+        "body_de": "<p>Außen hart im Nehmen. Innen richtig kuschelig. Lang, solange Du wartest. Kurz, sobald Dein Hund Gas gibt.</p>",
+        "point_1_de": "Kratzfester Next-Level-Stoff, verstärkt, wo es zerrt",
+        "point_2_de": "Dick gefüttert, weiches Fleece an Kragen und Händen",
+        "point_3_de": "Gemacht für roughe Tage mit Hund",
+        "button_de": "Zum Zip-off-Wintermantel",
+        "video_alt_de": "Hundeführerin zippt das Unterteil des langen IQ Zip-off-Wintermantels ab, am Ende Schutzdienst mit Malinois",
+        "heading_en": "Zip off.",
+        "accent_en": "Full throttle.",
+        "body_en": "<p>Tough on the outside. Properly cosy on the inside. Long while you wait. Short as soon as your dog hits the gas.</p>",
+        "point_1_en": "Scratch-resistant next-level fabric, reinforced where it takes the strain",
+        "point_2_en": "Thick insulation, soft fleece at the collar and hands",
+        "point_3_en": "Made for rough days with your dog",
+        "button_en": "See the Zip-Off Winter Coat",
+        "video_alt_en": "Handler zips off the lower part of the long IQ Zip-Off Winter Coat, ending in bite work with a Malinois"
+      }
     }
   },
   "order": [
@@ -1289,6 +1270,7 @@
     "iq_home_categories",
     "iq_all_products_link",
     "iq_home_coat",
+    "iq_home_coat_video",
     "iq_home_gifts",
     "iq_home_magdock_video",
     "iq_home_new",
@@ -1307,7 +1289,6 @@
     "custom_liquid_9jBVn8",
     "iq_home_nav",
     "custom_liquid_zNkD6Y",
-    "video_with_text_wXUEBJ",
     "multicolumn_biiEM8"
   ]
 }

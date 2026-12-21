@@ -1,0 +1,93 @@
+{% doc %}
+  Curated product shelves for large collections. Shown instead of the endless grid
+  as long as no filter, sorting or further page is active.
+  @param {section} section - Parent collection section with iq_shelf and iq_shelf_doors blocks.
+{% enddoc %}
+{{ 'iq-shelves.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign en = false
+  if request.locale.iso_code == 'en'
+    assign en = true
+  endif
+  assign card_index = 0
+-%}
+<div id="ProductsList" class="iq-shelves">
+  {%- for block in section.blocks -%}
+    {%- assign s = block.settings -%}
+    {%- if s.only_collection.handle != collection.handle or s.only_collection == blank -%}{%- continue -%}{%- endif -%}
+    {%- case block.type -%}
+      {%- when 'iq_shelf_doors' -%}
+        <nav class="iq-shelves__doors" aria-label="{% if en %}Women or men{% else %}Damen oder Herren{% endif %}" {{ block.shopify_attributes }}>
+          {%- for n in (1..2) -%}
+            {%- liquid
+              assign k_img = 'image_' | append: n
+              assign k_col = 'collection_' | append: n
+              assign k_de = 'label_' | append: n | append: '_de'
+              assign k_en = 'label_' | append: n | append: '_en'
+              assign door_label = s[k_de]
+              if en
+                assign door_label = s[k_en] | default: door_label
+              endif
+            -%}
+            {%- if s[k_col] != blank and s[k_img] != blank -%}
+              <a href="{{ s[k_col].url }}">
+                {{ s[k_img] | image_url: width: 1400 | image_tag: widths: '400,600,800,1000,1400', sizes: '(min-width: 750px) 48vw, 46vw', loading: 'lazy', alt: '' }}
+                <span>{{ door_label | escape }} <span aria-hidden="true">→</span></span>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </nav>
+      {%- when 'iq_shelf' -%}
+        {%- liquid
+          assign title = s.title_de
+          assign text = s.text_de
+          assign label = s.link_label_de
+          assign label_2 = s.link_label_2_de
+          if en
+            assign title = s.title_en | default: title
+            assign text = s.text_en | default: text
+            assign label = s.link_label_en | default: label
+            assign label_2 = s.link_label_2_en | default: label_2
+          endif
+          assign shown = 0
+        -%}
+        <section class="iq-shelf" aria-labelledby="IQShelf-{{ block.id }}" {{ block.shopify_attributes }}>
+          <header class="iq-shelf__head">
+            <h2 id="IQShelf-{{ block.id }}">{{ title | escape }}</h2>
+            {% if text != blank %}<p>{{ text | escape }}</p>{% endif %}
+          </header>
+          <div class="iq-shelf__grid">
+            {%- for product in s.products -%}
+              {%- if shown >= s.amount -%}{%- break -%}{%- endif -%}
+              {%- unless product.available -%}{%- continue -%}{%- endunless -%}
+              {%- assign shown = shown | plus: 1 -%}
+              {%- assign card_index = card_index | plus: 1 -%}
+              <div class="f-column card" id="iq-product-{{ product.id }}">
+                {%- render 'card-product',
+                  iq_collection_card: false,
+                  collection_card_titles: section.settings.collection_card_titles,
+                  collection_color_swatches: section.settings.enable_color_swatch,
+                  defer_primary_image: section.settings.defer_product_images,
+                  defer_secondary_images: true,
+                  product: product,
+                  image_sizes: '(max-width: 749px) 46vw, 24vw',
+                  section_id: section.id,
+                  section_index: 2,
+                  index: card_index
+                -%}
+              </div>
+            {%- endfor -%}
+          </div>
+          {%- if s.link_collection != blank and label != blank -%}
+            <p class="iq-shelf__links">
+              <a href="{{ s.link_collection.url }}">{{ label | escape }} <span aria-hidden="true">→</span></a>
+              {%- if s.link_collection_2 != blank and label_2 != blank -%}
+                <a href="{{ s.link_collection_2.url }}">{{ label_2 | escape }} <span aria-hidden="true">→</span></a>
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+        </section>
+    {%- endcase -%}
+  {%- endfor -%}
+  <p class="iq-shelves__all"><a href="{{ collection.url }}?sort_by=best-selling">{% if en %}Show all {{ collection.all_products_count }} products as a list{% else %}Alle {{ collection.all_products_count }} Produkte als Liste zeigen{% endif %}</a></p>
+</div>

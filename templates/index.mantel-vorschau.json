@@ -1,0 +1,1294 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_MjtkGQ": {
+      "type": "iq-home-hero",
+      "blocks": {
+        "slide_k4dPBz": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "scheme-1",
+            "image_overlay_opacity": 0,
+            "show_content_in_container": true,
+            "content_position": "middle-center",
+            "content_position_mobile": "middle-center",
+            "text_alignment": "center",
+            "title": "Image slide",
+            "heading_size": "hd1",
+            "subheading": "",
+            "description": "<p>Tell your brand's story through images</p>",
+            "description_size": "text-base",
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style": "btn--primary",
+            "iq_mobile_ice": false,
+            "iq_hoodie_campaign": false,
+            "mobile_product_de": "",
+            "mobile_product_en": "",
+            "mobile_summary_de": "",
+            "mobile_summary_en": "",
+            "split_title": false
+          }
+        },
+        "slide_m7dczF": {
+          "type": "slide",
+          "name": "xerach",
+          "settings": {
+            "color_scheme": "scheme-1",
+            "background": "shopify://shop_images/iq-gutscheine-weihnachtskugel-desktop-1920x640-v2.jpg",
+            "background_mobile": "shopify://shop_images/iq-gutscheine-weihnachtskugel-mobil-1600x900-v1.jpg",
+            "image_overlay_opacity": 0,
+            "show_content_in_container": false,
+            "content_position": "middle-left",
+            "content_position_mobile": "bottom-center",
+            "text_alignment": "left",
+            "title": "<strong>GUTSCHEIN MIT VIDEOGRUSS</strong>",
+            "heading_size": "hd3",
+            "subheading": "WEIHNACHTEN MIT IQ",
+            "description": "<p>Nimm mit Deinem Hund einen Weihnachtsgruß auf.<br>Versand per E-Mail an Deinem Wunschtag.</p>",
+            "description_size": "text-lg",
+            "button_label": "GUTSCHEIN GESTALTEN",
+            "button_link": "shopify://products/iq-geschenkgutschein",
+            "button_style": "btn--primary",
+            "iq_mobile_ice": false,
+            "iq_hoodie_campaign": false,
+            "mobile_product_de": "WEIHNACHTEN MIT IQ",
+            "mobile_product_en": "CHRISTMAS WITH IQ",
+            "mobile_summary_de": "Nimm mit Deinem Hund einen Weihnachtsgruß auf. Versand per E-Mail an Deinem Wunschtag.",
+            "mobile_summary_en": "Record a Christmas message with your dog. We’ll email the gift card on the day you choose.",
+            "split_title": true
+          }
+        },
+        "slide_cJJaMN": {
+          "type": "slide",
+          "name": "Jacken Sale",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "scheme-8e763c0b-c7ff-41dc-bd65-e35679d178f1",
+            "background": "shopify://shop_images/sale-banner-startseite.jpg",
+            "background_mobile": "shopify://shop_images/multi-blau-mobile-niedrig.jpg",
+            "image_overlay_opacity": 0,
+            "show_content_in_container": false,
+            "content_position": "middle-left",
+            "content_position_mobile": "bottom-center",
+            "text_alignment": "left",
+            "title": "10% auf alle Jacken",
+            "heading_size": "h1",
+            "subheading": "",
+            "description": "<p>Nur vom 9.–11. Oktober.&nbsp;</p><p>Dein Code: <strong>HERBST2026</strong></p>",
+            "description_size": "text-inherit",
+            "button_label": "JACKEN ENTDECKEN",
+            "button_link": "shopify://collections/hundesport-jacken",
+            "button_style": "btn--primary",
+            "iq_mobile_ice": false,
+            "iq_hoodie_campaign": false,
+            "mobile_product_de": "",
+            "mobile_product_en": "",
+            "mobile_summary_de": "",
+            "mobile_summary_en": "",
+            "split_title": false
+          }
+        },
+        "slide_Hkpcyq": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "scheme-6",
+            "background": "shopify://shop_images/20260401-Tino-Unisex-Weste_d6d4e7ab-631e-4e30-815d-752238c90bbc.jpg",
+            "image_overlay_opacity": 25,
+            "show_content_in_container": true,
+            "content_position": "bottom-left",
+            "content_position_mobile": "bottom-center",
+            "text_alignment": "left",
+            "title": "Präzision beginnt hier",
+            "heading_size": "hd2",
+            "subheading": "Timing. Position. Versteckte Bestätigung.",
+            "description": "<p>Bestätige aus der richtigen Position – ohne störende Körperhilfen im Training.</p>",
+            "description_size": "text-base",
+            "button_label": "Jetzt Vest entdecken",
+            "button_link": "shopify://products/iq-hundesportweste-3-0-unisex",
+            "button_style": "btn--primary",
+            "iq_mobile_ice": false,
+            "iq_hoodie_campaign": false,
+            "mobile_product_de": "",
+            "mobile_product_en": "",
+            "mobile_summary_de": "",
+            "mobile_summary_en": "",
+            "split_title": false
+          }
+        },
+        "slide_nNjJr8": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "scheme-6",
+            "background": "shopify://shop_images/Zip-Hoodie-IQ-Damen.jpg",
+            "image_overlay_opacity": 20,
+            "show_content_in_container": true,
+            "content_position": "middle-left",
+            "content_position_mobile": "bottom-center",
+            "text_alignment": "left",
+            "title": "Endlich Hundesportbekleidung, die gut aussieht",
+            "heading_size": "h1",
+            "subheading": "Stylisch. Funktional. Für Frauen.",
+            "description": "<p>Elastisch, durchdacht geschnitten und mit smarten Taschen - für Training, Agility und Alltag</p>",
+            "description_size": "text-lg",
+            "button_label": "Jetzt entdecken",
+            "button_link": "shopify://products/iq-zip-hoodie-damen-grau",
+            "button_style": "btn--primary",
+            "iq_mobile_ice": false,
+            "iq_hoodie_campaign": false,
+            "mobile_product_de": "",
+            "mobile_product_en": "",
+            "mobile_summary_de": "",
+            "mobile_summary_en": "",
+            "split_title": false
+          }
+        }
+      },
+      "block_order": [
+        "slide_k4dPBz",
+        "slide_m7dczF",
+        "slide_cJJaMN",
+        "slide_Hkpcyq",
+        "slide_nNjJr8"
+      ],
+      "custom_css": [
+        ".section--slideshow {padding-top: var(--header-height, 88px); background: #fff;}",
+        "@media (max-width: 749px) {:lang(en) .slideshow__title {font-size: 24px; line-height: 1.15; text-wrap: balance; }}",
+        ".iq-home-hero-trust {color: inherit !important;}",
+        "@media (max-width: 767.98px) {.slideshow__text {text-align: center !important; } .slideshow__buttons, .iq-home-trust-main {justify-content: center !important; align-items: center !important; }}",
+        "@media (min-width: 1024px) {.slideshow__title {font-size: 4.12vw !important; line-height: 1 !important; }}"
+      ],
+      "name": "Hero",
+      "settings": {
+        "container": "full",
+        "layout": "standard",
+        "slide_height": "adapt",
+        "show_dots": false,
+        "autoplay": false,
+        "autoplay_delay": 7,
+        "controls_position": "below",
+        "show_text_below": true,
+        "text_alignment_mobile": "center",
+        "accessibility_info": "Slideshow about our brand",
+        "custom_class": "iqh-hero-editorial",
+        "show_trust": true,
+        "trust_reviews": "4,9/5 · Über 3.000 Bewertungen",
+        "trust_reviews_en": "4.9/5 · Over 3,000 reviews",
+        "trust_followers": "1,1 Mio. Follower",
+        "trust_followers_en": "1.1 million followers"
+      }
+    },
+    "custom_liquid_wgBwNj": {
+      "type": "iq-release-section-21",
+      "blocks": {
+        "part1": {
+          "type": "part1",
+          "settings": {
+            "text_1": "============================================================\nVERTRAUENSZEILE – hell, kompakt, ohne Rahmen (Fassung 8)\nStand 2026-09-21\n\nFarben jetzt FEST im Code (bewusste Vereinfachung):\n  - Hintergrund #F3F3F1 (Section + Bar) -> fließt in die Seite\n  - Text #171717, Icons #171717 zurückhaltend (55%)\n  - Trenner #DCDBD7\n  - keine Rahmenlinien oben/unten\n  - kompakt ~52px, Mobile horizontal wischbar\nFarbschema des Abschnitts ist damit egal.\nWillst du es später wieder über das Theme-Farbschema steuern,\nsag Bescheid – dann liefere ich die schema-basierte Fassung.\n\nEINFÜGEN: Startseite > dieser Custom-Liquid-Abschnitt > Inhalt ersetzen.\n============================================================",
+            "text_2": "Developed by World Champions",
+            "text_3": "Worldwide delivery",
+            "text_4": "Returns & exchanges",
+            "text_5": "Von Weltmeistern entwickelt",
+            "text_6": "Versandfrei ab 150 € in DE",
+            "text_7": "Rückgabe & Umtausch"
+          }
+        }
+      },
+      "block_order": [
+        "part1"
+      ],
+      "name": "Trust Line",
+      "settings": {}
+    },
+    "iq_home_categories": {
+      "type": "iq-home-categories",
+      "blocks": {
+        "category0": {
+          "type": "category",
+          "settings": {
+            "collection": "hundesport-jacken",
+            "image": "shopify://shop_images/iq-kategorie-jacken-winter-2026.jpg",
+            "title": "Jacken",
+            "title_en": "Jackets",
+            "alt": "Hundeführer in einer IQ Jacke mit seinem Hund auf einer bereiften Wiese",
+            "alt_en": "Handler in an IQ jacket walking with his dog on frosty grass",
+            "position_y": 0,
+            "mobile_position_y": 0
+          }
+        },
+        "category1": {
+          "type": "category",
+          "settings": {
+            "collection": "hundesport-westen",
+            "image": "shopify://shop_images/iq-kategorie-westen-winter-2026.jpg",
+            "title": "Westen",
+            "title_en": "Vests",
+            "alt": "Hundeführerin in einer dunklen IQ Hundesportweste mit sitzendem Schäferhund",
+            "alt_en": "Handler in a dark IQ dog sport vest beside a seated German Shepherd",
+            "position_y": 0,
+            "mobile_position_y": 0
+          }
+        },
+        "category2": {
+          "type": "category",
+          "settings": {
+            "collection": "hundesport-t-shirts-hoodies",
+            "image": "shopify://shop_images/iq-kategorie-hoodies-winter-2026-hell.jpg",
+            "title": "Shirts & Hoodies",
+            "title_en": "Shirts & hoodies",
+            "alt": "Schwarzer IQ Hoodie mit Rückenprint und Malinois im Abendlicht",
+            "alt_en": "Black IQ hoodie with a back print and a Belgian Malinois at sunset",
+            "position_y": 0,
+            "mobile_position_y": 0
+          }
+        },
+        "category3": {
+          "type": "category",
+          "settings": {
+            "collection": "hundesport-trainingszubehoer",
+            "image": "shopify://shop_images/iq-kategorie-training-winter-2026.jpg",
+            "title": "Training",
+            "title_en": "Training",
+            "alt": "Hund mit Apportierholz im Fang",
+            "alt_en": "Dog holding a training dumbbell in its mouth",
+            "position_y": 0,
+            "mobile_position_y": 0
+          }
+        },
+        "category4": {
+          "type": "category",
+          "settings": {
+            "collection": "trainingsfutter-supplemente",
+            "image": "shopify://shop_images/iq-kategorie-futter-winter-2026.jpg",
+            "title": "Snacks & Futter",
+            "title_en": "Treats & food",
+            "alt": "Hund trägt eine Packung Hundefutter",
+            "alt_en": "Dog carrying a bag of dog food",
+            "position_y": 0,
+            "mobile_position_y": 0
+          }
+        },
+        "category5": {
+          "type": "category",
+          "settings": {
+            "collection": "hundesport-spielzeug",
+            "image": "shopify://shop_images/iq-kategorie-spielzeug-winter-2026.jpg",
+            "title": "Spielzeug",
+            "title_en": "Toys",
+            "alt": "Hund blickt zu einem Ball an einer Schnur",
+            "alt_en": "Dog looking up at a ball on a string",
+            "position_y": 0,
+            "mobile_position_y": 0
+          }
+        }
+      },
+      "block_order": [
+        "category0",
+        "category1",
+        "category2",
+        "category3",
+        "category4",
+        "category5"
+      ],
+      "name": "Kategorien · Bilder & Ziele",
+      "settings": {
+        "heading": "Kategorien",
+        "heading_en": "Categories"
+      }
+    },
+    "iq_all_products_link": {
+      "type": "iq-all-products-link",
+      "name": "Alle Produkte – Link",
+      "settings": {
+        "collection": "all",
+        "label": "Alle Produkte ansehen",
+        "label_en": "View all products"
+      }
+    },
+    "iq_home_coat": {
+      "type": "iq-zip-off-coat",
+      "name": "Zip-off-Wintermantel",
+      "settings": {
+        "product": "iq-zipp-off-wintermantel-damen",
+        "short_image": "shopify://shop_images/iq-zip-off-kurz-training-0321-1000.jpg",
+        "long_image": "shopify://shop_images/iq-zip-off-lang-wintertraining-1000.jpg",
+        "long_label_de": "Lang",
+        "short_label_de": "Kurz",
+        "long_label_en": "Long",
+        "short_label_en": "Short",
+        "name_de": "IQ Zip-off-Wintermantel",
+        "name_en": "IQ Zip-Off Winter Coat",
+        "title_de": "Ein Mantel.",
+        "title_en": "One coat.",
+        "accent_de": "Zwei Längen.",
+        "accent_en": "Two lengths.",
+        "short_alt_de": "Patricia trainiert mit ihrem Hund und trägt den IQ Zip-off-Wintermantel in der kurzen Variante.",
+        "short_alt_en": "Patricia trains with her dog wearing the IQ Zip-Off Winter Coat with the lower section removed.",
+        "long_alt_de": "Eine Hundeführerin trägt den IQ Zip-off-Wintermantel in voller Länge. Ihr Hund steht vor ihr auf den Hinterbeinen.",
+        "long_alt_en": "A handler wears the full-length IQ Zip-Off Winter Coat as her dog stands on its hind legs in front of her.",
+        "summary_de": "Zum Training zippst Du das Unterteil ab. An kalten Tagen wärmt der lange Mantel auch Deine Beine.",
+        "summary_en": "Zip off the lower section for training. Wear the coat full length to keep your legs warm on cold days.",
+        "cta_de": "Mantel entdecken",
+        "cta_en": "Explore the coat"
+      }
+    },
+    "iq_home_gifts": {
+      "type": "iq-home-feature",
+      "blocks": {
+        "breed2": {
+          "type": "breed",
+          "settings": {
+            "image": "shopify://shop_images/Schaeferhundschwarz-vorne-web.jpg",
+            "label": "Schäferhund schwarz",
+            "label_en": "Black German Shepherd",
+            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646617915656",
+            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646617915656",
+            "show_full_image": false
+          }
+        },
+        "breed1": {
+          "type": "breed",
+          "settings": {
+            "image": "shopify://shop_images/Malinois-vorne-web.jpg",
+            "label": "Malinois",
+            "label_en": "Malinois",
+            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646600450312",
+            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646600450312",
+            "show_full_image": false
+          }
+        },
+        "breed3": {
+          "type": "breed",
+          "settings": {
+            "image": "shopify://shop_images/Rottweiler-vorneweb.jpg",
+            "label": "Rottweiler",
+            "label_en": "Rottweiler",
+            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646630138120",
+            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646630138120",
+            "show_full_image": false
+          }
+        },
+        "breed_border_collie": {
+          "type": "breed",
+          "settings": {
+            "image": "shopify://shop_images/Border-Collie.jpg",
+            "label": "Border Collie",
+            "label_en": "Border Collie",
+            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=59455677726984",
+            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=59455677726984",
+            "show_full_image": true
+          }
+        },
+        "breed0": {
+          "type": "breed",
+          "settings": {
+            "image": "shopify://shop_images/Schaeferhund-vorne-web.jpg",
+            "label": "Schäferhund braun",
+            "label_en": "Brown German Shepherd",
+            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646583705864",
+            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646583705864",
+            "show_full_image": false
+          }
+        },
+        "breed_boxer": {
+          "type": "breed",
+          "settings": {
+            "image": "shopify://shop_images/Boxer-Schluesselanhaenger.jpg",
+            "label": "Boxer",
+            "label_en": "Boxer",
+            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=59455677661448",
+            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=59455677661448",
+            "show_full_image": true
+          }
+        },
+        "breed4": {
+          "type": "breed",
+          "settings": {
+            "image": "shopify://shop_images/Dobermann-vorne-web.jpg",
+            "label": "Dobermann",
+            "label_en": "Dobermann",
+            "link": "/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646638887176",
+            "link_en": "/en/products/iq-gebrauchshunde-schlusselanhanger-miniatur?variant=58646638887176",
+            "show_full_image": false
+          }
+        }
+      },
+      "block_order": [
+        "breed2",
+        "breed1",
+        "breed3",
+        "breed_border_collie",
+        "breed0",
+        "breed_boxer",
+        "breed4"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".iqh-feature--gifts .iqh-gift-breeds {flex-wrap: nowrap; overflow-x: auto; gap: 8px; max-width: 100%;}",
+        ".iqh-feature--gifts .iqh-feature-copy {min-width: 0;}",
+        ".iqh-feature--gifts .iqh-gift-breed[href*=\"77726984\"] img {transform: scale(2.2); transform-origin: 0% 75%;}",
+        ".iqh-feature--gifts .iqh-gift-breed[href*=\"77661448\"] img {transform: scale(2.2); transform-origin: 90% 65%;}"
+      ],
+      "name": "Geschenke · Gutschein & Extras",
+      "settings": {
+        "style": "gifts",
+        "image": "shopify://shop_images/iq-gutscheine-weihnachtskugel-desktop-1920x640-v2.jpg",
+        "mobile_image": "shopify://shop_images/iq-gutscheine-weihnachtskugel-mobil-1600x900-v1.jpg",
+        "alt": "IQ Geschenkideen: rote Weihnachtskugel, Metall-Gutscheinbox mit Schleife, Gutscheinkarte und Malinois-Schlüsselanhänger.",
+        "alt_en": "IQ gift ideas: red Christmas bauble, metal gift voucher tin with ribbon, gift card and Malinois keyring.",
+        "eyebrow": "IQ Gutscheine & Geschenke",
+        "eyebrow_en": "IQ gift vouchers & gifts",
+        "heading": "Für Menschen mit Hund.",
+        "heading_en": "For dog people.",
+        "body": "<p>IQ Gutscheine und Schlüsselanhänger mit verschiedenen Gebrauchshunderassen.</p>",
+        "body_en": "<p>IQ gift vouchers and keyrings featuring a range of working dog breeds.</p>",
+        "detail": "Für den DHL-Paketversand in Deutschland bestell am besten bis 20.12. Eine Zustellung bis Heiligabend können wir nicht garantieren.",
+        "detail_en": "For DHL parcel delivery within Germany, please order by 20 December if possible. We can’t guarantee delivery by Christmas Eve.",
+        "cta": "Geschenkideen entdecken",
+        "cta_en": "Discover gift ideas",
+        "link": "shopify://collections/gutschein-fun-stuff",
+        "link_en": "/en/collections/gutschein-fun-stuff",
+        "second_alt": "",
+        "second_alt_en": "",
+        "first_label": "",
+        "first_label_en": "",
+        "second_label": "",
+        "second_label_en": "",
+        "transition_text": "",
+        "transition_text_en": "",
+        "heading_accent": "",
+        "heading_accent_en": "",
+        "first_scale": 100
+      }
+    },
+    "iq_home_magdock_video": {
+      "type": "iq-magdock-system",
+      "custom_css": [
+        ".iqmd__features:empty {display: none;}"
+      ],
+      "name": "MagDock · Futtertasche",
+      "settings": {
+        "video": "shopify://files/videos/IQ-MagDock-Andocken-Training-12s.mp4",
+        "autoplay": true,
+        "product": "iq-futtertasche-magdock",
+        "clip": "",
+        "eyebrow_de": "Das IQ MagDock System",
+        "eyebrow_en": "The IQ MagDock system",
+        "heading_de": "IQ MagDock Futtertasche",
+        "heading_en": "IQ MagDock Treat Bag",
+        "body_de": "<p>Kein nerviges Kruschteln mehr: Im Training bleibt die Tasche geöffnet. Drückst Du den Rand zusammen, schließt sie magnetisch.</p>",
+        "body_en": "<p>No fumbling when timing matters. The treat bag stays open so you can reach in and reward your dog right on cue. Squeeze the rim to close it magnetically.</p>",
+        "features_de": "",
+        "features_en": "",
+        "button_de": "MagDock entdecken",
+        "button_en": "Discover MagDock",
+        "models_heading_de": "",
+        "models_heading_en": "",
+        "note_de": "",
+        "note_en": "",
+        "clip_label_de": "",
+        "clip_label_en": "",
+        "video_alt_de": "IQ MagDock Futtertasche an IQ Kleidung: Befestigung, Abnehmen, erneutes Andocken und die offen bleibende Futteröffnung.",
+        "video_alt_en": "IQ MagDock treat bag on IQ clothing: attachment, detachment, docking again and the treat opening held open.",
+        "background": "#f3f3f1",
+        "text_color": "#171717",
+        "accent": "#a51d1b",
+        "benefit_1_title_de": "Futter immer griffbereit",
+        "benefit_1_body_de": "Zwei Fächer. Die Tasche bleibt offen.",
+        "benefit_1_title_en": "Treats always within reach",
+        "benefit_1_body_en": "Two compartments. The treat bag stays open.",
+        "benefit_2_title_de": "Sicher befestigt",
+        "benefit_2_body_de": "Auch in Bewegung.",
+        "benefit_2_title_en": "Securely attached",
+        "benefit_2_body_en": "Even on the move.",
+        "benefit_3_title_de": "Schnell ab und wieder dran",
+        "benefit_3_body_de": "Abnehmen und wieder andocken.",
+        "benefit_3_title_en": "Quick to detach and reattach",
+        "benefit_3_body_en": "Remove it and dock it again."
+      }
+    },
+    "iq_home_new": {
+      "type": "iq-home-new-products",
+      "blocks": {
+        "vest40": {
+          "type": "product",
+          "settings": {
+            "product": "iq-hundesportweste-4-0-unisex",
+            "badge": "",
+            "badge_en": "",
+            "title": "IQ Hundesportweste 4.0",
+            "title_en": "IQ Dog Sport Vest 4.0",
+            "description": "Jetzt mit erweiterbarer Rückentasche und MagDock-Anbindung.",
+            "description_en": "Now with an expandable rear pocket and MagDock attachment.",
+            "extra_cta": "",
+            "extra_cta_en": "",
+            "extra_link": "",
+            "extra_link_en": ""
+          }
+        },
+        "product_gAGnH3": {
+          "type": "product",
+          "settings": {
+            "product": "iq-softshelljacke-3-0-unisex",
+            "badge": "",
+            "badge_en": "",
+            "title": "IQ Softshell 3.0",
+            "title_en": "IQ Softshell 3.0",
+            "description": "Erweiterbare Rückentasche und MagDock-Anbindung.",
+            "description_en": "Expandable rear pocket and MagDock attachment.",
+            "extra_cta": "",
+            "extra_cta_en": "",
+            "extra_link": "",
+            "extra_link_en": ""
+          }
+        },
+        "product_XXfyPJ": {
+          "type": "product",
+          "settings": {
+            "product": "iq-nylcot-ball",
+            "badge": "",
+            "badge_en": "",
+            "title": "IQ Nylcot-Ball",
+            "title_en": "IQ Nylcot Ball",
+            "description": "Robustes Material, innen soft.",
+            "description_en": "Tough material, soft inside.",
+            "extra_cta": "",
+            "extra_cta_en": "",
+            "extra_link": "",
+            "extra_link_en": ""
+          }
+        },
+        "product1": {
+          "type": "product",
+          "settings": {
+            "product": "iq-futtertasche-magdock",
+            "badge": "",
+            "badge_en": "",
+            "title": "IQ MagDock Futtertasche",
+            "title_en": "IQ MagDock Treat Pouch",
+            "description": "Bleibt beim Belohnen offen. Wechselt mit Deiner Jacke.",
+            "description_en": "Stays open while rewarding. Moves between compatible jackets.",
+            "extra_cta": "",
+            "extra_cta_en": "",
+            "extra_link": "",
+            "extra_link_en": ""
+          }
+        }
+      },
+      "block_order": [
+        "vest40",
+        "product_gAGnH3",
+        "product_XXfyPJ",
+        "product1"
+      ],
+      "name": "Neuheiten · vier Produkte",
+      "settings": {
+        "eyebrow": "Neu bei IQ",
+        "eyebrow_en": "New at IQ",
+        "heading": "Neu fürs nächste Training.",
+        "heading_en": "New drops for your best training.",
+        "intro": "",
+        "intro_en": "",
+        "cta": "",
+        "cta_en": "",
+        "link": "",
+        "link_en": ""
+      }
+    },
+    "iq_new_drops_hxqdeK": {
+      "type": "iq-home-food",
+      "blocks": {
+        "food_horse": {
+          "type": "product",
+          "settings": {
+            "group": "daily",
+            "product": "farrado-pferd-getreidefrei-trockenfutter",
+            "title": "Sensitive Pferd · 12 kg",
+            "title_en": "Sensitive Horse · 12 kg"
+          }
+        },
+        "reward_beef": {
+          "type": "product",
+          "settings": {
+            "group": "reward",
+            "product": "iq-pure-bites-rinderlunge-trainingshappen-mini",
+            "title": "Pure Bites Rinderlunge Mini",
+            "title_en": "Pure Bites Mini beef lung"
+          }
+        },
+        "food_buffalo": {
+          "type": "product",
+          "settings": {
+            "group": "daily",
+            "product": "farrado-sensitive-bueffel-glutenfrei-trockenfutter",
+            "title": "Sensitive Büffel · 12 kg",
+            "title_en": "Sensitive Buffalo · 12 kg"
+          }
+        },
+        "reward_horse": {
+          "type": "product",
+          "settings": {
+            "group": "reward",
+            "product": "iq-pure-bites-pferdelunge-mini",
+            "title": "Pure Bites Pferdelunge Mini",
+            "title_en": "Pure Bites Mini horse lung"
+          }
+        }
+      },
+      "block_order": [
+        "food_horse",
+        "reward_beef",
+        "food_buffalo",
+        "reward_horse"
+      ],
+      "name": "Futter & Belohnung · kompakt",
+      "settings": {
+        "intro_title_de": "Futter & Snacks",
+        "intro_title_en": "Food & treats",
+        "intro_body_de": "Was wir unseren Hunden füttern und womit wir sie im Training belohnen.",
+        "intro_body_en": "What we feed our dogs and the treats we use in training.",
+        "cta": "Futter & Snacks entdecken",
+        "cta_en": "Explore food & treats",
+        "link": "shopify://collections/trainingsfutter-supplemente",
+        "reward_alt": "Schwarzer Schäferhund fängt eine Belohnung.",
+        "sold_out": "Aktuell ausverkauft",
+        "sold_out_en": "Currently sold out",
+        "reward_alt_en": "Black German Shepherd catching a reward.",
+        "personal_image": "shopify://shop_images/patricia-lucan-futter-hell-weich-1600x1200.jpg",
+        "personal_alt": "Patricia Knabl mit Lucan von den Hexenjägern – Futter aus unserem Hundealltag.",
+        "personal_alt_en": "Patricia Knabl with Lucan von den Hexenjägern – food we use with our own dogs."
+      }
+    },
+    "iq_home_athletes": {
+      "type": "iq-home-athletes",
+      "disabled": true,
+      "name": "IQ Athletes – Bildkarten",
+      "settings": {
+        "portraits_only": false,
+        "portraits_page": "",
+        "eyebrow": "IQ Athletes",
+        "eyebrow_en": "IQ Athletes",
+        "heading": "Im Training. Im Wettkampf. Mit IQ.",
+        "heading_en": "In training. In competition. With IQ.",
+        "intro": "Menschen aus unserer Community.",
+        "intro_en": "People from our community.",
+        "team_link": "",
+        "team_link_en": "",
+        "image_height": 280,
+        "image_height_mobile": 260,
+        "full_portraits": false,
+        "founder_image": "shopify://shop_images/About-us-Patricia-und-Florian-Knabl-FMBB.jpg",
+        "founder_alt": "Patricia und Florian Knabl mit ihrem Hund",
+        "founder_alt_en": "Patricia and Florian Knabl with their dog",
+        "founder_heading": "„Wir entwickeln nur, was wir selbst im Training vermissen.“",
+        "founder_heading_en": "“We only develop what we miss in our own training.”",
+        "founder_detail": "Patricia & Dr. Florian Knabl · IQ Dogsport",
+        "founder_detail_en": "Patricia & Dr. Florian Knabl · IQ Dogsport",
+        "founder_cta": "Unsere Geschichte",
+        "founder_cta_en": "Our story",
+        "founder_link": "shopify://pages/uber-iq-dogsport",
+        "founder_link_en": "/en/pages/uber-iq-dogsport"
+      }
+    },
+    "iq_home_knowledge": {
+      "type": "iq-home-knowledge",
+      "blocks": {
+        "story2": {
+          "type": "article",
+          "settings": {
+            "article": "news/igp-hundesportbegriffe-deutsch-englisch",
+            "title": "IGP-Begriffe: Deutsch ↔ Englisch",
+            "title_en": "IGP terms: German ↔ English",
+            "excerpt": "",
+            "excerpt_en": ""
+          }
+        }
+      },
+      "block_order": [
+        "story2"
+      ],
+      "name": "Magazin · Artikel & Bücher",
+      "settings": {
+        "show_blog_link": true,
+        "blog_link_text": "Zum IQ BLOG",
+        "blog_link_text_en": "IQ BLOG",
+        "show_blog": false,
+        "blog": "news",
+        "latest": false,
+        "show_descriptions": true,
+        "books_image": "shopify://shop_images/B_cher_IQ_dogsport.jpg",
+        "books_title": "Unterordnung, Schutzdienst, BH",
+        "books_title_en": "Obedience, protection, BH",
+        "books_body": "Drei Bücher aus jahrzehntelanger Wettkampfpraxis.",
+        "books_body_en": "Three books from decades of competition practice.",
+        "books_cta": "Bücher entdecken",
+        "books_cta_en": "Discover books",
+        "books_link": "shopify://collections/bucher-deutsch",
+        "books_link_en": "/en/collections/bucher-deutsch",
+        "igp_cta": "Neu im Hundesport? Was ist IGP?",
+        "igp_cta_en": "New to dog sport? What is IGP?",
+        "igp_link": "shopify://pages/igp-hundesport",
+        "igp_link_en": "/en/pages/igp-hundesport",
+        "books_heading": "Bücher",
+        "books_heading_en": "Books"
+      }
+    },
+    "iq_home_reviews": {
+      "type": "iq-home-reviews",
+      "blocks": {
+        "coat_review": {
+          "type": "review",
+          "settings": {
+            "quote": "„Der Parka ist sehr warm und gut gefüttert, ist dafür aber ein Leichtgewicht.“",
+            "quote_en": "“The parka is very warm and well padded, yet feels lightweight.”",
+            "highlight": "",
+            "highlight_en": "",
+            "name": "Lotte.Lilo",
+            "context": "Zip-off-Wintermantel Damen · Kundenbewertung",
+            "context_en": "Women’s zip-off winter coat · Customer review",
+            "stars": 5,
+            "product_link": "/products/iq-zipp-off-wintermantel-damen",
+            "product_link_en": "/en/products/iq-zipp-off-wintermantel-damen"
+          }
+        },
+        "review0": {
+          "type": "review",
+          "settings": {
+            "quote": "„Meine erste ist sieben Jahre alt und hat weder Löcher noch Risse vom Training.“",
+            "quote_en": "“My first one is seven years old and still has no holes or tears from training.”",
+            "highlight": "",
+            "highlight_en": "",
+            "name": "Normen G.",
+            "context": "Multifunktionsjacke · Verifizierter Kauf",
+            "context_en": "Multifunction Jacket · Verified purchase",
+            "stars": 5,
+            "product_link": "",
+            "product_link_en": ""
+          }
+        },
+        "review1": {
+          "type": "review",
+          "settings": {
+            "quote": "„Aus zwei Taschen wird eine große Belohnungstasche – genial für Vorsitz und Apportieren.“",
+            "quote_en": "“Two pouches turn into one big reward bag – brilliant for the front sit and retrieves.”",
+            "highlight": "",
+            "highlight_en": "",
+            "name": "Ursula H.",
+            "context": "Hundesportweste 3.0 · Verifizierter Kauf",
+            "context_en": "Dogsport Vest 3.0 · Verified purchase",
+            "stars": 5,
+            "product_link": "",
+            "product_link_en": ""
+          }
+        },
+        "review2": {
+          "type": "review",
+          "settings": {
+            "quote": "„Funktionalität im Training, die wirklich überzeugt – besonders die große Rückentasche.“",
+            "quote_en": "“Functionality in training that genuinely delivers – especially the big back pocket.”",
+            "highlight": "",
+            "highlight_en": "",
+            "name": "Steffi P.",
+            "context": "Train Hard Hoodie · Verifizierter Kauf",
+            "context_en": "Train Hard Hoodie · Verified purchase",
+            "stars": 5,
+            "product_link": "",
+            "product_link_en": ""
+          }
+        }
+      },
+      "block_order": [
+        "coat_review",
+        "review0",
+        "review1",
+        "review2"
+      ],
+      "name": "Kundenstimmen – editierbar",
+      "settings": {
+        "eyebrow": "Echte Erfahrungen",
+        "eyebrow_en": "Real experiences",
+        "heading": "Das sagen unsere Kunden.",
+        "heading_en": "What our customers say.",
+        "show_summary": true,
+        "rating": "4,9 / 5",
+        "rating_en": "4.9 / 5",
+        "review_count": "Über 3.000 Bewertungen",
+        "review_count_en": "Over 3,000 reviews"
+      }
+    },
+    "iq_home_newsletter": {
+      "type": "iq-home-newsletter",
+      "custom_css": [
+        "section {max-width: 1350px; margin: 0 auto !important;}"
+      ],
+      "name": "IQ Insider – kompakt",
+      "settings": {
+        "heading": "Mehr Wissen.",
+        "heading_en": "More knowledge.",
+        "heading_accent": "Früher dran.",
+        "heading_accent_en": "One step ahead.",
+        "intro": "Trainingstipps · Neue Produkte · Exklusive Vorteile",
+        "intro_en": "Training tips · New products · Exclusive benefits",
+        "cta": "Insider werden",
+        "cta_en": "Become an Insider",
+        "offer_amount": "10 %",
+        "offer_amount_en": "10%",
+        "offer": "auf Deine erste Bestellung",
+        "offer_en": "off your first order",
+        "legal": "<p>Mit Deiner Anmeldung akzeptierst Du unsere <a href=\"/policies/privacy-policy\">Datenschutzbestimmungen</a>.</p>",
+        "legal_en": "<p>By signing up you accept our <a href=\"/en/policies/privacy-policy\">privacy policy</a>.</p>",
+        "offer_conditions": "IQ Dogsport Produkte (Drittprodukte ausgeschlossen)",
+        "offer_conditions_en": "IQ Dogsport products (third-party products excluded)"
+      }
+    },
+    "1778687204c092d06f": {
+      "type": "apps",
+      "name": "SEO Akkordeon",
+      "settings": {
+        "include_margins": true,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "custom_class": ""
+      }
+    },
+    "custom_liquid_XLrBYx": {
+      "type": "custom-liquid",
+      "name": "SEO",
+      "settings": {
+        "custom_liquid": "{%- assign en = false -%}\n{%- if request.locale.iso_code == 'en' -%}\n  {%- assign en = true -%}\n{%- endif -%}\n\n<style>\n.iqseo,.iqseo *{box-sizing:border-box}\n.iqseo{width:100%;background:#000000;color:#F5F4F2;font-family:Archivo,Arial,sans-serif;border-top:0}\n.iqseo .iqseo__wrap.page-width{width:100%;max-width:1360px;margin:0 auto;padding:24px 20px}\n.iqseo .iqseo__h2{margin:0;color:#F5F4F2;font:700 18px/1.4 Archivo,Arial,sans-serif;letter-spacing:0;text-transform:none}\n.iqseo .iqseo__intro{margin:8px 0 0;max-width:none;color:#BDBDB9;font-size:14px;line-height:1.6}\n.iqseo .iqseo__more{margin:14px 0 0;border:0}\n.iqseo .iqseo__toggle{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;min-height:44px;padding:8px 0;list-style:none;cursor:pointer;color:#F5F4F2;font:400 14px/1.5 Archivo,Arial,sans-serif}\n.iqseo .iqseo__toggle::-webkit-details-marker{display:none}\n.iqseo .iqseo__toggle::marker{content:\"\"}\n.iqseo .iqseo__toggle:hover{color:#F5F4F2}\n.iqseo .iqseo__toggle:focus-visible,.iqseo a:focus-visible{outline:2px solid #F5F4F2;outline-offset:4px}\n.iqseo .iqseo__icon{position:relative;width:12px;height:12px;flex:0 0 12px}\n.iqseo .iqseo__icon::before,.iqseo .iqseo__icon::after{content:\"\";position:absolute;left:0;top:5px;width:12px;height:1px;background:currentColor}\n.iqseo .iqseo__icon::after{transform:rotate(90deg)}\n.iqseo .iqseo__more[open]>.iqseo__toggle .iqseo__icon::after{display:none}\n.iqseo .iqseo__expanded{padding-top:16px}\n.iqseo .iqseo__t p,.iqseo .iqseo__details-content p{max-width:none;margin:0 0 12px;color:#BDBDB9;font-size:14px;line-height:1.7}\n.iqseo .iqseo__t p:last-child,.iqseo .iqseo__details-content p:last-child{margin-bottom:0}\n.iqseo .iqseo__h3{margin:0 0 8px;color:#F5F4F2;font:700 15px/1.5 Archivo,Arial,sans-serif;text-transform:none;letter-spacing:0}\n.iqseo .iqseo__cats-block{margin-top:24px}\n.iqseo .iqseo__cats{display:flex;flex-wrap:wrap;gap:10px 20px;margin:0;font-size:13.5px;line-height:1.6}\n.iqseo .iqseo__cats a{color:#BDBDB9;text-decoration:underline;text-underline-offset:3px;white-space:normal}\n.iqseo .iqseo__cats a:hover{color:#F5F4F2}\n.iqseo .iqseo__sep{display:none}\n.iqseo .iqseo__accordions{display:grid;gap:24px;margin-top:28px}\n.iqseo .iqseo__topic{min-width:0}\n@media(min-width:750px){\n.iqseo .iqseo__wrap.page-width{padding:28px 32px}\n.iqseo .iqseo__accordions{grid-template-columns:minmax(0,1fr);gap:20px}\n}\n</style>\n\n<section class=\"iqseo\">\n  <div class=\"iqseo__wrap page-width\">\n    <div class=\"iqseo__col\">\n\n<h2 class=\"iqseo__h2\">{% if en %}IQ Dogsport – Your Dog Sport Shop{% else %}IQ Dogsport - Dein Hundesport Shop{% endif %}</h2>\n\n      <p class=\"iqseo__intro\">{% if en %}Dog sport clothing and training equipment for IGP, competition and everyday life with your dog.{% else %}Hundesportbekleidung und Trainingsausrüstung für IGP, Wettkampf und den Alltag mit Deinem Hund.{% endif %}</p>\n      <details class=\"iqseo__more\">\n        <summary class=\"iqseo__toggle\">\n          <span>{% if en %}More about IQ Dogsport{% else %}Mehr über IQ Dogsport{% endif %}</span>\n          <span class=\"iqseo__icon\" aria-hidden=\"true\"></span>\n        </summary>\n        <div class=\"iqseo__expanded\">\n      <div class=\"iqseo__t iqseo__lead\">\n        {% if en %}\n          <p>IQ Dogsport stands for functional dog sport clothing, training accessories and equipment for IGP and service dog work. Our vests, jackets, trousers, harnesses and training products come from real training practice – for training, competition and everyday use.</p>\n          <p>Thoughtfully designed, hard-wearing and in use worldwide by dog sport competitors and service dog handlers.</p>\n        {% else %}\n          <p>IQ Dogsport steht für funktionale Hundesportbekleidung, Trainingszubehör und Ausrüstung für IGP und Diensthundearbeit. Unsere Westen, Jacken, Hosen, Geschirre und Trainingsprodukte entstehen aus echter Praxis – für Training, Wettkampf und Alltag.</p>\n          <p>Durchdacht, langlebig und weltweit im Einsatz bei Hundesportlern und Diensthundeführern.</p>\n        {% endif %}\n      </div>\n\n      <div class=\"iqseo__cats-block\">\n        <h3 class=\"iqseo__h3\">{% if en %}Popular categories{% else %}Beliebte Kategorien{% endif %}</h3>\n        {%- if en -%}\n          <p class=\"iqseo__cats\"><a href=\"/en/collections/hundesport-jacken\">Dog Sport Jackets</a><span class=\"iqseo__sep\">&middot;</span><a href=\"/en/collections/hundesport-westen\">Dog Sport Vests</a><span class=\"iqseo__sep\">&middot;</span><a href=\"/en/collections/hundesport-hosen\">Dog Training Pants</a><span class=\"iqseo__sep\">&middot;</span><a href=\"/en/collections/hundesport-trainingszubehoer\">Dog Sport Training Equipment</a><span class=\"iqseo__sep\">&middot;</span><a href=\"/en/collections/dog-training-toys\">Dog Training Toys</a><span class=\"iqseo__sep\">&middot;</span><a href=\"/en/collections/hundesportbekleidung-damen\">Women&rsquo;s Dog Sport Clothing</a><span class=\"iqseo__sep\">&middot;</span><a href=\"/en/collections/hundesportbekleidung-herren\">Men&rsquo;s Dog Training Clothing</a><span class=\"iqseo__sep\">&middot;</span><a href=\"/en/collections/hundesport-zubehoer-damen\">Dog Sport Accessories</a></p>\n        {%- else -%}\n          <p class=\"iqseo__cats\"><a href=\"/collections/hundesport-jacken\">Hundesportjacken</a><span class=\"iqseo__sep\">&middot;</span><a href=\"/collections/hundesport-westen\">Hundesportwesten</a><span class=\"iqseo__sep\">&middot;</span><a href=\"/collections/hundesport-hosen\">Hundesporthosen</a><span class=\"iqseo__sep\">&middot;</span><a href=\"/collections/hundesport-trainingszubehoer\">Hundesport Trainingszubeh&ouml;r</a><span class=\"iqseo__sep\">&middot;</span><a href=\"/collections/hundesport-spielzeug\">Hundespielzeug</a><span class=\"iqseo__sep\">&middot;</span><a href=\"/collections/hundesportbekleidung-damen\">Hundesportbekleidung Damen</a><span class=\"iqseo__sep\">&middot;</span><a href=\"/collections/hundesportbekleidung-herren\">Hundesportbekleidung Herren</a><span class=\"iqseo__sep\">&middot;</span><a href=\"/collections/hundesport-zubehoer-damen\">Zubeh&ouml;r f&uuml;r Hundesport</a></p>\n        {%- endif -%}\n      </div>\n\n<div class=\"iqseo__accordions\">\n\n        <div class=\"iqseo__topic\">\n          <h3 class=\"iqseo__h3\">{% if en %}Dog sport equipment for IGP, training and professional use{% else %}Ausrüstung für Hundesport und Diensthund{% endif %}</h3>\n          <div class=\"iqseo__details-content\">\n            {% if en %}<p>Designed for working dogs in training and operational environments. Built for precision in IGP obedience, tracking, protection work and everyday handling.</p>\n            {% else %}<p>Entwickelt für Gebrauchshunde im Training und Einsatz. Durchdachte Ausrüstung für präzises Arbeiten in IGP, Unterordnung, Fährte und Schutzdienst.</p>{% endif %}\n          </div>\n        </div>\n\n        <div class=\"iqseo__topic\">\n          <h3 class=\"iqseo__h3\">{% if en %}A training system built for precision{% else %}Trainingssystem für präzises Arbeiten{% endif %}</h3>\n          <div class=\"iqseo__details-content\">\n            {% if en %}<p>Patented solutions for cleaner front positions and more precise heelwork. Hidden rewards, perfect timing and repeatable training routines that produce reliable results.</p>\n            {% else %}<p>Patentierte Lösungen für sauberen Vorsitz und kontrolliertes Fußlaufen. Versteckte Bestätigung, klares Timing und reproduzierbare Abläufe im Training.</p>{% endif %}\n          </div>\n        </div>\n\n        <div class=\"iqseo__topic\">\n          <h3 class=\"iqseo__h3\">{% if en %}Handler training jackets for every condition{% else %}Jacken für jedes Wetter{% endif %}</h3>\n          <div class=\"iqseo__details-content\">\n            {% if en %}<p>Durable materials, a 20,000 mm waterproof rating and purpose-built pocket systems. Large rear storage pocket for leashes and toys, plus removable food pockets for efficient training sessions.</p>\n            {% else %}<p>Robuste Materialien, 20.000 mm Wassersäule und durchdachte Taschenlösungen. Große Rückentasche für Leinen und Spielzeug. Herausnehmbare Futtertaschen für sauberes Arbeiten im Training.</p>{% endif %}\n          </div>\n        </div>\n\n        <div class=\"iqseo__topic\">\n          <h3 class=\"iqseo__h3\">{% if en %}Harnesses for protection work and pulling sports{% else %}Geschirre für Schutzdienst und Zugarbeit{% endif %}</h3>\n          <div class=\"iqseo__details-content\">\n            {% if en %}<p>Engineered for unrestricted breathing under load and maximum control. Suitable for protection training, and pulling activities without limiting the dog&rsquo;s movement.</p>\n            {% else %}<p>Konstruiert für freie Atmung unter Zug und maximale Kontrolle. Für Leinenarbeit, Schutzdienst, Fährte und Zugarbeit ohne Einschränkung.</p>{% endif %}\n          </div>\n        </div>\n\n      </div>\n\n        </div>\n      </details>\n    </div>\n  </div>\n</section>",
+        "color_scheme": "scheme-2",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "custom_class": ""
+      }
+    },
+    "image_with_text_overlay_RULFcB": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "button_BMNe4c": {
+          "type": "button",
+          "settings": {
+            "button_label": "Black Friday entdecken",
+            "button_link": "shopify://collections/black-friday-15-rabatt",
+            "button_style": "btn--primary"
+          }
+        }
+      },
+      "block_order": [
+        "button_BMNe4c"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".image-with-text-ovelay__content {position: absolute !important; inset: 0; z-index: 5;}",
+        ".image-with-text-ovelay__content-wrapper,.rich-text,motion-element.block.is-animated {position: static !important; transform: none !important;}",
+        ".btn--primary {position: absolute !important; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 6;}"
+      ],
+      "name": "MFJ 4.0",
+      "settings": {
+        "container": "full",
+        "image": "shopify://shop_images/xerach-garcio-multifunktionsjacke-4.0.jpg",
+        "desktop_height": "adapt",
+        "overlay_opacity": 0,
+        "enable_parallax": false,
+        "parallax_direction": "vertical",
+        "color_scheme": "",
+        "content_position": "middle-left",
+        "content_alignment": "left",
+        "image_mobile": "shopify://shop_images/xerach-julia-mfj-4.jpg",
+        "mobile_height": "adapt",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "custom_class": "iq-black-friday-banner"
+      }
+    },
+    "iq_home_snacks": {
+      "type": "iq-home-feature",
+      "blocks": {
+        "beef": {
+          "type": "product",
+          "settings": {
+            "product": "iq-pure-bites-rinderlunge-trainingshappen-mini",
+            "badge": "Neu",
+            "badge_en": "New",
+            "title": "Pure Bites",
+            "title_en": "Pure Bites",
+            "description": "",
+            "description_en": "",
+            "extra_cta": "Alle Snacks entdecken",
+            "extra_cta_en": "Explore all treats",
+            "extra_link": "shopify://collections/trainingsfutter-supplemente",
+            "extra_link_en": "/en/collections/trainingsfutter-supplemente",
+            "title_line2": "Rinderlunge Mini",
+            "title_line2_en": "Mini beef lung"
+          }
+        },
+        "horse": {
+          "type": "product",
+          "settings": {
+            "product": "iq-pure-bites-pferdelunge-mini",
+            "badge": "",
+            "badge_en": "",
+            "title": "Pure Bites",
+            "title_en": "Pure Bites",
+            "description": "",
+            "description_en": "",
+            "extra_cta": "",
+            "extra_cta_en": "",
+            "extra_link": "",
+            "extra_link_en": "",
+            "title_line2": "Pferdelunge Mini",
+            "title_line2_en": "Mini horse lung"
+          }
+        }
+      },
+      "block_order": [
+        "beef",
+        "horse"
+      ],
+      "disabled": true,
+      "name": "Snack-Fokus · Pure Bites",
+      "settings": {
+        "style": "snacks",
+        "image": "shopify://shop_images/iq-belohnungsmoment-mobil-kopf-1200x1120.jpg",
+        "mobile_image": "shopify://shop_images/iq-belohnungsmoment-mobil-kopf-1200x1120.jpg",
+        "alt": "Schwarzer Schäferhund fängt eine Belohnung.",
+        "alt_en": "Black German Shepherd catching a reward.",
+        "eyebrow": "Neu · IQ Pure Bites",
+        "eyebrow_en": "New · IQ Pure Bites",
+        "heading": "Für die Momente, die Du belohnst.",
+        "heading_en": "For the moments you reward.",
+        "body": "<p>Minis und Sticks für Training und Alltag mit Deinem Hund. Entdecke unser Snackangebot.</p>",
+        "body_en": "<p>Minis and sticks for training and everyday life with your dog. Discover our range of treats.</p>",
+        "detail": "",
+        "detail_en": "",
+        "cta": "Alle Snacks entdecken",
+        "cta_en": "Explore all treats",
+        "link": "shopify://collections/trainingsfutter-supplemente",
+        "link_en": "/en/collections/trainingsfutter-supplemente",
+        "second_alt": "",
+        "second_alt_en": "",
+        "first_label": "",
+        "first_label_en": "",
+        "second_label": "",
+        "second_label_en": "",
+        "transition_text": "",
+        "transition_text_en": "",
+        "heading_accent": "",
+        "heading_accent_en": "",
+        "first_scale": 100
+      }
+    },
+    "featured_blog_6f7FyW": {
+      "type": "featured-blog",
+      "disabled": true,
+      "name": "IQ Blog · Artikel mit Kurztext",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "IQ Blog",
+        "heading_size": "h2",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "<p>Fitness für Sporthunde, Fachbegriffe auf Englisch, Praxistipps und Infos zu Events.</p>",
+        "description_en": "<p>Fitness for sport dogs, English terminology, practical tips and event updates.</p>",
+        "blog": "news",
+        "post_limit": 3,
+        "columns_desktop": 3,
+        "column_gap": "medium",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "card_title_size": "h4",
+        "show_date": false,
+        "show_excerpt": true,
+        "excerpt_words": 24,
+        "show_button": false,
+        "padding_top": 24,
+        "padding_bottom": 36,
+        "show_section_divider": false,
+        "divider_width": "fixed",
+        "custom_class": "iq-home-blog"
+      }
+    },
+    "iq_home_founders": {
+      "type": "iq-home-feature",
+      "disabled": true,
+      "name": "Gründer · kompakt",
+      "settings": {
+        "style": "founders_compact",
+        "image": "shopify://shop_images/About-us-Patricia-und-Florian-Knabl-FMBB.jpg",
+        "background_image": "shopify://shop_images/iq-gruender-hintergrund-breit.jpg",
+        "alt": "Patricia und Florian Knabl mit ihrem Hund",
+        "alt_en": "Patricia and Florian Knabl with their dog",
+        "eyebrow": "Die Gründer",
+        "eyebrow_en": "The founders",
+        "heading": "„Wir entwickeln nur, was wir selbst im Training vermissen.“",
+        "heading_en": "“We only develop what we miss in our own training.”",
+        "body": "",
+        "body_en": "",
+        "detail": "Patricia & Dr. Florian Knabl · IQ Dogsport",
+        "detail_en": "Patricia & Dr. Florian Knabl · IQ Dogsport",
+        "cta": "Unsere Geschichte",
+        "cta_en": "Our story",
+        "link": "shopify://pages/uber-iq-dogsport",
+        "link_en": "/en/pages/uber-iq-dogsport",
+        "second_alt": "",
+        "second_alt_en": "",
+        "first_label": "",
+        "first_label_en": "",
+        "second_label": "",
+        "second_label_en": "",
+        "transition_text": "",
+        "transition_text_en": "",
+        "heading_accent": "",
+        "heading_accent_en": "",
+        "first_scale": 100
+      }
+    },
+    "custom_liquid_9xdJJe": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "Gründer",
+      "settings": {
+        "custom_liquid": "{%- assign en = false -%}\n{%- if request.locale.iso_code == 'en' -%}\n  {%- assign en = true -%}\n{%- endif -%}\n\n{%- assign gruenderfoto = 'About-us-Patricia-und-Florian-Knabl-FMBB.jpg' -%}\n\n<style>\n  .iqfounder {\n    background: rgb(var(--color-background));\n    color: rgb(var(--color-foreground));\n    font-family: Archivo, Arial, sans-serif;\n    border: 0;\n    border-radius: 0 !important;\n    box-shadow: none !important;\n  }\n\n  .iqfounder__inner { width: 100%; }\n\n  /* IMAGE – MOBILE */\n  .iqfounder__media {\n    position: relative;\n    width: 100%;\n    aspect-ratio: 4 / 5;\n    overflow: hidden;\n    background: #111;\n    border: 0;\n    border-radius: 0 !important;\n    box-shadow: none !important;\n  }\n  .iqfounder__media img {\n    position: absolute;\n    inset: 0;\n    display: block;\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n    object-position: 50% 50%;\n    border-radius: 0 !important;\n  }\n\n  /* CONTENT – MOBILE */\n  .iqfounder__content { padding: 28px 20px 64px; box-sizing: border-box; }\n  .iqfounder__eyebrow {\n    margin: 0;\n    font-family: Archivo, Arial, sans-serif;\n    font-size: 11px; line-height: 1.2; font-weight: 700;\n    letter-spacing: 2.8px; text-transform: uppercase;\n    color: rgba(var(--color-foreground), .58);\n  }\n  .iqfounder__quote {\n    margin: 10px 0 0; max-width: 720px;\n    font-family: Montserrat, Arial, sans-serif; font-style: italic; font-weight: 800;\n    font-size: clamp(29px, 8vw, 38px); line-height: 1.04; letter-spacing: -.35px;\n    text-transform: uppercase; color: rgb(var(--color-foreground));\n  }\n  .iqfounder__body {\n    margin: 20px 0 0; max-width: 620px;\n    font-family: Archivo, Arial, sans-serif;\n    font-size: 15.5px; line-height: 1.55; font-weight: 400;\n    color: rgba(var(--color-foreground), .76);\n  }\n  .iqfounder__cta { margin-top: 24px; }\n  .iqfounder__pill {\n    min-height: 46px; padding: 0 24px;\n    display: inline-flex; align-items: center; justify-content: center; gap: 8px;\n    border: 1.5px solid rgb(var(--color-foreground)); border-radius:var(--buttons-radius,2px);\n    background: transparent; color: rgb(var(--color-foreground));\n    font-family: Archivo, Arial, sans-serif; font-size: 13px; line-height: 1; font-weight: 700;\n    letter-spacing: .4px; text-transform: uppercase; text-decoration: none;\n    transition: background-color .2s ease, border-color .2s ease, color .2s ease;\n  }\n  .iqfounder__arrow { display: inline-block; transition: transform .2s ease; }\n  .iqfounder__pill:hover { background: #A51D1B; border-color: #A51D1B; color: #F5F4F2; }\n  .iqfounder__pill:hover .iqfounder__arrow { transform: translateX(3px); }\n  .iqfounder__pill:focus-visible { outline: 3px solid #A51D1B; outline-offset: 3px; }\n\n  /* TABLET */\n  @media (min-width: 750px) and (max-width: 989px) {\n    .iqfounder__inner { padding: 0 24px; box-sizing: border-box; }\n    .iqfounder__media { aspect-ratio: 16 / 11; }\n    .iqfounder__content { padding: 34px 0 72px; }\n    .iqfounder__quote { max-width: 720px; font-size: 42px; }\n    .iqfounder__body { max-width: 680px; font-size: 16px; }\n  }\n\n  /* DESKTOP – editorial split ~60/40 */\n  @media (min-width: 990px) {\n    .iqfounder { padding: 72px 0; }\n    .iqfounder__inner {\n      max-width: 1360px; margin-inline: auto; padding-inline: 32px; box-sizing: border-box;\n      display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr);\n      gap: clamp(52px, 5vw, 80px); align-items: center;\n    }\n    .iqfounder__media { aspect-ratio: 4 / 5; min-height: 650px; }\n    .iqfounder__media img { object-position: 50% 50%; }\n    .iqfounder__content { padding: 0; }\n    .iqfounder__eyebrow { font-size: 12px; }\n    .iqfounder__quote { margin-top: 14px; font-size: clamp(36px, 3.4vw, 52px); line-height: 1.03; letter-spacing: -.6px; }\n    .iqfounder__body { margin-top: 26px; max-width: 500px; font-size: 16px; line-height: 1.6; }\n    .iqfounder__cta { margin-top: 28px; }\n  }\n\n  @media (prefers-reduced-motion: reduce) {\n    .iqfounder__pill, .iqfounder__arrow { transition: none; }\n    .iqfounder__pill:hover .iqfounder__arrow { transform: none; }\n  }\n</style>\n\n<section class=\"iqfounder color-scheme-2\">\n  <div class=\"iqfounder__inner\">\n\n    <div class=\"iqfounder__media\">\n      <img\n        src=\"{{ gruenderfoto | file_url }}&width=1600\"\n        width=\"1600\" height=\"2000\" loading=\"lazy\"\n        alt=\"{% if en %}IQ Dogsport founders Patricia and Florian Knabl with their dog{% else %}IQ Dogsport Gründer Patricia und Florian Knabl mit ihrem Hund{% endif %}\"\n      >\n    </div>\n\n    <div class=\"iqfounder__content\">\n      <p class=\"iqfounder__eyebrow\">{% if en %}The founders{% else %}Die Gründer{% endif %}</p>\n\n      <blockquote class=\"iqfounder__quote\">\n        {% if en %}We only develop what we miss in our own training.\n        {% else %}\"Wir entwickeln nur, was wir selbst im Training vermissen.\"{% endif %}\n      </blockquote>\n\n      <div class=\"iqfounder__body\">\n        {% if en %}\"Every product comes from our own practice: in training, in competition, on duty.\"\n        {% else %}Jedes Produkt entsteht aus eigener Praxis: im Training, im Wettkampf, im Dienst.{% endif %}\n      </div>\n\n      <div class=\"iqfounder__cta\">\n        {%- if en -%}\n          <a class=\"iqfounder__pill\" href=\"/en/pages/uber-iq-dogsport\">\n            Our story <span class=\"iqfounder__arrow\" aria-hidden=\"true\">&rarr;</span>\n          </a>\n        {%- else -%}\n          <a class=\"iqfounder__pill\" href=\"/pages/uber-iq-dogsport\">\n            Unsere Geschichte <span class=\"iqfounder__arrow\" aria-hidden=\"true\">&rarr;</span>\n          </a>\n        {%- endif -%}\n      </div>\n    </div>\n\n  </div>\n</section>",
+        "color_scheme": "scheme-2",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "custom_class": ""
+      }
+    },
+    "custom_liquid_9jBVn8": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "Kategorien Final",
+      "settings": {
+        "custom_liquid": "{%- comment -%}\n  IQ Kategorien - fertiger Block fuer \"Benutzerdefiniertes Liquid\"\n  Alles fest eingebaut: Bilder (aus Shopify Files), Links, Labels, Alt-Texte.\n\n  AENDERUNG:\n  - Heading visuell deutlich gewichtiger\n  - Schwarz/Rot-Akzent: nur \"Training?\" in IQ Rot\n  - H2 bleibt H2\n  - Wortlaut bleibt identisch\n  - Restlicher Kategorienblock unverändert\n{%- endcomment -%}\n\n{%- assign labels = 'iq_translation.home.categories' | t | replace: '&amp;', '&' | split: '|' -%}\n{%- assign handles = 'hundesport-westen|hundesport-jacken|hundesport-t-shirts-hoodies|hundesport-trainingszubehoer|trainingsfutter-supplemente|hundesport-spielzeug' | split: '|' -%}\n{%- assign files = 'iq-weste-regulaer-startseite.jpg|kategorie-jacken-iq-dogsport.jpg|kategorie-shirts-hoodies-iq-dogsport.jpg|kategorie-training-iq-dogsport.jpg|kategorie-futter-iq-dogsport_jpg.jpg|kategorie-spielzeug-iq-dogsport_jpg.jpg' | split: '|' -%}\n{%- assign alts = 'iq_translation.home.category_alts' | t | split: '|' -%}\n\n<style>\n  #shopify-section-{{ section.id }} .iq-catcar {\n    box-sizing: border-box;\n  }\n\n  /* =========================================================\n     HEADING\n     ========================================================= */\n\n  #shopify-section-{{ section.id }} .iq-catcar__heading {\n    box-sizing: border-box;\n\n    margin: 0 20px 22px;\n\n    font-family: var(--font-heading-family, 'Montserrat'), sans-serif;\n    font-style: italic;\n    font-weight: 800;\n    text-transform: uppercase;\n\n    font-size: 32px;\n    line-height: 1.02;\n    letter-spacing: -0.35px;\n\n    color: rgb(var(--color-foreground, 23,23,23));\n  }\n\n  #shopify-section-{{ section.id }} .iq-catcar__heading-main {\n    color: rgb(var(--color-foreground, 23,23,23));\n  }\n\n  #shopify-section-{{ section.id }} .iq-catcar__heading-accent {\n    color: #A51D1B;\n  }\n\n  /* =========================================================\n     MOBILE: horizontaler Swipe\n     ========================================================= */\n\n  #shopify-section-{{ section.id }} .iq-catcar__scroll {\n    box-sizing: border-box;\n\n    display: grid;\n    grid-auto-flow: column;\n    grid-auto-columns: 82vw;\n\n    gap: 12px;\n\n    overflow-x: auto;\n\n    scroll-snap-type: x mandatory;\n    scroll-padding-inline: 20px;\n\n    padding-inline: 20px;\n\n    -webkit-overflow-scrolling: touch;\n    overscroll-behavior-inline: contain;\n\n    scrollbar-width: none;\n  }\n\n  #shopify-section-{{ section.id }} .iq-catcar__scroll::-webkit-scrollbar {\n    display: none;\n  }\n\n  #shopify-section-{{ section.id }} .iq-catcar__card {\n    box-sizing: border-box;\n\n    position: relative;\n    display: block;\n\n    aspect-ratio: 4 / 5;\n\n    overflow: hidden;\n\n    border-radius: 0;\n\n    scroll-snap-align: start;\n    scroll-snap-stop: normal;\n\n    text-decoration: none;\n    color: #fff;\n\n    background: #111;\n  }\n\n  #shopify-section-{{ section.id }} .iq-catcar__img {\n    position: absolute;\n    inset: 0;\n\n    width: 100%;\n    height: 100%;\n\n    object-fit: cover;\n    display: block;\n  }\n\n  #shopify-section-{{ section.id }} .iq-catcar__scrim {\n    position: absolute;\n    inset: 0;\n\n    pointer-events: none;\n\n    background:\n      linear-gradient(\n        to top,\n        rgba(0,0,0,0.62) 0%,\n        rgba(0,0,0,0.28) 35%,\n        rgba(0,0,0,0.00) 60%\n      );\n  }\n\n  #shopify-section-{{ section.id }} .iq-catcar__text {\n    position: absolute;\n\n    left: 18px;\n    right: 18px;\n    bottom: 18px;\n\n    display: flex;\n    flex-direction: column;\n\n    gap: 2px;\n  }\n\n  #shopify-section-{{ section.id }} .iq-catcar__label {\n    font-family: var(--font-heading-family, 'Montserrat'), sans-serif;\n\n    font-style: italic;\n    font-weight: 800;\n    text-transform: uppercase;\n\n    font-size: clamp(23px, 5.5vw, 26px);\n    line-height: 1.05;\n  }\n\n  #shopify-section-{{ section.id }} .iq-catcar__cta {\n    font-family: var(--font-body-family, 'Archivo'), sans-serif;\n\n    font-weight: 500;\n    font-size: 15px;\n  }\n\n  #shopify-section-{{ section.id }} .iq-catcar__arrow {\n    display: inline-block;\n\n    transition: transform .25s ease;\n  }\n\n  #shopify-section-{{ section.id }} .iq-catcar__card:focus-visible {\n    outline: 3px solid #fff;\n    outline-offset: -3px;\n  }\n\n  /* =========================================================\n     TABLET: 2 Spalten\n     ========================================================= */\n\n  @media (min-width: 750px) {\n\n    #shopify-section-{{ section.id }} .iq-catcar__heading {\n      margin-inline: 24px;\n\n      font-size: 38px;\n      margin-bottom: 24px;\n    }\n\n    #shopify-section-{{ section.id }} .iq-catcar__scroll {\n      grid-auto-flow: row;\n\n      grid-template-columns:\n        repeat(2, minmax(0, 1fr));\n\n      grid-auto-columns: auto;\n\n      gap: 18px;\n\n      overflow: visible;\n\n      scroll-snap-type: none;\n\n      padding-inline: 24px;\n    }\n\n    #shopify-section-{{ section.id }} .iq-catcar__cta {\n      font-size: 16px;\n    }\n  }\n\n  /* =========================================================\n     DESKTOP: 3 x 2\n     ========================================================= */\n\n  @media (min-width: 990px) {\n\n    #shopify-section-{{ section.id }} .iq-catcar__heading {\n      max-width: 1360px;\n\n      margin:\n        0\n        auto\n        28px;\n\n      padding-inline: 32px;\n\n      font-size: clamp(44px, 3.7vw, 50px);\n      line-height: 1.0;\n      letter-spacing: -0.6px;\n    }\n\n    #shopify-section-{{ section.id }} .iq-catcar__scroll {\n      grid-template-columns:\n        repeat(3, minmax(0, 1fr));\n\n      column-gap: 24px;\n      row-gap: 30px;\n\n      max-width: 1360px;\n\n      margin-inline: auto;\n\n      padding-inline: 32px;\n    }\n\n    #shopify-section-{{ section.id }} .iq-catcar__label {\n      font-size: clamp(26px, 2vw, 30px);\n    }\n\n    #shopify-section-{{ section.id }} .iq-catcar__img {\n      transition: transform .25s ease;\n    }\n\n    #shopify-section-{{ section.id }} .iq-catcar__card:hover .iq-catcar__img {\n      transform: scale(1.015);\n    }\n\n    #shopify-section-{{ section.id }} .iq-catcar__card:hover .iq-catcar__arrow {\n      transform: translateX(3px);\n    }\n  }\n\n  @media (prefers-reduced-motion: reduce) {\n\n    #shopify-section-{{ section.id }} .iq-catcar__img,\n    #shopify-section-{{ section.id }} .iq-catcar__arrow {\n      transition: none !important;\n    }\n\n    #shopify-section-{{ section.id }} .iq-catcar__card:hover .iq-catcar__img {\n      transform: none !important;\n    }\n  }\n</style>\n\n\n<div class=\"iq-catcar\">\n\n  <h2 class=\"iq-catcar__heading\">\n    <span class=\"iq-catcar__heading-main\">\n      {{ 'iq_translation.home.heading_main' | t }}\n    </span>\n    <span class=\"iq-catcar__heading-accent\">\n      {{ 'iq_translation.home.heading_accent' | t }}\n    </span>\n  </h2>\n\n\n  <div class=\"iq-catcar__scroll\">\n\n    {%- assign category_order = '1|0|2|3|4|5' | split: '|' -%}\n    {%- for category_index in category_order -%}\n      {%- assign i = category_index | plus: 0 -%}\n\n      {%- assign imgbase = files[i] | file_url -%}\n      {%- assign category_handle = handles[i] -%}\n      {%- assign category_collection = collections[category_handle] -%}\n\n      <a\n        class=\"iq-catcar__card\"\n        href=\"{{ category_collection.url }}\"\n      >\n\n        <img\n          class=\"iq-catcar__img\"\n\n          src=\"{{ imgbase }}&width=1000\"\n\n          srcset=\"\n            {{ imgbase }}&width=400 400w,\n            {{ imgbase }}&width=600 600w,\n            {{ imgbase }}&width=800 800w,\n            {{ imgbase }}&width=1000 1000w,\n            {{ imgbase }}&width=1200 1200w\n          \"\n\n          sizes=\"\n            (min-width: 990px) 30vw,\n            (min-width: 750px) 45vw,\n            82vw\n          \"\n\n          width=\"2000\"\n          height=\"2500\"\n\n          loading=\"lazy\"\n\n          alt=\"{% if i == 0 %}{% if request.locale.iso_code == 'en' %}Dog handler wearing the regular IQ training vest with a German Shepherd{% else %}Hundeführerin mit regulärer IQ Hundesportweste und Schäferhund{% endif %}{% else %}{{ alts[i] | escape }}{% endif %}\"\n        >\n\n        <span\n          class=\"iq-catcar__scrim\"\n          aria-hidden=\"true\"\n        ></span>\n\n        <span class=\"iq-catcar__text\">\n\n          <span class=\"iq-catcar__label\">\n            {{ labels[i] | escape }}\n          </span>\n\n          <span class=\"iq-catcar__cta\">\n            {{ 'iq_translation.home.discover' | t }}\n            <span\n              class=\"iq-catcar__arrow\"\n              aria-hidden=\"true\"\n            >\n              &rarr;\n            </span>\n          </span>\n\n        </span>\n\n      </a>\n\n    {%- endfor -%}\n\n  </div>\n\n</div>",
+        "color_scheme": "scheme-2",
+        "padding_top": 40,
+        "padding_bottom": 28,
+        "custom_class": ""
+      }
+    },
+    "iq_home_nav": {
+      "type": "iq-home-navigation",
+      "blocks": {
+        "cat0": {
+          "type": "category",
+          "settings": {
+            "collection": "hundesport-jacken",
+            "label": "Jacken & Mäntel",
+            "label_en": "Jackets & coats"
+          }
+        },
+        "cat1": {
+          "type": "category",
+          "settings": {
+            "collection": "hundesport-westen",
+            "label": "Westen",
+            "label_en": "Vests"
+          }
+        },
+        "cat2": {
+          "type": "category",
+          "settings": {
+            "collection": "hundesport-t-shirts-hoodies",
+            "label": "Shirts & Hoodies",
+            "label_en": "Shirts & hoodies"
+          }
+        },
+        "cat3": {
+          "type": "category",
+          "settings": {
+            "collection": "hundesport-trainingszubehoer",
+            "label": "Training",
+            "label_en": "Training"
+          }
+        },
+        "cat4": {
+          "type": "category",
+          "settings": {
+            "collection": "trainingsfutter-supplemente",
+            "label": "Futter & Snacks",
+            "label_en": "Food & treats"
+          }
+        },
+        "cat5": {
+          "type": "category",
+          "settings": {
+            "collection": "hundesport-spielzeug",
+            "label": "Spielzeug",
+            "label_en": "Toys"
+          }
+        }
+      },
+      "block_order": [
+        "cat0",
+        "cat1",
+        "cat2",
+        "cat3",
+        "cat4",
+        "cat5"
+      ],
+      "disabled": true,
+      "name": "Kategorien – kompakt",
+      "settings": {}
+    },
+    "custom_liquid_zNkD6Y": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "custom_css": [],
+      "name": "wissen",
+      "settings": {
+        "custom_liquid": "{%- assign en = false -%}\n{%- if request.locale.iso_code == 'en' -%}{%- assign en = true -%}{%- endif -%}\n\n{%- comment -%} Bild-Dateinamen (Shopify Files). buch_foto bitte hochladen. {%- endcomment -%}\n{%- assign blog_foto = 'startseite-bilder.jpg' -%}\n{%- assign buch_foto = 'B_cher_IQ_dogsport.jpg' -%}\n\n<style>\n  .iqw{ background:rgb(var(--color-background)); color:rgb(var(--color-foreground)); font-family:Archivo,Arial,sans-serif; padding-bottom:8px; }\n  .iqw__head{ padding:16px 20px 0; box-sizing:border-box; }\n  .iqw__eyebrow{ margin:0; font-size:11px; font-weight:700; letter-spacing:2.8px; text-transform:uppercase; color:#A51D1B; }\n  .iqw__title{ margin:9px 0 0; font-family:Montserrat,Arial,sans-serif; font-style:italic; font-weight:800; text-transform:uppercase; font-size:clamp(30px,7.5vw,36px); line-height:1.02; letter-spacing:-.3px; }\n\n  .iqw a{ text-decoration:none; color:inherit; display:block; }\n  .iqw__cat{ font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#A51D1B; }\n  .iqw__h{ font-family:Archivo,Arial,sans-serif; font-weight:700; font-style:normal; text-transform:none; line-height:1.1; margin-top:4px; font-size:22px; }\n  .iqw__t{ font-size:14.5px; line-height:1.45; color:rgba(var(--color-foreground),.74); margin:6px 0 0; }\n  .iqw__link{ display:inline-block; margin-top:12px; font-size:13px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; color:rgb(var(--color-foreground)); border-bottom:2px solid transparent; padding-bottom:2px; transition:color .2s ease,border-color .2s ease; }\n  .iqw a:hover .iqw__link, .iqw a:focus-visible .iqw__link{ color:#A51D1B; border-color:#A51D1B; }\n  .iqw a:focus-visible{ outline:3px solid #A51D1B; outline-offset:3px; }\n\n  /* Zwei grosse Einstiege – Bild + Text als EIN Beitrag */\n  .iqw__grid{ display:block; padding-top:22px; }\n  .iqw__feat + .iqw__feat{ margin-top:34px; }\n  .iqw__media{ position:relative; width:100%; aspect-ratio:3/2; overflow:hidden; background:#111; }\n  .iqw__media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }\n  .iqw__feat .iqw__cat{ margin-top:16px; }\n  .iqw__feat .iqw__cat, .iqw__feat .iqw__h, .iqw__feat .iqw__t, .iqw__feat .iqw__link{ padding-inline:20px; }\n\n  /* Was ist IGP? – kompakter, klar gerahmter dritter Einstieg */\n  .iqw__igp{ margin-top:32px; padding:16px 20px; border-top:1px solid rgba(var(--color-foreground),.16); border-bottom:1px solid rgba(var(--color-foreground),.16); }\n  .iqw__igp-eyebrow{ display:block; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#A51D1B; }\n  .iqw__igp-title{ display:inline-flex; align-items:baseline; gap:8px; margin-top:4px; font-family:Archivo,Arial,sans-serif; font-weight:700; font-style:normal; font-size:19px; }\n  .iqw__igp:hover .iqw__igp-title, .iqw__igp:focus-visible .iqw__igp-title{ color:#A51D1B; }\n\n  @media (min-width:750px){\n    .iqw__head{ padding:22px 24px 0; }\n    .iqw__grid{ padding:24px 24px 0; display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:start; }\n    .iqw__feat + .iqw__feat{ margin-top:0; }\n    .iqw__feat .iqw__cat{ margin-top:14px; }\n    .iqw__feat .iqw__cat, .iqw__feat .iqw__h, .iqw__feat .iqw__t, .iqw__feat .iqw__link{ padding-inline:0; }\n    .iqw__igp{ margin:30px 24px 0; }\n  }\n  @media (min-width:990px){\n    .iqw__head{ max-width:1360px; margin:0 auto; padding:24px 32px 0; }\n    .iqw__grid{ max-width:1360px; margin:0 auto; padding:26px 32px 0; gap:30px; }\n    .iqw__feat .iqw__h{ font-size:24px; }\n    .iqw__igp{ max-width:1360px; margin:30px auto 0; padding:16px 32px; }\n  }\n  @media (prefers-reduced-motion:reduce){ .iqw__link{ transition:none; } }\n.iqw__igp-inline{margin:12px 20px 0;font:400 14px/1.5 Archivo,Arial,sans-serif;text-decoration:underline!important;text-underline-offset:4px}.iqw__grid{padding-bottom:32px}.iqw__head,.iqw__title{border:0!important}.iqw__head:after,.iqw__title:after{display:none!important}@media(min-width:750px){.iqw__igp-inline{margin-inline:0}}\n@media(max-width:749px){.iqw__blog{padding-bottom:24px}}\n</style>\n\n<section class=\"iqw color-scheme-2\">\n  <div class=\"iqw__head\">\n    <p class=\"iqw__eyebrow\">{% if en %}IQ Knowledge{% else %}IQ Wissen{% endif %}</p>\n    <h2 class=\"iqw__title\">{% if en %}Knowledge from world-class experience{% else %}Wissen aus Weltklasse-Erfahrung{% endif %}</h2>\n  </div>\n\n  <div class=\"iqw__grid\">\n\n    {%- comment -%} BLOG {%- endcomment -%}\n    <div class=\"iqw__blog\"><a class=\"iqw__feat\" href=\"{% if en %}/en/blogs/news{% else %}/blogs/news{% endif %}\">\n      <div class=\"iqw__media\">\n        <img src=\"{{ blog_foto | file_url }}&width=1000\" srcset=\"{{ blog_foto | file_url }}&width=400 400w, {{ blog_foto | file_url }}&width=600 600w, {{ blog_foto | file_url }}&width=750 750w, {{ blog_foto | file_url }}&width=800 800w, {{ blog_foto | file_url }}&width=1000 1000w, {{ blog_foto | file_url }}&width=1280 1280w, {{ blog_foto | file_url }}&width=1400 1400w\" sizes=\"(min-width:1360px) 633px, (min-width:990px) calc((100vw - 94px) / 2), (min-width:750px) calc((100vw - 74px) / 2), 100vw\" width=\"1400\" height=\"933\" loading=\"lazy\"\n             alt=\"{{ 'iq_translation.home.knowledge_training_alt' | t | escape }}\">\n      </div>\n      <div class=\"iqw__cat\">Blog</div>\n      <div class=\"iqw__h\">{% if en %}Knowledge for life with your dog{% else %}Wissen für Dein Leben mit Hund{% endif %}</div>\n      <p class=\"iqw__t\">{% if en %}Knowledge, experience and practical tips for life with your dog.{% else %}Wissen, Erfahrungen und praktische Tipps rund um Deinen Hund.{% endif %}</p>\n      <span class=\"iqw__link\">{% if en %}To the blog &rarr;{% else %}Zum Blog &rarr;{% endif %}</span>\n    </a><a class=\"iqw__igp-inline\" href=\"{% if en %}/en/pages/igp-hundesport{% else %}/pages/igp-hundesport{% endif %}\">{% if en %}New to dog sport? What is IGP?{% else %}Neu im Hundesport? Was ist IGP?{% endif %} →</a></div>\n\n    {%- comment -%} BÜCHER {%- endcomment -%}\n    <a class=\"iqw__feat\" href=\"{% if en %}/en/collections/bucher-deutsch{% else %}/collections/bucher-deutsch{% endif %}\">\n      <div class=\"iqw__media\">\n        <img src=\"{{ buch_foto | file_url }}&width=1000\" srcset=\"{{ buch_foto | file_url }}&width=400 400w, {{ buch_foto | file_url }}&width=600 600w, {{ buch_foto | file_url }}&width=750 750w, {{ buch_foto | file_url }}&width=800 800w, {{ buch_foto | file_url }}&width=1000 1000w, {{ buch_foto | file_url }}&width=1280 1280w, {{ buch_foto | file_url }}&width=1400 1400w\" sizes=\"(min-width:1360px) 633px, (min-width:990px) calc((100vw - 94px) / 2), (min-width:750px) calc((100vw - 74px) / 2), 100vw\" width=\"1400\" height=\"933\" loading=\"lazy\"\n             alt=\"{{ 'iq_translation.home.knowledge_book_alt' | t | escape }}\">\n      </div>\n      <div class=\"iqw__cat\">{% if en %}Books{% else %}Bücher{% endif %}</div>\n      <div class=\"iqw__h\">{% if en %}Obedience, protection, BH{% else %}Unterordnung, Schutzdienst, BH{% endif %}</div>\n      <p class=\"iqw__t\">{% if en %}Three books from decades of competition practice.{% else %}Drei Bücher aus jahrzehntelanger Wettkampfpraxis.{% endif %}</p>\n      <span class=\"iqw__link\">{% if en %}Discover books &rarr;{% else %}Bücher entdecken &rarr;{% endif %}</span>\n    </a>\n\n  </div>\n\n  {%- comment -%} WAS IST IGP? – dritter, kompakter Einstieg (bestehende URL) {%- endcomment -%}\n\n</section>",
+        "color_scheme": "scheme-2",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "custom_class": ""
+      }
+    },
+    "multicolumn_biiEM8": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_8PQ7ma": {
+          "type": "column",
+          "settings": {
+            "show_image": true,
+            "image": "shopify://shop_images/jan-boehm.jpg",
+            "image_width": "full",
+            "title": "Jany Böhm",
+            "heading_size": "h4",
+            "text": "<p>FCI-IGP-Weltmeister 2026 · Schutzdiensthelfer</p><p>Mit C'Rapper King Regent an die Weltspitze. Als Hundefuehrer und Schutzdiensthelfer bringt Jan Erfahrung von beiden Seiten des Trainings mit.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit",
+            "dealer_contact": ""
+          }
+        },
+        "column_jkhJ3V": {
+          "type": "column",
+          "settings": {
+            "show_image": true,
+            "image": "shopify://shop_images/kate-morozov-bearbeitet.jpg",
+            "image_width": "full",
+            "title": "Kate Morozova",
+            "heading_size": "h4",
+            "text": "<p>IGP-Sportlerin · Platz 2 CACIT Dobříš 2026</p><p>Mit Grand Prix iz Gratsiano erreichte Kate 2026 Platz zwei beim CACIT Dobříš und Platz fuenf in der Gesamtwertung der CACIT Golden League.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit",
+            "dealer_contact": ""
+          }
+        },
+        "column_CQHz6e": {
+          "type": "column",
+          "settings": {
+            "show_image": true,
+            "image": "shopify://shop_images/marko-koskensalo.jpg",
+            "image_width": "full",
+            "title": "Marko Koskensalo",
+            "heading_size": "h4",
+            "text": "<p>Trainer · Schutzdiensthelfer (USA / Finnland)</p><p>Podestplaetze bei FCI, WUSV und FMBB: Marko verbindet internationale Wettkampferfahrung mit seiner Arbeit als Trainer und Schutzdiensthelfer.</p>",
+            "text_size": "text-base",
+            "button_label": "",
+            "button_style": "btn--underline",
+            "button_link": "",
+            "mobile_layout": "inherit",
+            "dealer_contact": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_8PQ7ma",
+        "column_jkhJ3V",
+        "column_CQHz6e"
+      ],
+      "disabled": true,
+      "name": "IQ Athletes",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "heading": "IQ <strong>Athletes</strong>",
+        "heading_size": "h1",
+        "heading_highlight_style": "none",
+        "subheading": "",
+        "description": "<p>Im Training. Im Wettkampf. Mit IQ.</p><p>Hundefuehrer, Schutzdiensthelfer und Sportler - viele Menschen tragen IQ auf ihren Hundeplatz. Hier stellen wir Dir drei aus unserer Community naeher vor.</p>",
+        "text_size": "text-base",
+        "column_alignment": "left",
+        "columns_desktop": 3,
+        "column_gap": "medium",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "show_section_divider": false,
+        "divider_width": "fixed",
+        "custom_class": "iq-athletes"
+      }
+    },
+    "iq_home_coat_video": {
+      "type": "iq-coat-video",
+      "name": "Video Zip-off-Wintermantel",
+      "settings": {
+        "video": "shopify://files/videos/iq-zip-off-wintermantel-damen-action-tino-hildebrand-web-1080x1350-20261221.mp4",
+        "poster": "shopify://shop_images/iq-zip-off-wintermantel-damen-video-startbild-1080x1350-20261221.jpg",
+        "autoplay": true,
+        "product": "iq-zipp-off-wintermantel-damen",
+        "heading_de": "Zip ab.",
+        "accent_de": "Vollgas.",
+        "body_de": "<p>Außen hart im Nehmen. Innen richtig kuschelig. Lang, solange Du wartest. Kurz, sobald Dein Hund Gas gibt.</p>",
+        "point_1_de": "Kratzfester Next-Level-Stoff, verstärkt, wo es zerrt",
+        "point_2_de": "Dick gefüttert, weiches Fleece an Kragen und Händen",
+        "point_3_de": "Gemacht für roughe Tage mit Hund",
+        "button_de": "Zum Zip-off-Wintermantel",
+        "video_alt_de": "Hundeführerin zippt das Unterteil des langen IQ Zip-off-Wintermantels ab, am Ende Schutzdienst mit Malinois",
+        "heading_en": "Zip off.",
+        "accent_en": "Full throttle.",
+        "body_en": "<p>Tough on the outside. Properly cosy on the inside. Long while you wait. Short as soon as your dog hits the gas.</p>",
+        "point_1_en": "Scratch-resistant next-level fabric, reinforced where it takes the strain",
+        "point_2_en": "Thick insulation, soft fleece at the collar and hands",
+        "point_3_en": "Made for rough days with your dog",
+        "button_en": "See the Zip-Off Winter Coat",
+        "video_alt_en": "Handler zips off the lower part of the long IQ Zip-Off Winter Coat, ending in bite work with a Malinois"
+      }
+    }
+  },
+  "order": [
+    "slideshow_MjtkGQ",
+    "custom_liquid_wgBwNj",
+    "iq_home_categories",
+    "iq_all_products_link",
+    "iq_home_coat",
+    "iq_home_coat_video",
+    "iq_home_gifts",
+    "iq_home_magdock_video",
+    "iq_home_new",
+    "iq_new_drops_hxqdeK",
+    "iq_home_athletes",
+    "iq_home_knowledge",
+    "iq_home_reviews",
+    "iq_home_newsletter",
+    "1778687204c092d06f",
+    "custom_liquid_XLrBYx",
+    "image_with_text_overlay_RULFcB",
+    "iq_home_snacks",
+    "featured_blog_6f7FyW",
+    "iq_home_founders",
+    "custom_liquid_9xdJJe",
+    "custom_liquid_9jBVn8",
+    "iq_home_nav",
+    "custom_liquid_zNkD6Y",
+    "multicolumn_biiEM8"
+  ]
+}

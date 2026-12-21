@@ -11,3 +11,9 @@
 .iq-product-film__link{display:inline-flex;align-items:center;gap:16px;margin-top:22px;padding:12px 22px;border-radius:999px;background:#171717;color:#FFFFFF;font:700 16px/1.4 Archivo,sans-serif;text-decoration:none;min-height:46px}
 .iq-product-film--red .iq-product-film__link{background:#A51D1B;color:#FFFFFF}
 @media(min-width:750px){.iq-product-film{padding:32px}.iq-product-film__inner{grid-template-columns:minmax(240px,40%) minmax(0,1fr);gap:clamp(32px,5vw,80px)}.iq-product-film__media{height:440px}.iq-product-film__body{font-size:18px}}
+/* Mantel-Video in Hundesport Jacken Damen, nur dieser Block */
+.iq-product-film[aria-labelledby="FilmHeading-iq_zip_off_coat_video"] .iq-product-film__media{width:100%;max-width:440px;height:auto;aspect-ratio:4/5}
+@media(min-width:750px){.iq-product-film[aria-labelledby="FilmHeading-iq_zip_off_coat_video"] .iq-product-film__media{max-width:416px}}
+/* Banner Trainingsjacke in derselben Collection: flacher am Desktop */
+@media(min-width:750px){[data-inline-block="iq_damen_training"] .iq-collection-feature--split img{aspect-ratio:2370/880;min-height:350px;object-fit:cover;object-position:left center}}
+.iq-product-film[aria-labelledby="FilmHeading-iq_zip_off_coat_video"] h2{font-size:clamp(32px,3.8vw,52px);line-height:1.05}

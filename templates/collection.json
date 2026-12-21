@@ -788,11 +788,11 @@
           "name": "Banner Trainingsjacke 2.0 Damen",
           "settings": {
             "only_collection": "hundesport-jacken-damen",
-            "position": 4,
-            "position_mobile": 4,
+            "position": 8,
+            "position_mobile": 8,
             "width": "full",
             "bild_1": "shopify://shop_images/iq-trainingsjacke-funktion-mobil-unten.jpg",
-            "bild_2": "shopify://shop_images/iq-trainingsjacke-funktion-desktop-quer.jpg",
+            "bild_2": "shopify://shop_images/iq-trainingsjacke-2-0-damen-action-wald-banner-desktop-20261221.jpg",
             "text_3": "IQ Trainingsjacke 2.0 mit Balltasche im Einsatz",
             "text_4": "The training jacket 2.0",
             "text_5": "Too wet for your vest?",
@@ -1172,6 +1172,330 @@
             "alt_en": "Kynovital Adult Athletics 28/20, packaging",
             "photo_square": true
           }
+        },
+        "iq_zip_off_coat_video": {
+          "type": "iq_product_film",
+          "name": "Video Zip-off-Wintermantel",
+          "settings": {
+            "after_products": [],
+            "after_product": "iq-zipp-off-wintermantel-damen",
+            "position": 1,
+            "button_color": "red",
+            "only_collection": "hundesport-jacken-damen",
+            "video": "shopify://files/videos/iq-zip-off-wintermantel-damen-action-tino-hildebrand-web-1080x1350-20261221.mp4",
+            "poster": "shopify://shop_images/iq-zip-off-wintermantel-damen-video-startbild-1080x1350-20261221.jpg",
+            "product": "iq-zipp-off-wintermantel-damen",
+            "heading_de": "Zip ab. Vollgas.",
+            "heading_en": "Zip off. Full throttle.",
+            "body_de": "<p>Außen kratzfest, innen richtig kuschelig. Dick gefüttert, mit weichem Fleece am Kragen. Lang, wenn Du wartest. Kurz, wenn Dein Hund Gas gibt.</p>",
+            "body_en": "<p>Scratch-resistant outside, properly cosy inside. Thick insulation, soft fleece in the collar. Long while you wait. Short when your dog picks up speed.</p>",
+            "button_de": "Mantel entdecken",
+            "button_en": "Explore the coat"
+          }
+        },
+        "iq_shelf_damen_1": {
+          "type": "iq_shelf",
+          "settings": {
+            "only_collection": "hundesportbekleidung-damen",
+            "title_de": "Jacken & Mäntel",
+            "title_en": "Jackets & coats",
+            "text_de": "Gegen Regen, gegen Kälte oder leicht fürs Training.",
+            "text_en": "For rain, for cold or light for training.",
+            "products": [
+              "mfj-4-0-damen-wasserdichte-winterjacke-hundesport",
+              "iq-zipp-off-wintermantel-damen",
+              "iq-multifunktionsjacke-3-0-damen",
+              "iq-softshelljacke-3-0-damen-hundesport-wettkampf-alltag",
+              "iq-trainingsjacke-2-0-damen",
+              "iq-allround-jacke-damen",
+              "iq-zip-in-shell-damen",
+              "iq-multifunktionsjacke-k9-pro-damen-schwarz",
+              "mfj-4-0-unisex-wasserdichte-winterjacke-hundesport",
+              "iq-multifunktionsjacke-3-0-unisex"
+            ],
+            "amount": 8,
+            "link_collection": "hundesport-jacken-damen",
+            "link_label_de": "Alle Damenjacken ansehen",
+            "link_label_en": "View all women’s jackets"
+          }
+        },
+        "iq_shelf_damen_2": {
+          "type": "iq_shelf",
+          "settings": {
+            "only_collection": "hundesportbekleidung-damen",
+            "title_de": "Westen & Hosen",
+            "title_en": "Vests & pants",
+            "text_de": "Futter und Spielzeug am Körper, Hände frei.",
+            "text_en": "Treats and toys on you, hands free.",
+            "products": [
+              "iq-hundesportweste-3-0-unisex",
+              "iq-hundesportweste-4-0-unisex",
+              "iq-sommerweste-3-0-unisex",
+              "iq-dogsport-hose-unisex",
+              "iq-k9-hundefuhrerweste-pro-unisex-schwarz",
+              "iq-diensthundefuehrerweste"
+            ],
+            "amount": 4,
+            "link_collection": "hundesport-westen",
+            "link_label_de": "Alle Westen",
+            "link_label_en": "All vests",
+            "link_collection_2": "hundesport-hosen",
+            "link_label_2_de": "Alle Hosen",
+            "link_label_2_en": "All pants"
+          }
+        },
+        "iq_shelf_damen_3": {
+          "type": "iq_shelf",
+          "settings": {
+            "only_collection": "hundesportbekleidung-damen",
+            "title_de": "Hoodies & Shirts",
+            "title_en": "Hoodies & shirts",
+            "text_de": "Für den Platz und für danach.",
+            "text_en": "For the field and for afterwards.",
+            "products": [
+              "iq-trainingshoodie-train-hard-unisex-schwarz",
+              "iq-zip-hoodie-damen-grau",
+              "iq-trainingshoodie-in-dog-we-trust-unisex-schwarz",
+              "iq-trainingsshirt-damen",
+              "iq-trainingshoodie-cross-unisex",
+              "iq-damen-t-shirt-train-hard-fight-easy"
+            ],
+            "amount": 4,
+            "link_collection": "t-shirt-pullover-frauen",
+            "link_label_de": "Alle Hoodies & Shirts ansehen",
+            "link_label_en": "View all hoodies & shirts"
+          }
+        },
+        "iq_shelf_damen_4": {
+          "type": "iq_shelf",
+          "settings": {
+            "only_collection": "hundesportbekleidung-damen",
+            "title_de": "Accessoires",
+            "title_en": "Accessories",
+            "text_de": "Mützen, Taschen und Gürtel für jeden Tag mit Hund.",
+            "text_en": "Beanies, pouches and belts for every day with your dog.",
+            "products": [
+              "iq-thermo-beanie-wintermuetze-hundesport",
+              "iq-futtertasche-magdock",
+              "iq-magnettasche",
+              "iq-multifunktionsgurtel",
+              "iq-modulare-futtertasche",
+              "iq-trainer-cap-black-white",
+              "iq-trainingssocken-logo"
+            ],
+            "amount": 4,
+            "link_collection": "hundesport-zubehoer-damen",
+            "link_label_de": "Alle Accessoires ansehen",
+            "link_label_en": "View all accessories"
+          }
+        },
+        "iq_shelf_herren_1": {
+          "type": "iq_shelf",
+          "settings": {
+            "only_collection": "hundesportbekleidung-herren",
+            "title_de": "Jacken & Mäntel",
+            "title_en": "Jackets & coats",
+            "text_de": "Gegen Regen, gegen Kälte oder leicht fürs Training.",
+            "text_en": "For rain, for cold or light for training.",
+            "products": [
+              "iq-multifunktionsjacke-3-0-unisex",
+              "iq-winter-parka-unisex",
+              "mfj-4-0-unisex-wasserdichte-winterjacke-hundesport",
+              "iq-softshelljacke-2-0-unisex",
+              "iq-trainingsjacke-2-0-unisex",
+              "iq-softshelljacke-3-0-unisex",
+              "iq-allround-jacke-unisex",
+              "iq-zip-in-shell-unisex",
+              "iq-multifunktionsjacke-k9-pro-unisex-schwarz"
+            ],
+            "amount": 8,
+            "link_collection": "hundesport-jacken-herren",
+            "link_label_de": "Alle Herrenjacken ansehen",
+            "link_label_en": "View all men’s jackets"
+          }
+        },
+        "iq_shelf_herren_2": {
+          "type": "iq_shelf",
+          "settings": {
+            "only_collection": "hundesportbekleidung-herren",
+            "title_de": "Westen & Hosen",
+            "title_en": "Vests & pants",
+            "text_de": "Futter und Spielzeug am Körper, Hände frei.",
+            "text_en": "Treats and toys on you, hands free.",
+            "products": [
+              "iq-hundesportweste-3-0-unisex",
+              "iq-hundesportweste-4-0-unisex",
+              "iq-sommerweste-3-0-unisex",
+              "iq-dogsport-hose-unisex",
+              "iq-k9-hundefuhrerweste-pro-unisex-schwarz",
+              "iq-diensthundefuehrerweste"
+            ],
+            "amount": 4,
+            "link_collection": "hundesport-westen",
+            "link_label_de": "Alle Westen",
+            "link_label_en": "All vests",
+            "link_collection_2": "hundesport-hosen",
+            "link_label_2_de": "Alle Hosen",
+            "link_label_2_en": "All pants"
+          }
+        },
+        "iq_shelf_herren_3": {
+          "type": "iq_shelf",
+          "settings": {
+            "only_collection": "hundesportbekleidung-herren",
+            "title_de": "Hoodies & Shirts",
+            "title_en": "Hoodies & shirts",
+            "text_de": "Für den Platz und für danach.",
+            "text_en": "For the field and for afterwards.",
+            "products": [
+              "iq-trainingshoodie-train-hard-unisex-schwarz",
+              "iq-trainingshoodie-in-dog-we-trust-unisex-schwarz",
+              "iq-trainingshoodie-cross-unisex",
+              "iq-trainingsshirt-unisex",
+              "iq-trainingshoodie-train-hard-unisex-olive",
+              "iq-unisex-t-shirt-train-hard-fight-easy"
+            ],
+            "amount": 4,
+            "link_collection": "hundesport-hoodies-herren",
+            "link_label_de": "Alle Hoodies & Shirts ansehen",
+            "link_label_en": "View all hoodies & shirts"
+          }
+        },
+        "iq_shelf_herren_4": {
+          "type": "iq_shelf",
+          "settings": {
+            "only_collection": "hundesportbekleidung-herren",
+            "title_de": "Accessoires",
+            "title_en": "Accessories",
+            "text_de": "Mützen, Taschen und Gürtel für jeden Tag mit Hund.",
+            "text_en": "Beanies, pouches and belts for every day with your dog.",
+            "products": [
+              "iq-thermo-beanie-wintermuetze-hundesport",
+              "iq-futtertasche-magdock",
+              "iq-magnettasche",
+              "iq-multifunktionsgurtel",
+              "iq-modulare-futtertasche",
+              "iq-trainer-cap-black-white",
+              "iq-trainingssocken-logo"
+            ],
+            "amount": 4,
+            "link_collection": "hundesport-zubehoer-damen",
+            "link_label_de": "Alle Accessoires ansehen",
+            "link_label_en": "View all accessories"
+          }
+        },
+        "iq_shelf_all_1": {
+          "type": "iq_shelf",
+          "settings": {
+            "only_collection": "all",
+            "title_de": "Bekleidung",
+            "title_en": "Clothing",
+            "text_de": "Jacken, Westen, Hosen und Hoodies für Hundesport.",
+            "text_en": "Jackets, vests, pants and hoodies for dog sport.",
+            "products": [
+              "mfj-4-0-damen-wasserdichte-winterjacke-hundesport",
+              "iq-multifunktionsjacke-3-0-unisex",
+              "iq-zipp-off-wintermantel-damen",
+              "iq-winter-parka-unisex",
+              "iq-hundesportweste-3-0-unisex",
+              "iq-hundesportweste-4-0-unisex",
+              "iq-dogsport-hose-unisex",
+              "iq-trainingshoodie-train-hard-unisex-schwarz",
+              "iq-zip-hoodie-damen-grau"
+            ],
+            "amount": 8,
+            "link_collection": "hundesportbekleidung",
+            "link_label_de": "Alle Bekleidung ansehen",
+            "link_label_en": "View all clothing"
+          }
+        },
+        "iq_shelf_all_2": {
+          "type": "iq_shelf",
+          "settings": {
+            "only_collection": "all",
+            "title_de": "Training",
+            "title_en": "Training",
+            "text_de": "Für Fußarbeit, Fährte und Schutzdienst.",
+            "text_en": "For heelwork, tracking and protection work.",
+            "products": [
+              "iq-futtertasche-magdock",
+              "iq-magnettasche",
+              "wurfversteck",
+              "iq-positionsstab",
+              "iq-premium-ringclicker",
+              "iq-magnetizer"
+            ],
+            "amount": 4,
+            "link_collection": "hundesport-trainingszubehoer",
+            "link_label_de": "Alles fürs Training ansehen",
+            "link_label_en": "View all training equipment"
+          }
+        },
+        "iq_shelf_all_3": {
+          "type": "iq_shelf",
+          "settings": {
+            "only_collection": "all",
+            "title_de": "Spielzeug",
+            "title_en": "Toys",
+            "text_de": "Belohnung, für die Dein Hund arbeitet.",
+            "text_en": "Rewards your dog will work for.",
+            "products": [
+              "iq-unbreakaball",
+              "softball-neopren-apport",
+              "top-matic-fun-ball",
+              "top-matic-maxi-power-clip",
+              "top-matic-beissrolle-20x16cm-2-hs"
+            ],
+            "amount": 4,
+            "link_collection": "hundesport-spielzeug",
+            "link_label_de": "Alles Spielzeug ansehen",
+            "link_label_en": "View all toys"
+          }
+        },
+        "iq_shelf_all_4": {
+          "type": "iq_shelf",
+          "settings": {
+            "only_collection": "all",
+            "title_de": "Futter & Snacks",
+            "title_en": "Food & treats",
+            "text_de": "Für den Napf und für die Futtertasche.",
+            "text_en": "For the bowl and for the treat pouch.",
+            "products": [
+              "kynovital-adult-athletics-28-20",
+              "iq-pure-bites-rinderlunge-trainingshappen-mini",
+              "iq-sticks-ente",
+              "farrado-sportcrock-performance-trockenfutter",
+              "kynovital-adult-xxl-athletics-28-20"
+            ],
+            "amount": 4,
+            "link_collection": "trainingsfutter-supplemente",
+            "link_label_de": "Alle Futter & Snacks ansehen",
+            "link_label_en": "View all food & treats"
+          }
+        },
+        "iq_shelf_all_5": {
+          "type": "iq_shelf",
+          "settings": {
+            "only_collection": "all",
+            "title_de": "Bücher & Geschenke",
+            "title_en": "Books & gifts",
+            "text_de": "Wissen für den Platz und kleine Geschenke für Hundesportler.",
+            "text_en": "Knowledge for the field and small gifts for dog sport people.",
+            "products": [
+              "buch-gemeinsam-erfolgreich-zur-meisterhaften-unterordnung-deutsche-version",
+              "buch-gemeinsam-erfolgreich-zum-meisterhaften-schutzdienst-deutsch",
+              "iq-geschenkgutschein",
+              "iq-gebrauchshunde-schlusselanhanger-miniatur",
+              "iq-mini-hantel-schluesselanhaenger"
+            ],
+            "amount": 4,
+            "link_collection": "bucher-deutsch",
+            "link_label_de": "Alle Bücher",
+            "link_label_en": "All books",
+            "link_collection_2": "gutschein-fun-stuff",
+            "link_label_2_de": "Alle Geschenke",
+            "link_label_2_en": "All gifts"
+          }
         }
       },
       "block_order": [
@@ -1197,7 +1521,21 @@
         "iq_heading_12",
         "iq_thermo_beanie_video",
         "iqFoodFarrado29",
-        "iqFoodKynovital29"
+        "iqFoodKynovital29",
+        "iq_zip_off_coat_video",
+        "iq_shelf_damen_1",
+        "iq_shelf_damen_2",
+        "iq_shelf_damen_3",
+        "iq_shelf_damen_4",
+        "iq_shelf_herren_1",
+        "iq_shelf_herren_2",
+        "iq_shelf_herren_3",
+        "iq_shelf_herren_4",
+        "iq_shelf_all_1",
+        "iq_shelf_all_2",
+        "iq_shelf_all_3",
+        "iq_shelf_all_4",
+        "iq_shelf_all_5"
       ],
       "custom_css": [
         ".iq-product-feature[aria-labelledby=\"IQFeature-iq_food_reward\"] .iq-product-feature__copy {max-width: none; margin-inline: 0; padding-inline: 0;}"
