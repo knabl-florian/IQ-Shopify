@@ -9,6 +9,9 @@
   assign show_all_button_on_top = section.settings.show_all_button_on_top
   assign button_style = section.settings.button_style
   assign button_label = section.settings.button_label
+  if request.locale.iso_code == 'en' and section.id contains 'featured_collection_nVRR7j' and button_label == 'ALLE ANZEIGEN'
+    assign button_label = 'View all'
+  endif
   assign button_link = collection.url
 
   assign description = section.settings.description

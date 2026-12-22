@@ -27,10 +27,8 @@
 -%}
 {%- liquid
   assign iq_video_gift = false
-  if request.page_type == 'index' and section.blocks.size == 1 and first_block.type == 'slide' and first_block.settings.background_mobile.src contains 'iq-gutscheine-weihnachtskugel-mobil-1600x900-v1'
-    if first_block.settings.button_link contains 'geschenkgutschein' or first_block.settings.button_link contains 'iq-dogsport-gift-card'
-      assign iq_video_gift = true
-    endif
+  if request.page_type == 'index' and section.settings.iq_gift and section.blocks.size == 1 and first_block.type == 'slide'
+    assign iq_video_gift = true
   endif
 -%}
 {%- if iq_video_gift -%}
@@ -329,6 +327,31 @@
   },
   "max_blocks": 6,
   "settings": [
+    {"type":"header","content":"Gutschein mit Videogruß"},
+    {"type":"checkbox","id":"iq_gift","label":"Videogruß bei einer Bildfolie","default":false,"info":"Leere Bild- und Videofelder verwenden das bisherige Motiv und Video. Link und Kaufbutton stehen in der Bildfolie."},
+    {"type":"image_picker","id":"gift_image","label":"Gutscheinbild Desktop","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"image_picker","id":"gift_mobile","label":"Gutscheinbild mobil","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"image_picker","id":"gift_thumb","label":"Vorschaubild am Videobutton","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"video","id":"gift_video_de","label":"Videogruß DE","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"video","id":"gift_video_en","label":"Videogruß EN","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"color","id":"iq_text","label":"Text","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"color","id":"iq_title","label":"Überschriften","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"color","id":"iq_accent","label":"Akzente","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"color","id":"iq_bg","label":"Hintergrund","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"textarea","id":"gift_label_de","label":"Dachzeile DE","default":"IQ Gutschein mit Videogruß","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"textarea","id":"gift_label_en","label":"Dachzeile EN","default":"IQ gift card with a video message","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"textarea","id":"gift_title_de","label":"Überschrift DE","default":"Ein Geschenk\nvon Euch beiden.","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"textarea","id":"gift_title_en","label":"Überschrift EN","default":"A gift from\nboth of you.","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"textarea","id":"gift_body_de","label":"Beschreibung DE","default":"Nimm mit Deinem Hund einen Weihnachtsgruß auf. Wir verschicken den Gutschein mit Eurem Video per E-Mail – auf Wunsch direkt an Heiligabend.","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"textarea","id":"gift_body_en","label":"Beschreibung EN","default":"Record a Christmas message with your dog. We’ll email the gift card with your video on the day you choose, even on Christmas Eve.","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"text","id":"gift_alt_de","label":"Bildbeschreibung DE","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"text","id":"gift_alt_en","label":"Bildbeschreibung EN","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"text","id":"gift_watch_de","label":"Text am Video DE","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"text","id":"gift_watch_en","label":"Text am Video EN","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"textarea","id":"m_gift_title_de","label":"Überschrift mobil DE","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"textarea","id":"m_gift_title_en","label":"Überschrift mobil EN","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"textarea","id":"m_gift_body_de","label":"Beschreibung mobil DE","visible_if":"{{ section.settings.iq_gift }}"},
+    {"type":"textarea","id":"m_gift_body_en","label":"Beschreibung mobil EN","visible_if":"{{ section.settings.iq_gift }}"},
     {
       "type": "paragraph",
       "content": "[Read How-to](https://foxecom.link/eH1aFSF)"

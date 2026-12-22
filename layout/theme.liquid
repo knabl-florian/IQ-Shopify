@@ -345,11 +345,13 @@ document.addEventListener('click', function (e) {
           }
 
           function translateBundleHeader(lang) {
-            {%- assign iq_herren_product = product.collections | where: 'id', 566472016136 | first -%}
-            {%- if request.locale.iso_code == 'en' and iq_herren_product != blank %}
+            {%- if request.locale.iso_code == 'en' %}
             document.querySelectorAll('.xb_checkbox_upsell_discount_message').forEach(function (message) {
-              if (message.textContent.trim() === 'Der Rabatt wird beim Checkout angewendet.') {
+              var original = message.textContent.trim();
+              if (original === 'Der Rabatt wird beim Checkout angewendet.') {
                 message.textContent = {{ 'iq_translation.options.bundle_discount' | t | json }};
+              } else if (original === 'Der Rabatt wird im Warenkorb abgezogen.') {
+                message.textContent = 'The discount is applied in the cart.';
               }
             });
             {%- endif %}

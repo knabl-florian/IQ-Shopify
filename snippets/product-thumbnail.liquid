@@ -117,6 +117,12 @@
       {%- else -%}
         {%- liquid
           assign iq_image_element = 'image-lazy'
+          assign iq_image_alt = media.preview_image.alt
+          if request.locale.iso_code == 'en' and iq_image_alt != blank
+            capture iq_image_alt
+              render 'iq-en-media-label', label: media.preview_image.alt
+            endcapture
+          endif
           if position == 0
             assign iq_image_element = nil
           endif
@@ -130,6 +136,7 @@
             media.preview_image
             | image_url: width: 1946
             | image_tag:
+              alt: iq_image_alt,
               is: iq_image_element,
               loading: loading,
               fetchpriority: fetchpriority,

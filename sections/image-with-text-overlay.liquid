@@ -1,4 +1,8 @@
 {%- liquid
+  assign iq_overlay_alt = section.settings.image.alt
+  if request.locale.iso_code == 'en' and iq_overlay_alt == 'K9 Diensthundeführer im Einsatz'
+    assign iq_overlay_alt = 'K9 handler on duty'
+  endif
   assign desktop_height = section.settings.desktop_height
   assign mobile_height = section.settings.mobile_height
 -%}
@@ -51,6 +55,7 @@
                 section.settings.image
                 | image_url: width: section.settings.image.width
                 | image_tag:
+                  alt: iq_overlay_alt,
                   loading: 'lazy',
                   sizes: sizes,
                   widths: '300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200',

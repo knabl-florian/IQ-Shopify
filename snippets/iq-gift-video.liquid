@@ -8,21 +8,49 @@
   if request.locale.iso_code == 'en'
     assign en = true
   endif
-  assign photo = slide.settings.background_mobile
-  assign portrait = images['iq-videogruss-standbild.jpg']
+  assign photo = hero.settings.gift_image | default: slide.settings.background_mobile | default: slide.settings.background
+  assign portrait = hero.settings.gift_thumb | default: images['iq-videogruss-jennifer-hartung-standbild-560x560-20261221.jpg']
   assign alt = 'IQ Gutschein und Weihnachtskugel'
-  assign clip = 'https://cdn.shopify.com/videos/c/o/v/a3338e5bd41c41d0b7ed18fd4250638f.mp4'
+  assign clip = 'https://cdn.shopify.com/videos/c/o/v/db0ffb9afe5442e1a36afe06b4f08ebc.mp4'
   assign label = 'Videogruß ansehen'
   assign rating = hero.settings.trust_reviews
   assign followers = hero.settings.trust_followers
   if en
     assign alt = 'IQ gift card and Christmas bauble'
-    assign clip = 'https://cdn.shopify.com/videos/c/o/v/a4e87fbb57b04a8b915617a106b7022d.mp4'
+    assign clip = 'https://cdn.shopify.com/videos/c/o/v/649981deaa3348dbb3098d03a86d151e.mp4'
     assign label = 'Watch video message'
     assign rating = hero.settings.trust_reviews_en
     assign followers = hero.settings.trust_followers_en
   endif
+  assign locale_suffix = '_de'
+  if en
+    assign locale_suffix = '_en'
+  endif
+  assign gift_label_key = 'gift_label' | append: locale_suffix
+  assign gift_title_key = 'gift_title' | append: locale_suffix
+  assign gift_body_key = 'gift_body' | append: locale_suffix
+  assign gift_video_key = 'gift_video' | append: locale_suffix
+  assign gift_alt_key = 'gift_alt' | append: locale_suffix
+  assign gift_watch_key = 'gift_watch' | append: locale_suffix
+  assign alt = hero.settings[gift_alt_key] | default: alt
+  assign label = hero.settings[gift_watch_key] | default: label
+  assign selected_video = hero.settings[gift_video_key]
+  assign seconds = 29
+  if selected_video != blank
+    assign source = selected_video.sources | where: 'mime_type', 'video/mp4' | sort: 'width' | last
+    if source.url != blank
+      assign clip = source.url
+      assign seconds = selected_video.duration | divided_by: 1000.0 | round
+    endif
+  endif
 -%}
+<style>
+#IQGift-{{ hero.id }} .iqhc-short{display:none}@media(max-width:850px){#IQGift-{{ hero.id }} .iqhc-long{display:none}#IQGift-{{ hero.id }} .iqhc-short{display:contents}}
+{% if hero.settings.iq_text != blank %}#IQGift-{{ hero.id }} .gv-summary,#IQGift-{{ hero.id }} .gv-trust{color:{{ hero.settings.iq_text }}}{% endif %}
+{% if hero.settings.iq_title != blank %}#IQGift-{{ hero.id }} .gv-title{color:{{ hero.settings.iq_title }}}{% endif %}
+{% if hero.settings.iq_accent != blank %}#IQGift-{{ hero.id }} .gv-label{color:{{ hero.settings.iq_accent }}}{% endif %}
+{% if hero.settings.iq_bg != blank %}#IQGift-{{ hero.id }}{background-color:{{ hero.settings.iq_bg }}}{% endif %}
+</style>
 <style>
 .gv-headroom{display:block!important;height:max(88px,var(--header-height,88px));background:#171717}
 @media(max-width:1023px){.gv-headroom{height:max(64px,var(--header-height,64px))}}
@@ -71,28 +99,30 @@
 <div class="gv-headroom" aria-hidden="true">&#8203;</div>
 <div id="IQGift-{{ hero.id }}" class="iq-gv" {{ slide.shopify_attributes }}>
   <div class="gv-img">
+    {% if hero.settings.gift_mobile != blank %}<picture><source media="(max-width:850px)" srcset="{{ hero.settings.gift_mobile | image_url: width: 750 }} 750w, {{ hero.settings.gift_mobile | image_url: width: 1600 }} 1600w" sizes="100vw">{% endif %}
     {{ photo | image_url: width: 1600 | image_tag: alt: alt, widths: '375, 480, 640, 750, 850, 960, 1200, 1440, 1600', sizes: '(max-width: 850px) 100vw, (max-width: 1700px) 52vw, 884px', loading: 'eager', fetchpriority: 'high' }}
+    {% if hero.settings.gift_mobile != blank %}</picture>{% endif %}
   </div>
   <div class="gv-copy">
-    <div class="gv-label">{% if en %}IQ gift card with a video message{% else %}IQ Gutschein mit Videogruß{% endif %}</div>
-    <h1 class="gv-title">{% if en %}A gift from<br>both of you.{% else %}Ein Geschenk<br>von Euch beiden.{% endif %}</h1>
-    <p class="gv-summary">{% if en %}Record a Christmas message with your dog. We’ll email the gift card with your video on the day you choose, even on Christmas Eve.{% else %}Nimm mit Deinem Hund einen Weihnachtsgruß auf. Wir verschicken den Gutschein mit Eurem Video per E-Mail – auf Wunsch direkt an Heiligabend.{% endif %}</p>
+    <div class="gv-label">{% render 'iq-home-copy', data: hero.settings, field: gift_label_key %}</div>
+    <h1 class="gv-title">{% render 'iq-home-copy', data: hero.settings, field: gift_title_key, lines: true %}</h1>
+    <p class="gv-summary">{% render 'iq-home-copy', data: hero.settings, field: gift_body_key %}</p>
     <div class="gv-actions">
       <a class="gv-buy" href="{{ slide.settings.button_link | escape }}">{{ slide.settings.button_label | escape }}</a>
-      <a class="gv-watch" href="{{ clip }}" aria-haspopup="dialog">
+      <a class="gv-watch" href="{{ clip | escape }}" aria-haspopup="dialog">
         <span class="gv-teaser" aria-hidden="true">
           {{ portrait | image_url: width: 180 | image_tag: alt: '', loading: 'eager', fetchpriority: 'low' }}
           <span class="gv-disc"></span>
         </span>
-        <span>{{ label }}<small>{% if en %}11 sec · Sound on{% else %}11 Sek. · Mit Ton{% endif %}</small></span>
+        <span>{{ label | escape }}<small>{% if en %}{{ seconds }} sec · Sound on{% else %}{{ seconds }} Sek. · Mit Ton{% endif %}</small></span>
       </a>
     </div>
     {% if hero.settings.show_trust %}
       <div class="gv-trust"><span><span class="gv-stars" aria-hidden="true">★★★★★</span> {{ rating | escape }}</span><span class="gv-followers">{{ followers | escape }}</span></div>
     {% endif %}
   </div>
-  <dialog class="gv-modal" aria-label="{{ label }}">
-    <video controls playsinline preload="none" aria-label="{{ label }}"></video>
+  <dialog class="gv-modal" aria-label="{{ label | escape }}">
+    <video controls playsinline preload="none" aria-label="{{ label | escape }}"></video>
     <button class="gv-close" type="button" aria-label="{% if en %}Close{% else %}Schließen{% endif %}">×</button>
   </dialog>
   <script>

@@ -30,6 +30,13 @@
           assign tag_content = tag | split: '__' | last
           assign type = tag_content | split: '_' | first
           assign tag_name = tag_content | split: '_' | last
+          if request.locale.iso_code == 'en'
+            if tag_name == 'auch als E-Book'
+              assign tag_name = 'Also available as an e-book'
+            elsif type == 'new' and tag_name == 'NEU'
+              assign tag_name = 'NEW'
+            endif
+          endif
         -%}
         <span class="f-badge f-badge--{{ type }}">
           {{- tag_name -}}

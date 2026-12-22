@@ -1,5 +1,10 @@
 {%- liquid
   assign desktop = section.settings.desktop_image
+  assign desktop_sizes = '100vw'
+  if collection.handle == 'hundesport-jacken-damen' and section.id contains '__iq_damen_hero' and desktop.aspect_ratio < 1
+    assign womens_portrait = true
+    assign desktop_sizes = '(min-width: 1762px) 740px, 42vw'
+  endif
   assign mobile = section.settings.mobile_image | default: desktop
   assign title = section.settings.title_de | default: collection.title
   assign accent = section.settings.accent_de
@@ -23,6 +28,11 @@
 {%- if section.settings.only_collection.handle == collection.handle or section.settings.only_collection == blank and section.settings.require_collection != true -%}
 {%- if desktop != blank -%}
 <style>
+{% if womens_portrait %}
+@media(min-width:750px){
+  #shopify-section-{{ section.id }} .iqcb{background:url("{{ desktop | image_url: width: 800 }}") left 21% / 250% 325% no-repeat}
+}
+{% endif %}
 #shopify-section-{{ section.id }}{content-visibility:visible;min-height:min(31.25vw,550px)}
 .iqcb{position:relative;width:100%;aspect-ratio:16/5;max-height:550px;overflow:hidden}
 .iqcb .iqcb__picture{display:block;position:absolute;inset:0;margin:0}
@@ -33,7 +43,7 @@
 <div class="iqcb" data-iq-collection-hero data-desktop-uncropped="{{ section.settings.desktop_uncropped }}" data-mobile-crop="{{ section.settings.mobile_crop_4_3 }}" data-mobile-layout="{{ section.settings.mobile_layout | default: 'below' }}" data-accent="{{ section.settings.accent_style | default: 'brand' }}" data-tone="{{ section.settings.text_tone }}" data-position="{{ section.settings.desktop_position }}" data-mobile-position="{{ section.settings.mobile_position }}" data-mobile-tone="{{ section.settings.mobile_tone }}" data-mobile-align="{{ section.settings.mobile_alignment }}" style="--iqcb-mobile-ratio:{% if section.settings.mobile_crop_4_3 %}1.333333{% else %}{{ mobile.aspect_ratio | default: 1.333333 }}{% endif %};--iqcb-mobile-x:{{ section.settings.mobile_focus_x | default: 50 }}%;--iqcb-focus:{{ section.settings.focus_y }}%;--iqcb-shade:{{ section.settings.overlay_desktop | default: 0 | divided_by: 100.0 }};--iqcb-shade-mobile:{{ section.settings.overlay_mobile | default: 0 | divided_by: 100.0 }};">
   <picture class="iqcb__picture">
     <source media="(max-width:749px)" srcset="{{ mobile | image_url: width: 400 }} 400w, {{ mobile | image_url: width: 600 }} 600w, {{ mobile | image_url: width: 750 }} 750w, {{ mobile | image_url: width: 800 }} 800w, {{ mobile | image_url: width: 1000 }} 1000w, {{ mobile | image_url: width: 1200 }} 1200w{% if section.settings.mobile_crop_4_3 %}, {{ mobile | image_url: width: 1920 }} 1920w{% endif %}" sizes="{% if section.settings.mobile_crop_4_3 %}240vw{% else %}100vw{% endif %}" width="{{ mobile.width }}" height="{{ mobile.height }}">
-    {{ desktop | image_url: width: 2560 | image_tag: widths: '800,1200,1600,1920,2560', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: image_alt, class: 'iqcb__image' }}
+    {{ desktop | image_url: width: 2560 | image_tag: widths: '800,1200,1600,1920,2560', sizes: desktop_sizes, loading: 'eager', fetchpriority: 'high', alt: image_alt, class: 'iqcb__image' }}
   </picture>
   <div class="iqcb__copy">
     {% if label != blank %}<p class="iqcb__label{% unless section.settings.show_mobile_label %} iqcb__label--desktop{% endunless %}">{{ label | escape }}</p>{% endif %}

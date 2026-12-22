@@ -802,6 +802,10 @@
             {%- if iq_show_shelves -%}
               {% render 'iq-shelves', section: section %}
             {%- else -%}
+            {%- if iq_collection_key == 'hundesport-jacken-damen' -%}
+              {%- comment -%}Apply the existing gap filling before the first paint of the row above the coat video.{%- endcomment -%}
+              <style>#ProductsList { grid-auto-flow: dense; }</style>
+            {%- endif -%}
             <grid-list
               id="ProductsList"
               {% if section.settings.use_section_column_settings %}style="--iq-grid-columns-desktop:{{ columns_desktop }};--iq-grid-columns-tablet:{{ columns_tablet }};--iq-grid-columns-mobile:{{ columns_mobile }};"{% endif %}

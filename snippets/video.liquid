@@ -18,6 +18,11 @@
 
   assign video_id = video.id | default: video_url_id
   assign video_alt = video.alt | default: description
+  if request.locale.iso_code == 'en' and video_alt != blank
+    capture video_alt
+      render 'iq-en-media-label', label: video_alt
+    endcapture
+  endif
   assign alt = 'accessibility.load_video' | t: description: video_alt | escape
   if cover_image != blank
     assign preview_image = cover_image
@@ -61,6 +66,7 @@
           ></iframe>
         {%- endif -%}
       {%- elsif video != blank -%}
+        {%- capture iq_video_markup -%}
         {{-
           video
           | video_tag:
@@ -72,6 +78,14 @@
             preload: 'none',
             image_size: '800x'
         -}}
+        {%- endcapture -%}
+        {%- if request.locale.iso_code == 'en' and video.alt != blank and video.alt != video_alt -%}
+          {%- assign iq_old_label = video.alt | escape -%}
+          {%- assign iq_new_label = video_alt | escape -%}
+          {{- iq_video_markup | replace: iq_old_label, iq_new_label -}}
+        {%- else -%}
+          {{- iq_video_markup -}}
+        {%- endif -%}
       {%- endif -%}
     </template>
     {%- if show_play_button -%}

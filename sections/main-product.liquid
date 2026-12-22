@@ -8,6 +8,13 @@
         --main-gift-border-radius-small: 24px  !important;
       }
 
+      {% if product.handle == 'iq-geschenkgutschein' or product.handle == 'iq-dogsport-gift-card' %}
+        /* Reserve the first screen while Gift Card Hero mounts. */
+        #shopify-section-{{ section.id }}[data-iq-gift-wait] {
+          min-height: 100vh;
+          min-height: 100svh;
+        }
+      {% endif %}
       .sc-builder {
         max-width: 1400px;
       }
@@ -325,6 +332,23 @@
   </style>
   <script>
     (function () {
+      {% if product.handle == 'iq-geschenkgutschein' or product.handle == 'iq-dogsport-gift-card' %}
+      var giftSection = document.getElementById('shopify-section-{{ section.id }}');
+      if (giftSection && 'ResizeObserver' in window) {
+        giftSection.setAttribute('data-iq-gift-wait', '');
+        var giftTimer = setTimeout(clearGiftSpace, 10000);
+        var giftSize = new ResizeObserver(function () {
+          var builder = giftSection.querySelector('.sc-builder');
+          if (builder && builder.offsetHeight >= Math.min(window.innerHeight, 700)) clearGiftSpace();
+        });
+        function clearGiftSpace() {
+          clearTimeout(giftTimer);
+          giftSize.disconnect();
+          giftSection.removeAttribute('data-iq-gift-wait');
+        }
+        giftSize.observe(giftSection);
+      }
+      {% endif %}
       window.GiftCardHeroCustom = {
         fullDescription: true,
         descriptionLength: 10000,

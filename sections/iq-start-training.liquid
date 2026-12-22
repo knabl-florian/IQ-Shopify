@@ -1,0 +1,893 @@
+{{ 'iq-start-training.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'iq-start-training.js' | asset_url }}" defer></script>
+{%- liquid
+  assign home = section.settings
+  assign language = '_de'
+  if request.locale.iso_code == 'en'
+    assign language = '_en'
+  endif
+  assign parts = home.kind | split: ','
+  if home.kind == 'vest'
+    assign parts = 'vest,jacket' | split: ','
+  endif
+  assign guides = section.blocks | where: 'type', 'guide'
+  assign jacket = section.blocks | where: 'type', 'jacket' | first
+  assign label_key = 'label' | append: language
+  assign heading_key = 'heading' | append: language
+  assign accent_key = 'accent' | append: language
+  assign intro_key = 'intro' | append: language
+  assign note_key = 'note' | append: language
+  assign body_key = 'body' | append: language
+  assign extra_key = 'extra' | append: language
+  assign team_key = 'team' | append: language
+  assign highlight_key = 'highlight' | append: language
+  assign cta_key = 'cta' | append: language
+  assign tab_key = 'tab' | append: language
+  assign pouch_key = 'pouch' | append: language
+  assign mag_key = 'mag' | append: language
+  assign separate_key = 'separate' | append: language
+  assign ball_key = 'ball' | append: language
+  assign about_key = 'about' | append: language
+  assign alt_key = 'alt' | append: language
+  assign film_alt_key = 'film_alt' | append: language
+  assign photo_label_key = 'photo_label' | append: language
+  assign mark_key = 'mark' | append: language
+  assign caption_key = 'caption' | append: language
+  assign hint_key = 'hint' | append: language
+  assign blog_key = 'blog' | append: language
+-%}
+{% for part in parts %}
+  {%- liquid
+    assign info = home
+    case part
+      when 'vest'
+        assign items = section.blocks | where: 'type', 'detail'
+      when 'food'
+        assign items = section.blocks | where: 'type', 'story'
+      when 'jacket'
+        if jacket == blank
+          continue
+        endif
+        assign info = jacket.settings
+        assign items = section.blocks | where: 'type', 'model'
+      when 'tips'
+        assign items = section.blocks | where: 'type', 'topic'
+      when 'mag'
+        assign items = section.blocks | where: 'type', 'plus'
+    endcase
+  -%}
+  <style>
+#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqhc-short{display:none}@media(max-width:749px){#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqhc-long{display:none}#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqhc-short{display:contents}}
+{% if info.iq_bg != blank %}#shopify-section-{{ section.id }} .iqtr--{{ part }}{background-color:{{ info.iq_bg }}}{% endif %}
+{% if info.iq_text != blank %}#shopify-section-{{ section.id }} .iqtr--{{ part }},#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-top p:not(.iqtr-tag),#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-copy p,#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-copy li,#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-ball p,#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-links a,#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-guides a{color:{{ info.iq_text }}}{% endif %}
+{% if info.iq_title != blank %}#shopify-section-{{ section.id }} .iqtr--{{ part }} h2,#shopify-section-{{ section.id }} .iqtr--{{ part }} h3,#shopify-section-{{ section.id }} .iqtr--{{ part }} li b,#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-ball b{color:{{ info.iq_title }}}{% endif %}
+{% if info.iq_accent != blank %}#shopify-section-{{ section.id }} .iqtr--{{ part }} h2 span,#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-small strong,#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-tag,#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-guides span,#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-links span,#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-ball span,#shopify-section-{{ section.id }} .iqtr--{{ part }} li::before,#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-blog{color:{{ info.iq_accent }}}{% endif %}
+</style>
+  <section class="iqtr iqtr--{{ part }}" data-iqtr="{{ part }}" aria-labelledby="tr-{{ section.id }}-{{ part }}"{% if part == 'jacket' %} {{ jacket.shopify_attributes }}{% endif %}>
+    <div class="iqtr-inner">
+      <div class="iqtr-grid">
+        <div class="iqtr-top">
+          {% if info[label_key] != blank %}<p class="iqtr-tag">{{ info[label_key] | escape }}</p>{% endif %}
+          <h2 id="tr-{{ section.id }}-{{ part }}">{% render 'iq-home-copy', data: info, field: heading_key %} <span>{% render 'iq-home-copy', data: info, field: accent_key %}</span></h2>
+          {% if info[intro_key] != blank %}<p>{% render 'iq-home-copy', data: info, field: intro_key %}</p>{% endif %}
+          {% if part == 'vest' %}<p class="iqtr-small"><strong>{{ info[highlight_key] | escape }}</strong> · {{ info[note_key] | escape }}</p>{% endif %}
+          {% if part == 'jacket' %}<p>{% render 'iq-home-copy', data: info, field: extra_key %}</p><p>{% render 'iq-home-copy', data: info, field: team_key %}</p>{% endif %}
+        </div>
+        <div class="iqtr-media">
+          {% if part == 'mag' %}
+            {% if info.video != blank %}
+              <div data-tr-media="0">{% if info.poster != blank %}{% assign custom_poster = info.poster | image_url: width: 900 %}{{ info.video | video_tag: poster: custom_poster, image_size: '840x', preload: 'none', playsinline: true, controls: true, muted: true, loop: true, aria-label: info[film_alt_key] }}{% else %}{{ info.video | video_tag: image_size: '840x', preload: 'none', playsinline: true, controls: true, muted: true, loop: true, aria-label: info[film_alt_key] }}{% endif %}</div>
+              {% if info.poster_mobile != blank %}
+      <script>
+        (() => {
+          const video = document.currentScript.previousElementSibling.querySelector('video');
+          if (!video) return;
+          const mobile = window.matchMedia('(max-width:749px)');
+          const desktop = video.poster;
+          const update = () => { video.poster = mobile.matches ? {{ info.poster_mobile | image_url: width: 900 | json }} : desktop; };
+          update();
+          const listener = () => {
+            if (video.isConnected) update();
+            else mobile.removeEventListener('change', listener);
+          };
+          mobile.addEventListener('change', listener);
+        })();
+      </script>
+    {% endif %}
+            {% endif %}
+            {% if info.image != blank %}
+              <picture data-tr-media="1"{% if info.video != blank %} hidden{% endif %}>
+                {% if info.mobile != blank %}<source media="(max-width:749px)" srcset="{{ info.mobile | image_url: width: 800 }}">{% endif %}
+                {{ info.image | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '400,640,880,1100', sizes: '(max-width:749px) 90vw, 40vw', alt: info[alt_key] }}
+              </picture>
+            {% endif %}
+            {% if info.video != blank and info.image != blank %}
+              <div class="iqtr-nav"><button type="button" data-tr-tab="0" aria-pressed="true">Video</button><button type="button" data-tr-tab="1" aria-pressed="false">{{ info[photo_label_key] | escape }}</button></div>
+            {% endif %}
+          {% else %}
+            {% for item in items %}
+              {% liquid
+                assign media = item.settings
+                assign picture = media.image
+                assign small_picture = media.mobile
+                if language == '_en' and media.mobile_en != blank
+                  assign small_picture = media.mobile_en
+                elsif language == '_en' and media.image_en != blank
+                  assign small_picture = nil
+                endif
+                if language == '_en' and media.image_en != blank
+                  assign picture = media.image_en
+                endif
+              %}
+              <div data-tr-media="{{ forloop.index0 }}" data-tr-id="{{ item.id }}"{% unless forloop.first %} hidden{% endunless %}{% if part == 'tips' %} {{ item.shopify_attributes }}{% endif %}>
+                {% if picture != blank %}
+                  {% if media.inset != blank %}<div class="iqtr-diagram{% if media.side %} iqtr-side{% endif %}">{% endif %}
+                  <picture>
+                    {% if small_picture != blank %}<source media="(max-width:749px)" srcset="{{ small_picture | image_url: width: 880 }}">{% endif %}
+                    {% if part == 'tips' and picture.aspect_ratio > 2.0 %}
+                      {{ picture | image_url: width: 693, height: 550, crop: 'center' | image_tag: loading: 'lazy', alt: media[alt_key] }}
+                    {% else %}
+                      {{ picture | image_url: width: 1300 | image_tag: widths: '400,640,850,1000,1300', sizes: '(max-width:749px) 92vw, (max-width:1400px) 45vw, 620px', loading: 'lazy', alt: media[alt_key] }}
+                    {% endif %}
+                  </picture>
+                  {% if media.inset != blank %}
+                    <div class="iqtr-desc"><b>{{ media[mark_key] | escape }}</b>{{ media[caption_key] | escape }}</div>
+                    <svg aria-hidden="true" viewBox="0 0 1000 1000" fill="none" stroke="#a51d1b" stroke-width="3">
+                      {% if media.side %}<circle cx="292" cy="386" r="18"/><path d="M310 386 H514 L571 594"/>{% else %}<circle cx="354" cy="423" r="18"/><path d="M372 423 H492 L571 594"/>{% endif %}
+                    </svg>
+                    <div class="iqtr-inset">{{ media.inset | image_url: width: 900 | image_tag: loading: 'lazy', alt: '' }}</div>
+                    <div class="iqtr-hint">{{ media[hint_key] | escape }}</div>
+                    </div>
+                  {% endif %}
+                  {% if part == 'vest' %}
+                    <a class="iqtr-zoom" href="{{ media.inset | default: picture | image_url: width: 1500 }}" target="_blank" rel="noopener" aria-label="{% if language == '_en' %}Enlarge{% else %}Vergrößern{% endif %} · {{ media[heading_key] | escape }}">＋</a>
+                  {% endif %}
+                {% endif %}
+              </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+        <div class="iqtr-copy">
+          {% if part == 'mag' %}
+            <ul>{% for item in items %}<li {{ item.shopify_attributes }}><b>{% render 'iq-home-copy', data: item.settings, field: heading_key %}</b>{% render 'iq-home-copy', data: item.settings, field: body_key %}</li>{% endfor %}</ul>
+          {% elsif part == 'tips' %}
+            <div class="iqtr-guides">{% for guide in guides %}<a href="{{ guide.settings.link }}" {{ guide.shopify_attributes }}>{% render 'iq-home-copy', data: guide.settings, field: heading_key %} <span aria-hidden="true">→</span></a>{% endfor %}</div>
+            <a class="btn btn--primary" href="{{ info.books }}">{{ info[cta_key] | escape }}</a>
+            <a class="iqtr-blog" href="{{ info.blog }}">{{ info[blog_key] | escape }} →</a>
+          {% else %}
+            {% if items.size > 1 %}
+              <div class="iqtr-nav" role="group" aria-labelledby="tr-{{ section.id }}-{{ part }}">
+                {% for item in items %}<button type="button" data-tr-tab="{{ forloop.index0 }}" aria-pressed="{{ forloop.first }}">{{ item.settings[tab_key] | escape }}</button>{% endfor %}
+              </div>
+            {% endif %}
+            <div class="iqtr-switch" aria-live="polite">
+              {% for item in items %}
+                {% assign content = item.settings %}
+                <div data-tr-panel="{{ forloop.index0 }}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}" {{ item.shopify_attributes }}>
+                  {% if part == 'vest' %}<h3>{% render 'iq-home-copy', data: content, field: heading_key %}</h3>{% endif %}
+                  {% if content[body_key] != blank %}<p>{% render 'iq-home-copy', data: content, field: body_key %}</p>{% endif %}
+                  {% if content[extra_key] != blank %}<p>{% render 'iq-home-copy', data: content, field: extra_key %}</p>{% endif %}
+                  {% if part == 'food' %}<p class="iqtr-small">{{ info[note_key] | escape }}</p>{% endif %}
+                  {% if content.product != blank %}
+                    <a{% if part == 'jacket' %} class="btn btn--primary"{% endif %} href="{{ content.product.url }}">{{ content[cta_key] | escape }}{% if part == 'food' %} →{% endif %}</a>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+          {% if part == 'mag' or part == 'vest' %}
+            {% if info.product != blank %}<a class="btn btn--primary" href="{{ info.product.url }}">{{ info[cta_key] | escape }}</a>{% endif %}
+            {% if part == 'mag' %}<p class="iqtr-small">{{ info[note_key] | escape }}</p>{% else %}
+              <p class="iqtr-small"><a href="{{ info.pouch.url }}">{{ info[pouch_key] | escape }}</a> {% if language == '_en' %}and{% else %}und{% endif %} <a href="{{ info.mag.url }}">{{ info[mag_key] | escape }}</a> {{ info[separate_key] | escape }}</p>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+      {% if part == 'jacket' and info.product != blank %}
+        <a class="iqtr-ball" href="{{ info.product.url }}">
+          {% assign ball_image = info.image | default: info.product.featured_image %}
+          {% if ball_image %}{% if info.mobile != blank %}<picture style="display:contents"><source media="(max-width:749px)" srcset="{{ info.mobile | image_url: width: 260 }}">{{ ball_image | image_url: width: 260 | image_tag: loading: 'lazy', alt: '' }}</picture>{% else %}{{ ball_image | image_url: width: 260 | image_tag: loading: 'lazy', alt: '' }}{% endif %}{% endif %}
+          <div><b>{{ info[ball_key] | escape }}</b><p>{% render 'iq-home-copy', data: info, field: about_key %}</p></div><span aria-hidden="true">→</span>
+        </a>
+      {% elsif part == 'food' %}
+        <div class="iqtr-links">{% for guide in guides %}<a href="{{ guide.settings.link }}" {{ guide.shopify_attributes }}>{% render 'iq-home-copy', data: guide.settings, field: heading_key %} <span aria-hidden="true">→</span></a>{% endfor %}</div>
+      {% endif %}
+    </div>
+  </section>
+{% endfor %}
+
+{% schema %}
+{
+  "name": "IQ Start · Training",
+  "settings": [
+    {"type":"header","content":"Farben · leer für bisheriges Design"},
+    {"type":"color","id":"iq_text","label":"Text"},
+    {"type":"color","id":"iq_title","label":"Überschriften"},
+    {"type":"color","id":"iq_accent","label":"Akzente"},
+    {"type":"color","id":"iq_bg","label":"Hintergrund"},
+    {"type":"textarea","id":"m_heading_de","label":"Überschrift mobil DE"},
+    {"type":"textarea","id":"m_heading_en","label":"Überschrift mobil EN"},
+    {"type":"textarea","id":"m_accent_de","label":"Hervorhebung mobil DE"},
+    {"type":"textarea","id":"m_accent_en","label":"Hervorhebung mobil EN"},
+    {"type":"textarea","id":"m_intro_de","label":"Einleitung mobil DE","visible_if":"{{ section.settings.kind == 'mag' or section.settings.kind == 'vest' }}"},
+    {"type":"textarea","id":"m_intro_en","label":"Einleitung mobil EN","visible_if":"{{ section.settings.kind == 'mag' or section.settings.kind == 'vest' }}"},
+    {"type":"image_picker","id":"poster","label":"Videovorschau","visible_if":"{{ section.settings.kind == 'mag' }}"},
+    {"type":"image_picker","id":"poster_mobile","label":"Videovorschau mobil","visible_if":"{{ section.settings.kind == 'mag' }}"},
+    {
+      "type": "select",
+      "id": "kind",
+      "label": "Inhalt",
+      "options": [
+        {
+          "value": "mag",
+          "label": "MagDock"
+        },
+        {
+          "value": "vest",
+          "label": "Weste und Softshell"
+        },
+        {
+          "value": "food",
+          "label": "Futter"
+        },
+        {
+          "value": "tips",
+          "label": "Wissen"
+        }
+      ],
+      "default": "mag"
+    },
+    {
+      "type": "text",
+      "id": "label_de",
+      "label": "Kleine Überschrift DE"
+    },
+    {
+      "type": "text",
+      "id": "label_en",
+      "label": "Kleine Überschrift EN"
+    },
+    {
+      "type": "text",
+      "id": "heading_de",
+      "label": "Überschrift DE"
+    },
+    {
+      "type": "text",
+      "id": "heading_en",
+      "label": "Überschrift EN"
+    },
+    {
+      "type": "text",
+      "id": "accent_de",
+      "label": "Hervorhebung DE"
+    },
+    {
+      "type": "text",
+      "id": "accent_en",
+      "label": "Hervorhebung EN"
+    },
+    {
+      "type": "textarea",
+      "id": "intro_de",
+      "label": "Einleitung DE",
+      "visible_if": "{{ section.settings.kind == 'mag' or section.settings.kind == 'vest' }}"
+    },
+    {
+      "type": "textarea",
+      "id": "intro_en",
+      "label": "Einleitung EN",
+      "visible_if": "{{ section.settings.kind == 'mag' or section.settings.kind == 'vest' }}"
+    },
+    {
+      "type": "textarea",
+      "id": "note_de",
+      "label": "Hinweis / Autor DE",
+      "visible_if": "{{ section.settings.kind == 'mag' or section.settings.kind == 'vest' or section.settings.kind == 'food' }}"
+    },
+    {
+      "type": "textarea",
+      "id": "note_en",
+      "label": "Hinweis / Autor EN",
+      "visible_if": "{{ section.settings.kind == 'mag' or section.settings.kind == 'vest' or section.settings.kind == 'food' }}"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Produkt (MagDock / Weste)"
+    },
+    {
+      "type": "text",
+      "id": "cta_de",
+      "label": "Linktext DE",
+      "visible_if": "{{ section.settings.kind == 'mag' or section.settings.kind == 'vest' or section.settings.kind == 'tips' }}"
+    },
+    {
+      "type": "text",
+      "id": "cta_en",
+      "label": "Linktext EN",
+      "visible_if": "{{ section.settings.kind == 'mag' or section.settings.kind == 'vest' or section.settings.kind == 'tips' }}"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video",
+      "visible_if": "{{ section.settings.kind == 'mag' }}"
+    },
+    {
+      "type": "text",
+      "id": "film_alt_de",
+      "label": "Videobeschreibung DE",
+      "visible_if": "{{ section.settings.kind == 'mag' }}"
+    },
+    {
+      "type": "text",
+      "id": "film_alt_en",
+      "label": "Videobeschreibung EN",
+      "visible_if": "{{ section.settings.kind == 'mag' }}"
+    },
+    {
+      "type": "text",
+      "id": "photo_label_de",
+      "label": "Fotoreiter DE",
+      "visible_if": "{{ section.settings.kind == 'mag' }}"
+    },
+    {
+      "type": "text",
+      "id": "photo_label_en",
+      "label": "Fotoreiter EN",
+      "visible_if": "{{ section.settings.kind == 'mag' }}"
+    },
+    {
+      "type": "textarea",
+      "id": "alt_de",
+      "label": "Bildbeschreibung DE",
+      "visible_if": "{{ section.settings.kind == 'mag' }}"
+    },
+    {
+      "type": "textarea",
+      "id": "alt_en",
+      "label": "Bildbeschreibung EN",
+      "visible_if": "{{ section.settings.kind == 'mag' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Bild",
+      "visible_if": "{{ section.settings.kind == 'mag' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile",
+      "label": "Bild mobil",
+      "visible_if": "{{ section.settings.kind == 'mag' }}"
+    },
+    {
+      "type": "text",
+      "id": "highlight_de",
+      "label": "Neuheit DE",
+      "visible_if": "{{ section.settings.kind == 'vest' }}"
+    },
+    {
+      "type": "text",
+      "id": "highlight_en",
+      "label": "Neuheit EN",
+      "visible_if": "{{ section.settings.kind == 'vest' }}"
+    },
+    {
+      "type": "text",
+      "id": "pouch_de",
+      "label": "Balltasche DE",
+      "visible_if": "{{ section.settings.kind == 'vest' }}"
+    },
+    {
+      "type": "text",
+      "id": "pouch_en",
+      "label": "Balltasche EN",
+      "visible_if": "{{ section.settings.kind == 'vest' }}"
+    },
+    {
+      "type": "product",
+      "id": "pouch",
+      "label": "Balltasche (Weste)"
+    },
+    {
+      "type": "text",
+      "id": "mag_de",
+      "label": "MagDock DE",
+      "visible_if": "{{ section.settings.kind == 'vest' }}"
+    },
+    {
+      "type": "text",
+      "id": "mag_en",
+      "label": "MagDock EN",
+      "visible_if": "{{ section.settings.kind == 'vest' }}"
+    },
+    {
+      "type": "product",
+      "id": "mag",
+      "label": "MagDock (Weste)"
+    },
+    {
+      "type": "text",
+      "id": "separate_de",
+      "label": "Zubehörhinweis DE",
+      "visible_if": "{{ section.settings.kind == 'vest' }}"
+    },
+    {
+      "type": "text",
+      "id": "separate_en",
+      "label": "Zubehörhinweis EN",
+      "visible_if": "{{ section.settings.kind == 'vest' }}"
+    },
+    {
+      "type": "url",
+      "id": "books",
+      "label": "Bücher",
+      "visible_if": "{{ section.settings.kind == 'tips' }}"
+    },
+    {
+      "type": "url",
+      "id": "blog",
+      "label": "Blog",
+      "visible_if": "{{ section.settings.kind == 'tips' }}"
+    },
+    {
+      "type": "text",
+      "id": "blog_de",
+      "label": "Blog DE",
+      "visible_if": "{{ section.settings.kind == 'tips' }}"
+    },
+    {
+      "type": "text",
+      "id": "blog_en",
+      "label": "Blog EN",
+      "visible_if": "{{ section.settings.kind == 'tips' }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "plus",
+      "name": "MagDock-Vorteil",
+      "settings": [
+        {"type":"header","content":"Mobil · leer für Desktoptext"},
+        {"type":"textarea","id":"m_heading_de","label":"Überschrift mobil DE"},
+        {"type":"textarea","id":"m_heading_en","label":"Überschrift mobil EN"},
+        {"type":"textarea","id":"m_body_de","label":"Text DE"},
+        {"type":"textarea","id":"m_body_en","label":"Text EN"},
+        {
+          "type": "text",
+          "id": "heading_de",
+          "label": "Überschrift DE"
+        },
+        {
+          "type": "text",
+          "id": "heading_en",
+          "label": "Überschrift EN"
+        },
+        {
+          "type": "textarea",
+          "id": "body_de",
+          "label": "Text DE"
+        },
+        {
+          "type": "textarea",
+          "id": "body_en",
+          "label": "Text EN"
+        }
+      ]
+    },
+    {
+      "type": "detail",
+      "name": "Westenfunktion",
+      "settings": [
+        {"type":"image_picker","id":"mobile","label":"Bild mobil DE"},
+        {"type":"image_picker","id":"mobile_en","label":"Bild mobil EN"},
+        {"type":"header","content":"Mobil · leer für Desktoptext"},
+        {"type":"textarea","id":"m_heading_de","label":"Überschrift mobil DE"},
+        {"type":"textarea","id":"m_heading_en","label":"Überschrift mobil EN"},
+        {"type":"textarea","id":"m_body_de","label":"Text DE"},
+        {"type":"textarea","id":"m_body_en","label":"Text EN"},
+        {"type":"textarea","id":"m_extra_de","label":"Zusatz DE"},
+        {"type":"textarea","id":"m_extra_en","label":"Zusatz EN"},
+        {
+          "type": "text",
+          "id": "tab_de",
+          "label": "Reiter DE"
+        },
+        {
+          "type": "text",
+          "id": "tab_en",
+          "label": "Reiter EN"
+        },
+        {
+          "type": "text",
+          "id": "heading_de",
+          "label": "Überschrift DE"
+        },
+        {
+          "type": "text",
+          "id": "heading_en",
+          "label": "Überschrift EN"
+        },
+        {
+          "type": "textarea",
+          "id": "body_de",
+          "label": "Text DE"
+        },
+        {
+          "type": "textarea",
+          "id": "body_en",
+          "label": "Text EN"
+        },
+        {
+          "type": "textarea",
+          "id": "extra_de",
+          "label": "Zusatz DE"
+        },
+        {
+          "type": "textarea",
+          "id": "extra_en",
+          "label": "Zusatz EN"
+        },
+        {
+          "type": "textarea",
+          "id": "alt_de",
+          "label": "Bildbeschreibung DE"
+        },
+        {
+          "type": "textarea",
+          "id": "alt_en",
+          "label": "Bildbeschreibung EN"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bild"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_en",
+          "label": "Bild mit englischer Beschriftung"
+        },
+        {
+          "type": "image_picker",
+          "id": "inset",
+          "label": "Detailfoto"
+        },
+        {
+          "type": "checkbox",
+          "id": "side",
+          "label": "Seitenansicht",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "mark_de",
+          "label": "Bildtitel DE"
+        },
+        {
+          "type": "text",
+          "id": "caption_de",
+          "label": "Bildtext DE"
+        },
+        {
+          "type": "text",
+          "id": "hint_de",
+          "label": "Detailhinweis DE"
+        },
+        {
+          "type": "text",
+          "id": "mark_en",
+          "label": "Bildtitel EN"
+        },
+        {
+          "type": "text",
+          "id": "caption_en",
+          "label": "Bildtext EN"
+        },
+        {
+          "type": "text",
+          "id": "hint_en",
+          "label": "Detailhinweis EN"
+        }
+      ]
+    },
+    {
+      "type": "jacket",
+      "name": "Softshell",
+      "settings": [
+        {"type":"header","content":"Farben · leer für bisheriges Design"},
+        {"type":"color","id":"iq_text","label":"Text"},
+        {"type":"color","id":"iq_title","label":"Überschriften"},
+        {"type":"color","id":"iq_accent","label":"Akzente"},
+        {"type":"color","id":"iq_bg","label":"Hintergrund"},
+        {"type":"header","content":"Mobil · leer für Desktoptext"},
+        {"type":"textarea","id":"m_heading_de","label":"Überschrift mobil DE"},
+        {"type":"textarea","id":"m_heading_en","label":"Überschrift mobil EN"},
+        {"type":"textarea","id":"m_accent_de","label":"Hervorhebung mobil DE"},
+        {"type":"textarea","id":"m_accent_en","label":"Hervorhebung mobil EN"},
+        {"type":"textarea","id":"m_intro_de","label":"Einleitung mobil DE"},
+        {"type":"textarea","id":"m_intro_en","label":"Einleitung mobil EN"},
+        {"type":"textarea","id":"m_extra_de","label":"Zusatz DE"},
+        {"type":"textarea","id":"m_extra_en","label":"Zusatz EN"},
+        {"type":"textarea","id":"m_team_de","label":"Vereine DE"},
+        {"type":"textarea","id":"m_team_en","label":"Vereine EN"},
+        {"type":"textarea","id":"m_about_de","label":"Balltasche DE"},
+        {"type":"textarea","id":"m_about_en","label":"Balltasche EN"},
+        {"type":"image_picker","id":"mobile","label":"Balltasche mobil"},
+        {
+          "type": "text",
+          "id": "label_de",
+          "label": "Kleine Überschrift DE"
+        },
+        {
+          "type": "text",
+          "id": "label_en",
+          "label": "Kleine Überschrift EN"
+        },
+        {
+          "type": "text",
+          "id": "heading_de",
+          "label": "Überschrift DE"
+        },
+        {
+          "type": "text",
+          "id": "heading_en",
+          "label": "Überschrift EN"
+        },
+        {
+          "type": "text",
+          "id": "accent_de",
+          "label": "Hervorhebung DE"
+        },
+        {
+          "type": "text",
+          "id": "accent_en",
+          "label": "Hervorhebung EN"
+        },
+        {
+          "type": "textarea",
+          "id": "intro_de",
+          "label": "Einleitung DE"
+        },
+        {
+          "type": "textarea",
+          "id": "intro_en",
+          "label": "Einleitung EN"
+        },
+        {
+          "type": "textarea",
+          "id": "extra_de",
+          "label": "Zusatz DE"
+        },
+        {
+          "type": "textarea",
+          "id": "extra_en",
+          "label": "Zusatz EN"
+        },
+        {
+          "type": "textarea",
+          "id": "team_de",
+          "label": "Verein DE"
+        },
+        {
+          "type": "textarea",
+          "id": "team_en",
+          "label": "Verein EN"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Produkt"
+        },
+        {
+          "type": "text",
+          "id": "ball_de",
+          "label": "Ball DE"
+        },
+        {
+          "type": "text",
+          "id": "ball_en",
+          "label": "Ball EN"
+        },
+        {
+          "type": "textarea",
+          "id": "about_de",
+          "label": "Beschreibung DE"
+        },
+        {
+          "type": "textarea",
+          "id": "about_en",
+          "label": "Beschreibung EN"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Ballfoto (sonst Produktbild)"
+        }
+      ]
+    },
+    {
+      "type": "model",
+      "name": "Jackenmodell",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Produkt"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bild"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile",
+          "label": "Bild mobil"
+        },
+        {
+          "type": "text",
+          "id": "tab_de",
+          "label": "Reiter DE"
+        },
+        {
+          "type": "text",
+          "id": "tab_en",
+          "label": "Reiter EN"
+        },
+        {
+          "type": "textarea",
+          "id": "alt_de",
+          "label": "Bildbeschreibung DE"
+        },
+        {
+          "type": "textarea",
+          "id": "alt_en",
+          "label": "Bildbeschreibung EN"
+        },
+        {
+          "type": "text",
+          "id": "cta_de",
+          "label": "Linktext DE"
+        },
+        {
+          "type": "text",
+          "id": "cta_en",
+          "label": "Linktext EN"
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "name": "Futtergeschichte",
+      "settings": [
+        {"type":"header","content":"Mobil · leer für Desktoptext"},
+        {"type":"textarea","id":"m_body_de","label":"Text DE"},
+        {"type":"textarea","id":"m_body_en","label":"Text EN"},
+        {
+          "type": "text",
+          "id": "tab_de",
+          "label": "Reiter DE"
+        },
+        {
+          "type": "text",
+          "id": "tab_en",
+          "label": "Reiter EN"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bild"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile",
+          "label": "Bild mobil"
+        },
+        {
+          "type": "textarea",
+          "id": "alt_de",
+          "label": "Bildbeschreibung DE"
+        },
+        {
+          "type": "textarea",
+          "id": "alt_en",
+          "label": "Bildbeschreibung EN"
+        },
+        {
+          "type": "textarea",
+          "id": "body_de",
+          "label": "Text DE"
+        },
+        {
+          "type": "textarea",
+          "id": "body_en",
+          "label": "Text EN"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Produkt"
+        },
+        {
+          "type": "text",
+          "id": "cta_de",
+          "label": "Linktext DE"
+        },
+        {
+          "type": "text",
+          "id": "cta_en",
+          "label": "Linktext EN"
+        }
+      ]
+    },
+    {
+      "type": "topic",
+      "name": "Wissensmotiv",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bild"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile",
+          "label": "Bild mobil"
+        },
+        {
+          "type": "textarea",
+          "id": "alt_de",
+          "label": "Bildbeschreibung DE"
+        },
+        {
+          "type": "textarea",
+          "id": "alt_en",
+          "label": "Bildbeschreibung EN"
+        },
+        {
+          "type": "text",
+          "id": "tab_de",
+          "label": "Reiter DE"
+        },
+        {
+          "type": "text",
+          "id": "tab_en",
+          "label": "Reiter EN"
+        }
+      ]
+    },
+    {
+      "type": "guide",
+      "name": "Weiterführender Link",
+      "settings": [
+        {"type":"header","content":"Mobil · leer für Desktoptext"},
+        {"type":"textarea","id":"m_heading_de","label":"Überschrift mobil DE"},
+        {"type":"textarea","id":"m_heading_en","label":"Überschrift mobil EN"},
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Zielseite"
+        },
+        {
+          "type": "text",
+          "id": "heading_de",
+          "label": "Überschrift DE"
+        },
+        {
+          "type": "text",
+          "id": "heading_en",
+          "label": "Überschrift EN"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

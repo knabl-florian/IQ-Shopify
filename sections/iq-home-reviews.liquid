@@ -5,6 +5,10 @@
  assign en = true
  endif
 %}
+{% assign review_slot = section.id | split: '__' | last %}
+{% if request.page_type == 'index' and review_slot == 'iq_home_reviews' and section.settings.iq_quote_strip %}
+  {% render 'iq-zitatbanner', section: section, en: en %}
+{% else %}
 <iq-home-cards><section class="iqh iqh-wrap iq27-reviews" aria-labelledby="reviews-{{ section.id }}">
 <header class="iq27-reviews-head"><div><p class="iqh-eyebrow">{% if en and section.settings.eyebrow_en != blank %}{{ section.settings.eyebrow_en | escape }}{% else %}{{ section.settings.eyebrow | escape }}{% endif %}</p><h2 class="iqh-heading" id="reviews-{{ section.id }}">{% if en and section.settings.heading_en != blank %}{{ section.settings.heading_en | escape }}{% else %}{{ section.settings.heading | escape }}{% endif %}</h2></div>
 {% if section.settings.show_summary %}<div class="iq27-score"><strong>{% if en and section.settings.rating_en != blank %}{{ section.settings.rating_en | escape }}{% else %}{{ section.settings.rating | escape }}{% endif %}</strong><span class="iq27-stars" aria-hidden="true">★★★★★</span><span>{% if en and section.settings.review_count_en != blank %}{{ section.settings.review_count_en | escape }}{% else %}{{ section.settings.review_count | escape }}{% endif %}</span></div>{% endif %}</header>
@@ -16,6 +20,7 @@
    assign quote_highlight = block.settings.highlight_en | escape
  endif
 %}<blockquote>{% if quote_highlight != blank and quote_text contains quote_highlight %}{% capture emphasis %}<strong>{{ quote_highlight }}</strong>{% endcapture %}{{ quote_text | replace: quote_highlight, emphasis }}{% else %}{{ quote_text }}{% endif %}</blockquote><figcaption><strong>{{ block.settings.name | escape }}</strong>{% assign product_link = block.settings.product_link %}{% if en and block.settings.product_link_en != blank %}{% assign product_link = block.settings.product_link_en %}{% endif %}{% if product_link != blank %}<a href="{{ product_link }}">{% else %}<span>{% endif %}{% if en and block.settings.context_en != blank %}{{ block.settings.context_en | escape }}{% else %}{{ block.settings.context | escape }}{% endif %}{% if product_link != blank %}</a>{% else %}</span>{% endif %}</figcaption></figure>{% endfor %}</div><div class="iq28-controls"><button type="button" data-iq-step="-1" aria-label="{% if en %}Previous review{% else %}Vorherige Bewertung{% endif %}">←</button><button type="button" data-iq-step="1" aria-label="{% if en %}Next review{% else %}Nächste Bewertung{% endif %}">→</button></div></section></iq-home-cards>
+{% endif %}
 {% stylesheet %}
 .iq27-reviews{padding-block:24px 48px;background:#fff}.iq27-reviews-head{display:flex;justify-content:space-between;align-items:center;gap:28px}.iq27-score{display:grid;text-align:right;flex-shrink:0;font:700 13px/1.5 Archivo,sans-serif}.iq27-score strong{font:700 34px/1.2 Archivo,sans-serif}.iq27-stars{color:#FFB400;letter-spacing:2px;font-size:21px;line-height:1.4}.iq27-review-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 64px)/3);gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:32px;padding-bottom:12px}.iq27-review{min-width:0;scroll-snap-align:start;display:flex;flex-direction:column}.iqh.iq27-reviews .iq27-review blockquote{border:0;padding:0;font:400 21px/1.5 Archivo,sans-serif;margin:16px 0 24px}.iq27-review figcaption{display:grid;gap:5px;font:400 13px/1.4 Archivo,sans-serif;margin-top:auto}.iq27-review figcaption strong{font-weight:700}.iq27-review figcaption a{text-decoration:underline;text-underline-offset:3px}.iq27-review-track:focus-visible{outline:2px solid #A51D1B;outline-offset:4px}@media(max-width:749px){.iq27-reviews-head{display:block}.iq27-score{margin-top:18px;grid-template-columns:auto 1fr;column-gap:16px;text-align:left;align-items:center;width:fit-content}.iq27-score strong{grid-row:1/3;font-size:30px}.iq27-review-track{grid-auto-columns:87%;gap:24px;margin-right:-20px;padding-right:20px;margin-top:26px}.iqh.iq27-reviews .iq27-review blockquote{border:0;padding:0;font-size:19px}.iq27-reviews{padding-block:16px 36px}}
 {% endstylesheet %}
@@ -23,6 +28,45 @@
 {
   "name": "IQ Start · Stimmen",
   "settings": [
+    {"type":"header","content":"Farben · leer für bisheriges Design"},
+    {"type":"color","id":"iq_text","label":"Text"},
+    {"type":"color","id":"iq_title","label":"Überschriften"},
+    {"type":"color","id":"iq_accent","label":"Akzente"},
+    {"type":"color","id":"iq_bg","label":"Hintergrund"},
+    {"type":"text","id":"strip_title_de","label":"Bannerüberschrift DE","default":"Kundenstimmen"},
+    {"type":"text","id":"strip_title_en","label":"Bannerüberschrift EN","default":"Customer reviews"},
+    {"type":"header","content":"Mobil · nur Originalzitate kürzen"},
+    {"type":"textarea","id":"m_quote_0_de","label":"Zitat 1 DE"},
+    {"type":"textarea","id":"m_quote_0_en","label":"Zitat 1 EN"},
+    {"type":"textarea","id":"m_quote_1_de","label":"Zitat 2 DE"},
+    {"type":"textarea","id":"m_quote_1_en","label":"Zitat 2 EN"},
+    {"type":"textarea","id":"m_quote_2_de","label":"Zitat 3 DE"},
+    {"type":"textarea","id":"m_quote_2_en","label":"Zitat 3 EN"},
+    {"type":"textarea","id":"m_quote_3_de","label":"Zitat 4 DE"},
+    {"type":"textarea","id":"m_quote_3_en","label":"Zitat 4 EN"},
+    {"type":"textarea","id":"m_quote_4_de","label":"Zitat 5 DE"},
+    {"type":"textarea","id":"m_quote_4_en","label":"Zitat 5 EN"},
+    {"type":"textarea","id":"m_quote_5_de","label":"Zitat 6 DE"},
+    {"type":"textarea","id":"m_quote_5_en","label":"Zitat 6 EN"},
+    {"type":"checkbox","id":"iq_quote_strip","label":"Zitatbanner auf der Startseite","info":"Ausschalten für die bisherigen Karten. Der Banner verwendet drei vorhandene Stimmen zu Jacke, Weste und Hoodie sowie die folgenden drei Stimmen.","default":true},
+    {"type":"header","content":"IQ Balltasche"},
+    {"type":"text","label":"Name","id":"iqz_3_0","default":"Sabine R."},
+    {"type":"text","label":"Produkt DE","id":"iqz_3_1","default":"IQ Balltasche"},
+    {"type":"text","label":"Produkt EN","id":"iqz_3_2","default":"IQ Ball Pouch"},
+    {"type":"textarea","label":"Zitat DE","id":"iqz_3_3","default":"„Die Tasche ist genial. Unglaublich, was für Fortschritte mein Hund damit gemacht hat.“"},
+    {"type":"textarea","label":"Zitat EN","id":"iqz_3_4","default":"“The pouch is brilliant. I cannot believe the progress my dog has made with it.”"},
+    {"type":"header","content":"MagDock Futtertasche"},
+    {"type":"text","label":"Name","id":"iqz_1_0","default":"Jenni H."},
+    {"type":"text","label":"Produkt DE","id":"iqz_1_1","default":"MagDock Futtertasche"},
+    {"type":"text","label":"Produkt EN","id":"iqz_1_2","default":"MagDock Treat Pouch"},
+    {"type":"textarea","label":"Zitat DE","id":"iqz_1_3","default":"„Zwei Fächer für Futter und Wertsachen. Die Tasche wechsle ich zwischen meinen IQ Jacken, so muss ich das Futter nicht umfüllen.“"},
+    {"type":"textarea","label":"Zitat EN","id":"iqz_1_4","default":"“Two compartments, one for treats and one for valuables. I move the pouch between my IQ jackets, so I never have to transfer the treats.”"},
+    {"type":"header","content":"Zip-off-Wintermantel"},
+    {"type":"text","label":"Name","id":"iqz_5_0","default":"Karina"},
+    {"type":"text","label":"Produkt DE","id":"iqz_5_1","default":"Zip-off-Wintermantel"},
+    {"type":"text","label":"Produkt EN","id":"iqz_5_2","default":"Zip-Off Winter Coat"},
+    {"type":"textarea","label":"Zitat DE","id":"iqz_5_3","default":"„Durch die anzippbare Verlängerung genau das Richtige, da wir bei Wind und Wetter auf dem Hundeplatz stehen.“"},
+    {"type":"textarea","label":"Zitat EN","id":"iqz_5_4","default":"“The zip-on extension is just what we need. We’re out on the training field in all weathers.”"},
     {
       "type": "text",
       "id": "eyebrow",

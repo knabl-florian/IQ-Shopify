@@ -1,5 +1,9 @@
 {%- comment -%} Video Zip-off-Wintermantel, Startseite. Eigener Abschnitt, greift in keinen anderen ein. {%- endcomment -%}
-{{ 'iq-coat-video.css' | asset_url | stylesheet_tag }}
+{% if section.settings.coat_hero %}
+  <style>{{ 'iq-coat-video.css' | inline_asset_content }}</style>
+{% else %}
+  {{ 'iq-coat-video.css' | asset_url | stylesheet_tag }}
+{% endif %}
 <script src="{{ 'iq-magdock-system.js' | asset_url }}" defer></script>
 {%- liquid
   assign s = section.settings
@@ -16,30 +20,185 @@
   assign poster = s.poster | default: film.preview_image
 -%}
 {% if film != blank %}
+<style>
+#shopify-section-{{ section.id }} .iq-coat-video .iqhc-short{display:none}@media(max-width:749px){#shopify-section-{{ section.id }} .iq-coat-video .iqhc-long{display:none}#shopify-section-{{ section.id }} .iq-coat-video .iqhc-short{display:contents}}
+{% if s.iq_bg != blank %}#shopify-section-{{ section.id }} .iq-coat-video{background-color:{{ s.iq_bg }}}{% endif %}
+{% if s.iq_text != blank %}#shopify-section-{{ section.id }} .iq-coat-video .iq-coat-video__body,#shopify-section-{{ section.id }} .iq-coat-video .iq-coat-video__body p,#shopify-section-{{ section.id }} .iq-coat-video li{color:{{ s.iq_text }}}{% endif %}
+{% if s.iq_title != blank %}#shopify-section-{{ section.id }} .iq-coat-video .iq-coat-title,#shopify-section-{{ section.id }} .iq-coat-video h2{color:{{ s.iq_title }}}{% endif %}
+{% if s.iq_accent != blank %}#shopify-section-{{ section.id }} .iq-coat-video .iq-coat-title span,#shopify-section-{{ section.id }} .iq-coat-video h2 span,#shopify-section-{{ section.id }} .iq-coat-video .iq-coat-eyebrow{color:{{ s.iq_accent }}}{% endif %}
+</style>
+{% if s.coat_hero %}
+  {%- liquid
+    assign label_key = 'label' | append: suffix
+    assign reviews_key = 'reviews' | append: suffix
+    assign followers_key = 'followers' | append: suffix
+    assign poster_url = poster | image_url: width: 900
+  -%}
+  {% if section.index == 1 %}
+    {% if s.poster_mobile != blank %}<link rel="preload" as="image" media="(max-width:749px)" href="{{ s.poster_mobile | image_url: width: 900 | escape }}" fetchpriority="high">{% endif %}
+    <link rel="preload" as="image"{% if s.poster_mobile != blank %} media="(min-width:750px)"{% endif %} href="{{ poster_url | escape }}" fetchpriority="high">
+  {% endif %}
+  <style>
+    #shopify-section-{{ section.id }} .iq-coat-space{display:block!important;height:max(88px,var(--header-height,88px));background:#171717}
+    @media(max-width:1023px){#shopify-section-{{ section.id }} .iq-coat-space{height:max(64px,var(--header-height,64px))}}
+    #CoatHero-{{ section.id }}{max-width:none;padding:0;background:#f3f3f1;display:grid;grid-template-columns:min(44vw,520px) minmax(0,650px);gap:clamp(34px,5vw,88px);align-items:center;justify-content:center}
+    #CoatHero-{{ section.id }} .iq-coat-video__media{position:relative;max-width:none;margin:0}
+    #CoatHero-{{ section.id }} video{object-fit:contain}
+    #CoatHero-{{ section.id }} .iq-coat-video__copy{padding:32px 28px 32px 0}
+    #CoatHero-{{ section.id }} .iq-coat-eyebrow{font:700 14px/1.3 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+    #CoatHero-{{ section.id }} .iq-coat-title{margin:14px 0 0;font:italic 800 clamp(30px,3.55vw,54px)/1.06 Montserrat,sans-serif;letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance;color:#171717}
+    #CoatHero-{{ section.id }} .iq-coat-title span{display:block;color:#a51d1b}
+    #CoatHero-{{ section.id }} .iq-coat-video__body{font-size:clamp(17px,1.35vw,21px);max-width:42ch}
+    #CoatHero-{{ section.id }} .iq-coat-music{position:absolute;bottom:62px;left:14px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 15px;border-radius:99px;background:#171717;color:#fff;font:700 15px/1.2 Archivo,sans-serif;text-transform:none;cursor:pointer;border:1px solid #fff}
+    #CoatHero-{{ section.id }} .iq-coat-music[hidden]{display:none}
+    #CoatHero-{{ section.id }} .iq-coat-music:focus-visible{outline:3px solid #a51d1b;outline-offset:3px}
+    #CoatHero-{{ section.id }} .iq-coat-rating{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:18px;font:700 14px/1.4 Archivo,sans-serif}
+    #CoatHero-{{ section.id }} .iq-coat-rating b{color:#ffb400}
+    @media(max-width:749px){
+      #CoatHero-{{ section.id }}{grid-template-columns:100%;gap:0;text-align:center}
+      #CoatHero-{{ section.id }} .iq-coat-video__media{width:min(100%,44svh);max-width:420px;margin:auto}
+      #CoatHero-{{ section.id }} .iq-coat-video__copy{padding:18px 14px 20px}
+      #CoatHero-{{ section.id }} .iq-coat-eyebrow{font-size:12px}
+      #CoatHero-{{ section.id }} .iq-coat-title{font-size:clamp(23px,6.6vw,34px);margin-top:8px}
+      #CoatHero-{{ section.id }} .iq-coat-video__body{font-size:16px;line-height:1.35;margin:10px auto 0}
+      #CoatHero-{{ section.id }} .iq-coat-video__link{margin-top:14px}
+      #CoatHero-{{ section.id }} .iq-coat-rating{margin-top:12px;font-size:13px;justify-content:center}
+      #CoatHero-{{ section.id }} .iq-coat-music{bottom:56px;left:10px;padding:7px 12px;font-size:14px}
+    }
+  </style>
+  {% if section.index == 1 %}
+    <div class="iq-coat-space" aria-hidden="true">&#8203;</div>
+  {% endif %}
+  <section class="iq-coat-video" id="CoatHero-{{ section.id }}" aria-labelledby="CoatVideo-{{ section.id }}">
+    <div class="iq-coat-video__media">
+      <iq-magdock-loop data-auto="{{ s.autoplay }}">
+        {{ film | video_tag: controls: true, autoplay: false, loop: s.autoplay, muted: s.autoplay, playsinline: true, preload: 'none', poster: poster_url, image_size: '900x', aria-label: s[alt_key] }}
+      </iq-magdock-loop>
+    {% if s.poster_mobile != blank %}
+      <script>
+        (() => {
+          const video = document.currentScript.previousElementSibling.querySelector('video');
+          if (!video) return;
+          const mobile = window.matchMedia('(max-width:749px)');
+          const desktop = video.poster;
+          const update = () => { video.poster = mobile.matches ? {{ s.poster_mobile | image_url: width: 900 | json }} : desktop; };
+          update();
+          const listener = () => {
+            if (video.isConnected) update();
+            else mobile.removeEventListener('change', listener);
+          };
+          mobile.addEventListener('change', listener);
+        })();
+      </script>
+    {% endif %}
+      <button class="iq-coat-music" type="button" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path fill="currentColor" d="M6 4l13 8L6 20z"/></svg>
+        {% if suffix == '_en' %}Play with music{% else %}Video mit Musik{% endif %}
+      </button>
+    </div>
+    <div class="iq-coat-video__copy">
+      <div class="iq-coat-eyebrow">{{ s[label_key] | escape }}</div>
+      {% if section.index == 1 %}
+        <h1 class="iq-coat-title" id="CoatVideo-{{ section.id }}">{% render 'iq-home-copy', data: s, field: heading_key %} <span>{% render 'iq-home-copy', data: s, field: accent_key %}</span></h1>
+      {% else %}
+        <h2 class="iq-coat-title" id="CoatVideo-{{ section.id }}">{% render 'iq-home-copy', data: s, field: heading_key %} <span>{% render 'iq-home-copy', data: s, field: accent_key %}</span></h2>
+      {% endif %}
+      <div class="iq-coat-video__body">{% render 'iq-home-copy', data: s, field: body_key, rich: true %}</div>
+      {% if s.product != blank and s[button_key] != blank %}<a class="iq-coat-video__link" href="{{ s.product.url }}">{{ s[button_key] | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+      {% if s[reviews_key] != blank %}<div class="iq-coat-rating"><span><b aria-hidden="true">★★★★★</b> {{ s[reviews_key] | escape }}</span><span>{{ s[followers_key] | escape }}</span></div>{% endif %}
+    </div>
+    <script>
+      (() => {
+        const root = document.currentScript.closest('section');
+        const video = root.querySelector('video');
+        const button = root.querySelector('.iq-coat-music');
+        if (!video || !button) return;
+        const auto = video.closest('iq-magdock-loop').dataset.auto === 'true';
+        function sync() { button.hidden = auto ? (!video.muted && video.volume > 0) : (!video.paused || (!video.ended && video.currentTime > 0)); }
+        video.addEventListener('play', sync);
+        video.addEventListener('ended', sync);
+        button.addEventListener('click', () => {
+          if (video.readyState > 0) video.currentTime = 0;
+          video.muted = false;
+          if (!video.volume) video.volume = 1;
+          video.play().catch(sync);
+          sync();
+        });
+        video.addEventListener('volumechange', sync);
+        if (!auto) video.muted = false;
+        sync();
+      })();
+    </script>
+  </section>
+{% else %}
 <section class="iq-coat-video" aria-labelledby="CoatVideo-{{ section.id }}">
   <div class="iq-coat-video__media">
     {%- assign poster_url = poster | image_url: width: 900 -%}
     <iq-magdock-loop data-auto="{{ s.autoplay }}">
       {{ film | video_tag: controls: true, autoplay: false, loop: true, muted: true, playsinline: true, preload: 'none', poster: poster_url, image_size: '900x', aria-label: s[alt_key] }}
     </iq-magdock-loop>
+    {% if s.poster_mobile != blank %}
+      <script>
+        (() => {
+          const video = document.currentScript.previousElementSibling.querySelector('video');
+          if (!video) return;
+          const mobile = window.matchMedia('(max-width:749px)');
+          const desktop = video.poster;
+          const update = () => { video.poster = mobile.matches ? {{ s.poster_mobile | image_url: width: 900 | json }} : desktop; };
+          update();
+          const listener = () => {
+            if (video.isConnected) update();
+            else mobile.removeEventListener('change', listener);
+          };
+          mobile.addEventListener('change', listener);
+        })();
+      </script>
+    {% endif %}
   </div>
   <div class="iq-coat-video__copy">
-    <h2 id="CoatVideo-{{ section.id }}">{{ s[heading_key] | escape }} <span>{{ s[accent_key] | escape }}</span></h2>
-    {% if s[body_key] != blank %}<div class="iq-coat-video__body">{{ s[body_key] }}</div>{% endif %}
+    <h2 id="CoatVideo-{{ section.id }}">{% render 'iq-home-copy', data: s, field: heading_key %} <span>{% render 'iq-home-copy', data: s, field: accent_key %}</span></h2>
+    {% if s[body_key] != blank %}<div class="iq-coat-video__body">{% render 'iq-home-copy', data: s, field: body_key, rich: true %}</div>{% endif %}
     <ul>
       {%- for i in (1..3) -%}
         {%- assign point_key = 'point_' | append: i | append: suffix -%}
-        {%- if s[point_key] != blank %}<li>{{ s[point_key] | escape }}</li>{% endif -%}
+        {%- if s[point_key] != blank %}<li>{% render 'iq-home-copy', data: s, field: point_key %}</li>{% endif -%}
       {%- endfor -%}
     </ul>
     {% if s.product != blank and s[button_key] != blank %}<a class="iq-coat-video__link" href="{{ s.product.url }}">{{ s[button_key] | escape }} <span aria-hidden="true">→</span></a>{% endif %}
   </div>
 </section>
 {% endif %}
+{% endif %}
 {% schema %}
 {
   "name": "IQ Mantel-Video",
   "settings": [
+    {"type":"header","content":"Farben · leer für bisheriges Design"},
+    {"type":"color","id":"iq_text","label":"Text"},
+    {"type":"color","id":"iq_title","label":"Überschriften"},
+    {"type":"color","id":"iq_accent","label":"Akzente"},
+    {"type":"color","id":"iq_bg","label":"Hintergrund"},
+    {"type":"image_picker","id":"poster_mobile","label":"Vorschaubild mobil"},
+    {"type":"header","content":"Mobil · leer für Desktoptext"},
+    {"type":"textarea","id":"m_heading_de","label":"Überschrift DE"},
+    {"type":"textarea","id":"m_heading_en","label":"Überschrift EN"},
+    {"type":"textarea","id":"m_accent_de","label":"Hervorhebung DE"},
+    {"type":"textarea","id":"m_accent_en","label":"Hervorhebung EN"},
+    {"type":"richtext","id":"m_body_de","label":"Text DE"},
+    {"type":"richtext","id":"m_body_en","label":"Text EN"},
+    {"type":"text","id":"m_point_1_de","label":"Punkt 1 DE","visible_if":"{{ section.settings.coat_hero == false }}"},
+    {"type":"text","id":"m_point_1_en","label":"Punkt 1 EN","visible_if":"{{ section.settings.coat_hero == false }}"},
+    {"type":"text","id":"m_point_2_de","label":"Punkt 2 DE","visible_if":"{{ section.settings.coat_hero == false }}"},
+    {"type":"text","id":"m_point_2_en","label":"Punkt 2 EN","visible_if":"{{ section.settings.coat_hero == false }}"},
+    {"type":"text","id":"m_point_3_de","label":"Punkt 3 DE","visible_if":"{{ section.settings.coat_hero == false }}"},
+    {"type":"text","id":"m_point_3_en","label":"Punkt 3 EN","visible_if":"{{ section.settings.coat_hero == false }}"},
+    {"type":"checkbox","id":"coat_hero","label":"Als Startseiten-Hero verwenden","default":false},
+    {"type":"text","id":"label_de","label":"Produktzeile · DE"},
+    {"type":"text","id":"reviews_de","label":"Bewertungen · DE"},
+    {"type":"text","id":"followers_de","label":"Follower · DE"},
+    {"type":"text","id":"label_en","label":"Produktzeile · EN"},
+    {"type":"text","id":"reviews_en","label":"Bewertungen · EN"},
+    {"type":"text","id":"followers_en","label":"Follower · EN"},
     { "type": "video", "id": "video", "label": "Video (4:5)" },
     { "type": "image_picker", "id": "poster", "label": "Startbild" },
     { "type": "checkbox", "id": "autoplay", "label": "Stumm automatisch in Schleife abspielen", "default": true },

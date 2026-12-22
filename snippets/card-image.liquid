@@ -47,10 +47,15 @@
               height="{{ image_mobile.height }}"
             >
           {%- endif -%}
+          {%- assign iq_card_alt = image.alt -%}
+          {%- if request.locale.iso_code == 'en' and iq_card_alt != blank -%}
+            {%- capture iq_card_alt -%}{% render 'iq-en-media-label', label: image.alt %}{%- endcapture -%}
+          {%- endif -%}
           {{
             image
             | image_url: width: 1100
             | image_tag:
+              alt: iq_card_alt,
               loading: 'lazy',
               class: 'motion-reduce absolute inset-0 w-full h-full hover-scale-up',
               widths: '165, 360, 535, 750, 940, 1100',

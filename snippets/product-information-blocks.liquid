@@ -200,7 +200,11 @@
             class="product__block product__block--{{ block.type }}"
             {{ block.shopify_attributes }}
           >
-            {{ block.settings.custom_liquid }}
+            {%- if request.locale.iso_code == 'en' and product.template_suffix == 'e-book-variante' -%}
+              {{ block.settings.custom_liquid | replace: 'E-BOOK kaufen', 'Buy e-book' }}
+            {%- else -%}
+              {{ block.settings.custom_liquid }}
+            {%- endif -%}
           </div>
         {%- when 'collapsible_tab' -%}
           {%- comment -%} [Hamza 2026-10-19] hide the tab if it has no content (e.g. Fit & Sizing without custom.grosentabelle) {%- endcomment -%}

@@ -46,7 +46,11 @@
               class="block rich-text__text rte {{ block.settings.text_size }}"
               {{ block.shopify_attributes }}
             >
-              {{ block.settings.text }}
+              {% if request.locale.iso_code == 'en' and section.id contains 'rich_text_JNM38a' %}
+                {{ block.settings.text | replace: 'Performance Gear für echten Hundesport.', 'Performance gear for dog sports.' }}
+              {% else %}
+                {{ block.settings.text }}
+              {% endif %}
             </motion-element>
             {%- assign motion_delay = motion_delay | plus: 50 -%}
           {% when 'button' %}

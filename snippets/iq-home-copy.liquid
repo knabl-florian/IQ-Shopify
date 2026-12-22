@@ -1,0 +1,28 @@
+{% doc %}
+  Uses the full localized value when its optional mobile equivalent is blank.
+  @param {object} data - Settings of the section or block
+  @param {string} field - Localized field id
+  @param {boolean} [lines] - Keep manual title line breaks
+  @param {boolean} [rich] - Existing Shopify rich text field
+  @param {string} [value] - Optional display excerpt
+{% enddoc %}
+{%- liquid
+  assign short_id = 'm_' | append: field
+  assign small = data[short_id]
+  assign full = value | default: data[field]
+  unless rich
+    assign full = full | escape
+    assign small = small | escape
+    if lines
+      assign full = full | newline_to_br
+      assign small = small | newline_to_br
+    endif
+  endunless
+-%}
+{%- if small == blank -%}
+  {{- full -}}
+{%- elsif rich -%}
+  <div class="iqhc-long">{{ full }}</div><div class="iqhc-short">{{ small }}</div>
+{%- else -%}
+  <iq-full class="iqhc-long">{{ full }}</iq-full><iq-short class="iqhc-short">{{ small }}</iq-short>
+{%- endif -%}

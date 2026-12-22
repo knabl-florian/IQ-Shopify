@@ -53,6 +53,11 @@
   data-id="{{ section.id }}"
 >
   <div class="section__wrapper">
+    {%- assign iq_contact_en = false -%}
+    {%- if request.locale.iso_code == 'en' and section.id contains 'collapsible_tabs_mL4gc4' -%}
+      {%- assign iq_contact_en = true -%}
+    {%- endif -%}
+    {%- capture iq_tabs_title -%}
     {% render 'section-heading',
       section_settings: section.settings,
       header_layout: header_layout,
@@ -62,6 +67,12 @@
       button_label: button_label,
       description_size: section.settings.text_size
     %}
+    {%- endcapture -%}
+    {% if iq_contact_en %}
+      {{ iq_tabs_title | replace: 'Bitte wähle Dein Anliegen', 'Choose a topic' }}
+    {% else %}
+      {{ iq_tabs_title }}
+    {% endif %}
     <motion-element class="section__content block" data-motion="fade-up">
       <div class="collapsible-tabs__wrapper f-flex f-grid--gap-{{ section.settings.column_gap }} f-grid--row-gap-{{ section.settings.row_gap }}">
         {%- if image_block -%}
@@ -126,7 +137,34 @@
                           {% if block.settings.icon != 'none' %}
                             {% render 'icons', icon: block.settings.icon, size: item_icon_size %}
                           {%- endif -%}
-                          <h2 class="{{ item_trigger_class }} inline-richtext">{{ block.settings.heading }}</h2>
+                          {%- liquid
+                            assign iq_topic = block.settings.heading
+                            if iq_contact_en
+                              case iq_topic
+                                when 'Bestellung / Lieferung'
+                                  assign iq_topic = 'Order or delivery'
+                                when 'Retoure / Umtausch'
+                                  assign iq_topic = 'Return or exchange'
+                                when 'Reklamation / Produktmangel'
+                                  assign iq_topic = 'Complaint or faulty item'
+                                when 'Größen / Produktberatung'
+                                  assign iq_topic = 'Sizing or product advice'
+                                when 'Zahlung / Rechnung'
+                                  assign iq_topic = 'Payment or invoice'
+                                when 'Gutscheine'
+                                  assign iq_topic = 'Gift cards'
+                                when 'Behördenanfrage'
+                                  assign iq_topic = 'Public sector enquiries'
+                                when 'Händleranfrage'
+                                  assign iq_topic = 'Retailer enquiries'
+                                when 'Vereinsanfragen'
+                                  assign iq_topic = 'Club enquiries'
+                                when 'Sonstiges'
+                                  assign iq_topic = 'Other topics'
+                              endcase
+                            endif
+                          -%}
+                          <h2 class="{{ item_trigger_class }} inline-richtext">{{ iq_topic }}</h2>
                         </div>
                         {%- render 'icon-plus-toggle' -%}
                       </summary>

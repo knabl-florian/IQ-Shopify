@@ -1,0 +1,86 @@
+.iqtr {color:#171717;padding:clamp(38px,5vw,78px) 0}
+.iqtr--mag,.iqtr--tips,.iqtr--jacket {background:#f3f3f1}
+.iqtr-inner {width:min(88%,1280px);margin:auto}
+.iqtr-grid {display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"picture head" "picture detail";gap:0 clamp(28px,4vw,70px);align-items:center}
+.iqtr-top {grid-area:head;align-self:end}
+.iqtr-copy {grid-area:detail;align-self:start;min-width:0}
+.iqtr-media {grid-area:picture;min-width:0;position:relative}
+.iqtr [hidden]{display:none!important}
+.iqtr h2 {font:italic 800 clamp(26px,3vw,46px)/1.07 Montserrat,sans-serif;letter-spacing:-.03em;text-transform:uppercase;margin:0;text-align:left}
+.iqtr h2 span,.iqtr-small strong,.iqtr .iqtr-tag,.iqtr-guides span,.iqtr-links span,.iqtr-ball span {color:#a51d1b}
+.iqtr h2 span {display:block}
+.iqtr p,.iqtr li {font:400 clamp(16px,1.21vw,19px)/1.43 Archivo,sans-serif;margin:13px 0}
+.iqtr p.iqtr-tag {font:700 13px/1.3 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.1em;margin:0 0 14px}
+.iqtr .iqtr-small {font-size:14px}
+.iqtr .iqtr-small a {text-decoration:underline;text-underline-offset:2px}
+.iqtr picture,.iqtr-media img,.iqtr video {display:block;width:100%;height:auto;object-fit:cover}
+.iqtr--mag .iqtr-media {width:min(100%,510px);margin:auto}
+.iqtr--mag video,.iqtr--mag img {aspect-ratio:4/5}
+.iqtr--mag video {object-fit:contain;background:#171717}
+.iqtr ul {list-style:none;padding:0;margin:6px 0 22px}
+.iqtr li {padding:10px 0 10px 26px;position:relative;margin:0;border-bottom:1px solid #dcdbd7}
+.iqtr li::before {content:"✓";position:absolute;left:0;color:#a51d1b;font-weight:700}
+.iqtr li b,.iqtr-ball b {display:block}
+.iqtr--vest .iqtr-grid {grid-template-columns:1.06fr 1fr;grid-template-areas:"head picture" "detail picture"}
+.iqtr--vest .iqtr-media {max-width:565px}
+.iqtr--vest img,.iqtr--jacket .iqtr-media img {aspect-ratio:1}
+.iqtr-zoom {position:absolute;left:3%;bottom:3%;background:#fff;font-size:25px;padding:4px 10px}
+.iqtr-zoomed {margin:auto;max-height:94dvh;max-width:96vw;padding:10px;border:0;background:#fff}
+.iqtr-zoomed::backdrop {background:#171717bb}
+.iqtr-zoomed img{display:block;width:auto;max-width:90vw;max-height:80dvh;object-fit:contain}
+.iqtr-zoomed button {display:block;margin-left:auto;padding:10px;font:700 15px Archivo,sans-serif}
+.iqtr-nav {display:flex;flex-wrap:wrap;gap:0 20px;margin:12px 0 15px;border-bottom:1px solid #dcdbd7}
+.iqtr-nav button {font:700 16px/1.35 Archivo,sans-serif;text-transform:none;letter-spacing:normal;color:#171717;padding:10px 0;min-height:44px;background:transparent;border:0;border-bottom:3px solid transparent;cursor:pointer}
+.iqtr-nav button[aria-pressed=true] {border-bottom-color:#a51d1b;color:#a51d1b}
+.iqtr--vest .iqtr-nav {justify-content:space-between;gap:0 8px}
+.iqtr-switch {display:grid;align-items:start}
+.iqtr-switch [data-tr-panel] {grid-area:1/1}
+.iqtr-switch [aria-hidden=true] {visibility:hidden}
+.iqtr-switch h3 {font:700 clamp(18px,1.45vw,23px)/1.2 Archivo,sans-serif;margin:0}
+.iqtr-switch p {margin:9px 0 12px}
+.iqtr--jacket .iqtr-grid {grid-template-columns:43% 1fr}
+.iqtr-ball,.iqtr-guides a,.iqtr-links a {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #dcdbd7;font:700 16px/1.4 Archivo,sans-serif}
+.iqtr-ball {border:0;border-top:1px solid #dcdbd7;margin-top:30px}
+.iqtr-ball img {width:min(20%,112px);height:auto}
+.iqtr-ball p {margin:4px 0}
+.iqtr-ball span {margin-left:auto}
+.iqtr--food img {aspect-ratio:1.15}
+.iqtr-links {display:flex;justify-content:space-between;gap:18px;border-top:1px solid #dcdbd7;margin-top:26px}
+.iqtr-links a {border:0}
+.iqtr--food .iqtr-switch a,.iqtr-blog {color:#a51d1b;font:700 16px/1.4 Archivo,sans-serif}
+.iqtr-blog {display:inline-block;margin:12px}
+.iqtr--tips img {aspect-ratio:1.26}
+.iqtr-guides {margin:18px 0 22px}
+@media(min-width:750px) and (max-width:1050px){
+  .iqtr-inner{width:92%}.iqtr h2{font-size:clamp(22px,2.9vw,31px)}.iqtr p,.iqtr li{font-size:15px}.iqtr-nav button{font-size:13px}
+}
+@media(max-width:749px){
+  .iqtr-inner {width:89%}
+  .iqtr .iqtr-grid {grid-template-columns:100%;grid-template-areas:"picture" "head" "detail"}
+  .iqtr--vest .iqtr-grid {grid-template-areas:"head" "picture" "detail"}
+  .iqtr .iqtr-media {width:100%;max-width:490px;margin:0 auto 20px}
+  .iqtr--vest .iqtr-media,.iqtr--mag .iqtr-media{max-width:370px;margin-bottom:8px}
+  .iqtr h2{font-size:clamp(22px,6.45vw,36px)}.iqtr p.iqtr-tag{font-size:11.5px}
+  .iqtr-nav button{font-size:clamp(13px,3.5vw,16px)}
+  .iqtr-links {display:block}.iqtr-links a{border-bottom:1px solid #dcdbd7}
+  .iqtr-ball p{font-size:14px}
+}
+@media(max-width:367px){.iqtr--vest .iqtr-nav button{flex:1 1 43%}}
+.iqtr--food [data-tr-media="0"] img{object-position:8% center}
+.iqtr--food [data-tr-media="1"] img{object-position:50% 88%}
+.iqtr--tips [data-tr-media="0"] img{object-position:50% center}
+.iqtr--tips [data-tr-media="1"] img{object-position:50% 59%}
+.iqtr-diagram{position:relative;width:100%;aspect-ratio:1;overflow:hidden;container-type:inline-size}
+.iqtr-diagram picture{position:absolute;width:87.5%;left:-17.2%;top:5.4%}
+.iqtr-diagram.iqtr-side picture{width:100%;left:-22.3%;top:0}
+.iqtr-diagram svg{position:absolute;inset:0;width:100%;height:auto}
+.iqtr-inset{position:absolute;top:40%;left:56.6%;width:39%;aspect-ratio:1;border:0.6cqw solid #a51d1b;border-radius:50%;overflow:hidden}
+.iqtr-inset img{position:absolute;max-width:none;left:-57%;top:-23.5%;width:214%}
+.iqtr-side .iqtr-inset img{width:222%;left:-62%;top:-67%}
+.iqtr-desc,.iqtr-hint{position:absolute;top:6%;left:55%;width:43%;font:400 3cqw/1.16 Archivo,sans-serif}
+.iqtr-desc b{font:700 4.7cqw/1.05 Archivo,sans-serif;display:block;margin-bottom:1.6cqw}
+.iqtr-desc b:after{content:'';display:block;border-bottom:.65cqw solid #a51d1b;width:11cqw;margin-top:1.5cqw}
+.iqtr-hint{top:82%;left:52%;width:48%;text-align:center}
+.iqtr-zoomed .iqtr-diagram{width:min(88vw,78dvh)}
+.iqtr-zoomed .iqtr-diagram img{max-height:none;max-width:none;height:auto}
+.iqtr-zoomed .iqtr-diagram picture img{width:100%}

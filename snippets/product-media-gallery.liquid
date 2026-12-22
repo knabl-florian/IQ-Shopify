@@ -571,6 +571,10 @@
         assign media_index = media_index | plus: 1
       -%}
 
+      {%- assign iq_thumb_alt = media.alt -%}
+      {%- if request.locale.iso_code == 'en' and iq_thumb_alt != blank -%}
+        {%- capture iq_thumb_alt -%}{% render 'iq-en-media-label', label: media.alt %}{%- endcapture -%}
+      {%- endif -%}
       {%- capture thumb_html -%}
         <div
           class="product__thumbs-item swiper-slide"
@@ -588,7 +592,7 @@
                   sizes: '(max-width: 767px) calc((100vw - 30px) / 4), (max-width: 1023px) 70px, 150px',
                   id: thumbnail_id,
                   is: 'image-lazy',
-                  alt: media.alt
+                  alt: iq_thumb_alt
                 | escape
               }}
             </div>

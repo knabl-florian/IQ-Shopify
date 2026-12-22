@@ -1,0 +1,262 @@
+{% comment %}IQ start page only. A changed review always takes precedence over its old excerpt.{% endcomment %}
+<style>
+#shopify-section-{{ section.id }} .iqz-wall .iqhc-short{display:none}@media(max-width:749px){#shopify-section-{{ section.id }} .iqz-wall .iqhc-long{display:none}#shopify-section-{{ section.id }} .iqz-wall .iqhc-short{display:contents}}
+{% if section.settings.iq_text != blank %}#shopify-section-{{ section.id }} .iqz-wall .iqz-say,#shopify-section-{{ section.id }} .iqz-wall .iqz-walltop,#shopify-section-{{ section.id }} .iqz-wall .iqz-turn,#shopify-section-{{ section.id }} .iqz-wall .iqz-turn span{color:{{ section.settings.iq_text }}}{% endif %}
+{% if section.settings.iq_title != blank %}#shopify-section-{{ section.id }} .iqz-wall .iqz-walltop h2{color:{{ section.settings.iq_title }}}{% endif %}
+{% if section.settings.iq_accent != blank %}#shopify-section-{{ section.id }} .iqz-wall .iqz-mark path{fill:{{ section.settings.iq_accent }}}{% endif %}
+{% if section.settings.iq_bg != blank %}#shopify-section-{{ section.id }} .iqz-wall{--iqz-background:{{ section.settings.iq_bg }}}{% endif %}
+</style>
+<iq-quote-strip class="iqz-wall" role="region" aria-labelledby="iqz-heading-{{ section.id }}">
+  <div class="iqz-wrap">
+    <div class="iqz-walltop">
+      <h2 id="iqz-heading-{{ section.id }}">{% if en %}{{ section.settings.strip_title_en | escape }}{% else %}{{ section.settings.strip_title_de | escape }}{% endif %}</h2>
+      <span>{% if en %}Tap a quote to read more{% else %}Zitat antippen und weiterlesen{% endif %}</span>
+    </div>
+    <div class="iqz-paint" id="iqz-list-{{ section.id }}" aria-live="polite">
+    {% for pos in (0..5) %}
+      {% liquid
+        assign excerpt = ''
+        assign entry = nil
+        case pos
+        when 0
+          assign author = section.settings.iqz_3_0
+          assign original = section.settings.iqz_3_3
+          assign product_label = section.settings.iqz_3_1
+          if en
+            assign original = section.settings.iqz_3_4
+            assign product_label = section.settings.iqz_3_2
+          endif
+          if en and original == '“The pouch is brilliant. I cannot believe the progress my dog has made with it.”'
+            assign excerpt = '“The pouch is brilliant.”'
+          elsif en == false and original == '„Die Tasche ist genial. Unglaublich, was für Fortschritte mein Hund damit gemacht hat.“'
+            assign excerpt = '„Die Tasche ist genial.“'
+          endif
+        when 1
+          assign entry = section.blocks | where: 'id', 'review0' | first
+          assign author = entry.settings.name
+          assign original = entry.settings.quote
+          assign product_label = entry.settings.context | split: ' · ' | first
+          if en
+            assign original = entry.settings.quote_en
+            assign product_label = entry.settings.context_en | split: ' · ' | first
+          endif
+        when 2
+          assign entry = section.blocks | where: 'id', 'review1' | first
+          assign author = entry.settings.name
+          assign original = entry.settings.quote
+          assign product_label = entry.settings.context | split: ' · ' | first
+          if en
+            assign original = entry.settings.quote_en
+            assign product_label = entry.settings.context_en | split: ' · ' | first
+          endif
+          if en and original == '“Two pouches turn into one big reward bag – brilliant for the front sit and retrieves.”'
+            assign excerpt = '“… brilliant for the front sit and retrieves.”'
+          elsif en == false and original == '„Aus zwei Taschen wird eine große Belohnungstasche – genial für Vorsitz und Apportieren.“'
+            assign excerpt = '„… genial für Vorsitz und Apportieren.“'
+          endif
+        when 3
+          assign author = section.settings.iqz_1_0
+          assign original = section.settings.iqz_1_3
+          assign product_label = section.settings.iqz_1_1
+          if en
+            assign original = section.settings.iqz_1_4
+            assign product_label = section.settings.iqz_1_2
+          endif
+          if en and original == '“Two compartments, one for treats and one for valuables. I move the pouch between my IQ jackets, so I never have to transfer the treats.”'
+            assign excerpt = '“… so I never have to transfer the treats.”'
+          elsif en == false and original == '„Zwei Fächer für Futter und Wertsachen. Die Tasche wechsle ich zwischen meinen IQ Jacken, so muss ich das Futter nicht umfüllen.“'
+            assign excerpt = '„… so muss ich das Futter nicht umfüllen.“'
+          endif
+        when 4
+          assign author = section.settings.iqz_5_0
+          assign original = section.settings.iqz_5_3
+          assign product_label = section.settings.iqz_5_1
+          if en
+            assign original = section.settings.iqz_5_4
+            assign product_label = section.settings.iqz_5_2
+          endif
+          if en and original == '“The zip-on extension is just what we need. We’re out on the training field in all weathers.”'
+            assign excerpt = '“The zip-on extension is just what we need.”'
+          elsif en == false and original == '„Durch die anzippbare Verlängerung genau das Richtige, da wir bei Wind und Wetter auf dem Hundeplatz stehen.“'
+            assign excerpt = '„Durch die anzippbare Verlängerung genau das Richtige …“'
+          endif
+        when 5
+          assign entry = section.blocks | where: 'id', 'review2' | first
+          assign author = entry.settings.name
+          assign original = entry.settings.quote
+          assign product_label = entry.settings.context | split: ' · ' | first
+          if en
+            assign original = entry.settings.quote_en
+            assign product_label = entry.settings.context_en | split: ' · ' | first
+          endif
+        endcase
+      %}
+      {% if original != blank %}
+        <button type="button" class="iqz-say iqz-say{{ pos }}" data-iqz-open="{{ pos }}" aria-haspopup="dialog" aria-controls="iqz-pop-{{ section.id }}" {% if entry %}{{ entry.shopify_attributes }}{% endif %}>
+          {% if pos == 0 or pos == 4 %}
+            <svg aria-hidden="true" class="iqz-mark" viewBox="0 0 300 80" preserveAspectRatio="none"><path fill="#a51d1b" d="M5 19L46 13 29 10 227 4 216 7 284 2 277 9 299 7 289 23 297 26 287 38 290 49 273 53 288 57 243 64 252 65 58 76 98 70 12 78 21 68 0 71 8 56 3 48 10 40 4 39 15 24Z"/><path stroke="#D93B36" d="M21 13L161 2M200 70L293 60M4 75L45 71" stroke-width="2"/></svg>
+          {% endif %}
+          <span>{%- assign quote_key = 'quote_' | append: pos | append: '_de' -%}{%- if en -%}{%- assign quote_key = 'quote_' | append: pos | append: '_en' -%}{%- endif -%}{%- assign full_quote = excerpt | default: original -%}{% render 'iq-home-copy', data: section.settings, field: quote_key, value: full_quote %}</span>
+          <b>{{ author | escape }} · {{ product_label | escape }}</b>
+          <template>{{ original | escape }}</template>
+        </button>
+      {% endif %}
+    {% endfor %}
+    </div>
+    <button class="iqz-turn" type="button" data-iqz-more aria-controls="iqz-list-{{ section.id }}" data-back="{% if en %}← Back{% else %}← Zurück{% endif %}"><span>1 / 3</span> <b>{% if en %}More reviews →{% else %}Weitere Stimmen →{% endif %}</b></button>
+    <dialog class="iqz-pop" id="iqz-pop-{{ section.id }}" aria-labelledby="iqz-who-{{ section.id }}" aria-describedby="iqz-text-{{ section.id }}">
+      <form method="dialog"><button type="submit" aria-label="{% if en %}Close{% else %}Schließen{% endif %}">×</button></form>
+      <blockquote id="iqz-text-{{ section.id }}"></blockquote>
+      <p id="iqz-who-{{ section.id }}"></p>
+    </dialog>
+  </div>
+</iq-quote-strip>
+<script>
+  if (!customElements.get('iq-quote-strip')) {
+    customElements.define('iq-quote-strip', class extends HTMLElement {
+      constructor() {
+        super();
+        this.addEventListener('click', event => {
+          const btn = event.target.closest('button');
+          const dialog = this.querySelector('.iqz-pop');
+          if (btn?.hasAttribute('data-iqz-open')) {
+            dialog.querySelector('blockquote').textContent = btn.querySelector('template').content.textContent;
+            dialog.querySelector('p').textContent = btn.querySelector('b').textContent;
+            dialog.showModal();
+          } else if (btn?.hasAttribute('data-iqz-more')) {
+            const panel = this.querySelector('.iqz-paint');
+            const page = (Number(panel.dataset.page || 0) + 1) % 3;
+            if (page) panel.dataset.page = String(page);
+            else delete panel.dataset.page;
+            const label = btn.querySelector('b');
+            btn.dataset.forward ||= label.textContent;
+            label.textContent = page === 2 ? btn.dataset.back : btn.dataset.forward;
+            btn.querySelector('span').textContent = (page + 1) + ' / 3';
+          } else if (event.target === dialog) {
+            dialog.close();
+          }
+        });
+      }
+    });
+  }
+</script>
+<style>
+.iqz-wall{display:block;font:400 16px/1.48 Archivo,sans-serif}
+.iqz-wrap{width:min(88%,1280px);margin:auto}
+.iqz-walltop h2{margin:0;font:700 13px/1.48 Archivo,sans-serif;letter-spacing:.105em;text-transform:uppercase}
+.iqz-say,.iqz-turn{display:block;font:700 15px/1.3 Archivo,sans-serif;color:#fff;cursor:pointer;background:transparent;appearance:none;border:0;border-radius:0;text-transform:none;min-height:44px;margin:0}
+.iqz-wall button:focus-visible{outline:3px solid #D93B36;outline-offset:3px}
+.iqz-pop{position:fixed;inset:0;max-height:90vh;background:white;color:#171717;border:0;width:min(90vw,600px);padding:56px 32px 38px;margin:auto;text-align:left}
+.iqz-pop:not([open]){display:none}
+.iqz-pop::backdrop{background:#171717cc}
+.iqz-pop form{position:absolute;top:6px;right:6px;margin:0}
+.iqz-pop button{cursor:pointer;background:white;font:700 24px/1 Archivo,sans-serif;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #dcdbd7;color:#171717}
+.iqz-pop blockquote{margin:0 0 16px;padding:0;border:none;font:700 clamp(20px,2vw,26px)/1.22 Archivo,sans-serif}
+.iqz-pop p{margin:0;color:#a51d1b;font:700 14px/1.35 Archivo,sans-serif}
+.iqz-wall{background:var(--iqz-background,#171717);color:white;position:relative;overflow:hidden;padding:22px 0 27px;background-image:radial-gradient(#ffffff26 1px,transparent 1.4px),linear-gradient(112deg,#17171700 1%,var(--iqz-background,#171717) 25%,var(--iqz-background,#171717) 83%,#17171700 98%);background-size:7px 7px,100% 100%}
+
+.iqz-wall:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 0%,var(--iqz-background,#171717) 19%,var(--iqz-background,#171717) 77%,transparent);pointer-events:none}
+
+.iqz-wall .iqz-wrap{position:relative}
+.iqz-walltop{display:flex;justify-content:space-between;font-size:13px;align-items:center;color:#dcdbd7;padding-bottom:10px}
+.iqz-walltop h2{color:white;margin:0}
+.iqz-walltop h2:before{content:'';display:inline-block;width:25px;border-top:3px solid #D93B36;margin-right:10px;vertical-align:middle;transform:rotate(-8deg)}
+
+.iqz-paint{display:grid;grid-template-columns:30fr 36fr 30fr;gap:13px 3%;align-items:center}
+
+.iqz-say{position:relative;isolation:isolate;line-height:1.04;transform:rotate(-3deg);padding:9px 5px;text-align:center;font-size:clamp(17px,1.52vw,24px);text-wrap:balance;letter-spacing:-.02em}
+
+.iqz-say span{display:block}
+.iqz-say b{display:block;margin-top:8px;font:400 13px/1.1 Archivo;letter-spacing:.01em}
+.iqz-say:hover{text-decoration:none}
+.iqz-say:hover b{text-decoration:underline;text-underline-offset:3px}
+
+.iqz-say0 span,.iqz-say2 span,.iqz-say4 span{font:italic 800 clamp(18px,1.65vw,26px)/1.03 Montserrat;text-transform:uppercase;letter-spacing:-.04em}
+
+.iqz-say0 span{font-size:clamp(20px,2.1vw,32px)}
+.iqz-say1,.iqz-say5{transform:rotate(2deg)}
+.iqz-say2{transform:rotate(-4deg)}
+.iqz-say3{transform:rotate(1deg)}
+.iqz-say4{transform:rotate(-2deg)}
+.iqz-say5{font-size:clamp(16px,1.4vw,22px)}
+.iqz-mark{position:absolute;inset:-5% 0;width:100%;height:111%;z-index:-1}
+
+.iqz-say1:after,.iqz-say2:after,.iqz-say3:after{content:'';position:absolute;bottom:19px;left:15%;width:70%;height:7px;border-top:3px solid #D93B36;border-radius:60%;transform:rotate(-2deg);z-index:-1}
+.iqz-say3:after{transform:rotate(1deg);width:45%;left:34%}
+.iqz-say2:after{width:44%;left:37%;border-top-width:5px}
+
+.iqz-turn{display:none}
+.iqz-say0:before,.iqz-say5:before{content:'';position:absolute;top:-4px;right:0;background:#D93B36;width:22px;height:28px;clip-path:polygon(0 75%,13% 0,28% 7%,10% 75%,73% 10%,87% 22%,22% 84%,100% 59%,100% 72%,14% 100%)}
+.iqz-say5:before{transform:rotate(235deg);left:-10px;top:40%}
+
+@media(max-width:980px){.iqz-walltop{font-size:12px}
+.iqz-paint{gap:12px 4%}
+.iqz-say b{font-size:12px}
+.iqz-say0:before,.iqz-say5:before{display:none}
+}
+
+@media(max-width:749px){
+.iqz-wall{padding:18px 0 5px}
+.iqz-walltop{font-size:11px;gap:10px}
+.iqz-walltop h2{font-size:10px}
+.iqz-walltop h2:before{width:15px;margin-right:6px}
+.iqz-paint{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+.iqz-say{width:94%;padding:7px 0;font-size:17px}
+.iqz-say0,.iqz-say3{width:86%;align-self:start}
+.iqz-say1,.iqz-say4{align-self:end}
+.iqz-say2,.iqz-say5{align-self:start}
+.iqz-say b{font-size:12px;margin-top:5px}
+.iqz-say0 span{font-size:clamp(18px,5.1vw,23px)}
+.iqz-say2 span,.iqz-say4 span{font-size:17px}
+.iqz-paint .iqz-say{display:none}
+.iqz-paint:not([data-page]) .iqz-say:nth-child(-n+2),.iqz-paint[data-page="1"] .iqz-say:nth-child(n+3):nth-child(-n+4),.iqz-paint[data-page="2"] .iqz-say:nth-child(n+5){display:block}
+.iqz-say1:after,.iqz-say2:after,.iqz-say3:after{bottom:13px}
+.iqz-say0:before{display:block;right:0;top:-8px}
+.iqz-say2{transform:rotate(-2deg)}
+.iqz-turn{display:block;margin-left:auto;font-size:13px;padding:6px 0 6px 12px}
+}
+
+@media(max-width:360px){.iqz-walltop{font-size:10px}
+.iqz-walltop h2{font-size:9px}
+}
+
+
+.iqz-say0:before{display:none}
+.iqz-say4 span{font-size:clamp(15px,1.38vw,22px)}
+.iqz-say4{padding-inline:6%}
+.iqz-say5:before{left:-16px}
+.iqz-say1:after,.iqz-say2:after,.iqz-say3:after{bottom:17px}
+
+@media(max-width:749px){.iqz-say1:after,.iqz-say2:after,.iqz-say3:after{bottom:12px}
+.iqz-say4{padding:9px 5%}
+.iqz-say1,.iqz-say5{font-size:16px}
+.iqz-say0:before{display:block;left:-12px;top:-10px;transform:rotate(-82deg);width:18px;height:20px}
+.iqz-walltop{padding-bottom:16px}
+.iqz-say2{margin-top:5px}
+}
+
+.iqz-say1:after,.iqz-say2:after,.iqz-say3:after{bottom:21px}
+.iqz-say b{margin-top:11px}
+@media(max-width:749px){.iqz-say1:after,.iqz-say2:after,.iqz-say3:after{bottom:16px}
+.iqz-say b{margin-top:8px}
+}
+
+@media(max-width:749px){.iqz-wrap{width:89%}}
+.iqz-wall .iqz-say,.iqz-wall .iqz-turn{height:auto!important;max-height:none;white-space:normal;overflow:visible}
+.iqz-wall .iqz-say{min-height:max-content;flex:none}
+.iqz-wall .iqz-paint{grid-auto-rows:max-content;row-gap:19px}
+.iqz-wall .iqz-say span,.iqz-wall .iqz-say b{height:auto;max-height:none}
+.iqz-wall .iqz-turn span{color:#dcdbd7;font-weight:400;margin-right:15px}
+@media(max-width:749px){
+.iqz-wall{padding:14px 0 3px}
+.iqz-wall .iqz-wrap{width:85%;max-width:455px}
+.iqz-wall .iqz-paint{row-gap:6px;min-height:144px;justify-content:center}
+.iqz-walltop{padding-bottom:8px}
+.iqz-wall .iqz-say{padding-block:6px;width:92%}
+.iqz-wall .iqz-say0{width:83%}
+.iqz-wall .iqz-say0 span{font-size:clamp(16px,4.55vw,20px)}
+.iqz-wall .iqz-say b{font-size:12px}
+.iqz-wall .iqz-say1,.iqz-wall .iqz-say3,.iqz-wall .iqz-say5{font-size:15px;align-self:end}
+.iqz-wall .iqz-turn{min-height:44px;font-size:12px}
+}
+</style>
