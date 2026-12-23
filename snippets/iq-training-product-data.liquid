@@ -1,0 +1,80 @@
+{% doc %}
+  Adds localized data to the existing Shopify product group. Preserve the native
+  IDs shared with Judge.me, variant offers, image URLs and the IQ GTIN filter.
+  @param {product} product - IQ vest 4.0, winter parka or zip-off coat.
+{% enddoc %}
+{%- capture native_data -%}
+  {%- if product.id == 10709846491400 -%}
+    {{- product | structured_data -}}
+  {%- else -%}
+    {%- render 'iq-product-identifier-schema', product: product -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- liquid
+  assign lang = request.locale.iso_code | slice: 0, 2
+  case product.id
+    when 10709846491400
+      assign summary = 'Hundesportweste mit patentierter Brusttasche für die Belohnung aus der Körpermitte. Die Rückentasche lässt sich für ein Apportierholz vergrößern. Zwei MOLLE-Schlaufen nehmen die separat erhältliche MagDock-Futtertasche auf.'
+      if lang == 'en'
+        assign summary = 'Dog training vest with a patented chest pocket for rewarding your dog from the centre of your body. The back pocket expands to hold a retrieve dumbbell. Two MOLLE loops take the optional MagDock treat pouch.'
+      endif
+    when 10709846688008
+      assign summary = 'Warm gefütterter Unisex-Winterparka für lange Wartezeiten beim Hundetraining. Mit getrennten Futter- und Handwärmfächern, XL-Rückentasche und Zwei-Wege-Reißverschluss. Die MagDock-Futtertasche ist separat erhältlich.'
+      if lang == 'en'
+        assign summary = 'Insulated unisex winter parka for long waits at dog training. Separate treat and hand-warmer pockets, an extra-large back pocket and a two-way zip. The MagDock treat pouch is sold separately.'
+      endif
+    when 10709846753544
+      assign summary = 'Gefütterter Damen-Wintermantel für Spaziergänge und Hundetraining. Das abnehmbare Unterteil passt in die XL-Rückentasche. So wird der lange Mantel zum kurzen Parka. Die MagDock-Futtertasche ist separat erhältlich.'
+      if lang == 'en'
+        assign summary = 'Insulated winter coat for women walking and training their dogs. Unzip the lower section and stow it in the extra-large back pocket to turn the long coat into a short parka. The MagDock treat pouch is sold separately.'
+      endif
+  endcase
+
+  # Fail back to Shopify unchanged if the serialized product group changes shape.
+  assign group_parts = native_data | split: ',"hasVariant":['
+  assign head = group_parts.first | split: ',"description":'
+  assign items = group_parts.last | split: '"@type":"Product",'
+  assign expected = product.variants.size | plus: 1
+  assign valid = false
+  if group_parts.size == 2 and head.size == 2 and items.size == expected and summary != blank
+    if lang == 'de' or lang == 'en'
+      assign valid = true
+    endif
+  endif
+-%}
+{%- if valid -%}
+  {%- capture enriched -%}
+    {{- head.first -}},"description":{{ summary | json }},"variesBy":["https://schema.org/size"],"hasVariant":[{{- items.first -}}
+    {%- for part in items offset: 1 -%}
+      {%- liquid
+        assign offer_parts = part | split: '"@type":"Offer",'
+        assign variant_id = offer_parts.first | split: '?variant=' | last | split: '#offer' | first | plus: 0
+        assign item = product.variants | where: 'id', variant_id | first
+        if item == blank or offer_parts.size != 2 or item.option1 == blank
+          assign valid = false
+          break
+        endif
+        assign shade = item.option2
+        assign variant_data = offer_parts.first
+        if lang == 'en' and shade == 'Anthrazit'
+          assign shade = 'Anthracite'
+          assign variant_data = variant_data | replace: ' Anthrazit"', ' Anthracite"'
+        endif
+      -%}
+      {%- capture detail -%}{{ product.title }}, {% if lang == 'en' %}size{% else %}Größe{% endif %} {{ item.option1 }}{% if shade != blank %}, {{ shade }}{% endif %}. {{ summary }}{%- endcapture -%}
+      "@type":"Product","size":{{ item.option1 | json }},
+      {%- if shade != blank -%}"color":{{ shade | json }},{%- endif -%}
+      "description":{{ detail | json }},
+      {{- variant_data -}}"@type":"Offer",
+      {%- if localization.country.iso_code == 'DE' and cart.currency.iso_code == 'EUR' -%}
+        {%- comment -%}German standard delivery for one item. No delivery-time guarantee. Voluntary returns for ordinary uncustomized apparel.{%- endcomment -%}
+        {%- if item.weight > 0 and item.weight < 30000 -%}
+          "shippingDetails":{"@type":"OfferShippingDetails","shippingDestination":{"@type":"DefinedRegion","addressCountry":"DE"},"shippingRate":{"@type":"MonetaryAmount","currency":"EUR","value":{% if item.price >= 15000 %}0{% else %}5.90{% endif %}}},
+        {%- endif -%}
+        "hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"DE","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":30,"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnFeesCustomerResponsibility"},
+      {%- endif -%}
+      {{- offer_parts.last -}}
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endif -%}
+{%- if valid -%}{{- enriched -}}{%- else -%}{{- native_data -}}{%- endif -%}

@@ -9,7 +9,7 @@
 .iqtr h2 {font:italic 800 clamp(26px,3vw,46px)/1.07 Montserrat,sans-serif;letter-spacing:-.03em;text-transform:uppercase;margin:0;text-align:left}
 .iqtr h2 span,.iqtr-small strong,.iqtr .iqtr-tag,.iqtr-guides span,.iqtr-links span,.iqtr-ball span {color:#a51d1b}
 .iqtr h2 span {display:block}
-.iqtr p,.iqtr li {font:400 clamp(16px,1.21vw,19px)/1.43 Archivo,sans-serif;margin:13px 0}
+.iqtr p,.iqtr li {font:400 15px/1.5 Archivo,sans-serif;margin:13px 0}
 .iqtr p.iqtr-tag {font:700 13px/1.3 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.1em;margin:0 0 14px}
 .iqtr .iqtr-small {font-size:14px}
 .iqtr .iqtr-small a {text-decoration:underline;text-underline-offset:2px}
@@ -30,7 +30,7 @@
 .iqtr-zoomed img{display:block;width:auto;max-width:90vw;max-height:80dvh;object-fit:contain}
 .iqtr-zoomed button {display:block;margin-left:auto;padding:10px;font:700 15px Archivo,sans-serif}
 .iqtr-nav {display:flex;flex-wrap:wrap;gap:0 20px;margin:12px 0 15px;border-bottom:1px solid #dcdbd7}
-.iqtr-nav button {font:700 16px/1.35 Archivo,sans-serif;text-transform:none;letter-spacing:normal;color:#171717;padding:10px 0;min-height:44px;background:transparent;border:0;border-bottom:3px solid transparent;cursor:pointer}
+.iqtr-nav button {font:700 16px/1.35 Archivo,sans-serif;text-transform:none;letter-spacing:normal;color:#171717;padding:10px 0;min-height:44px;background:transparent;border:0;border-radius:0;border-bottom:3px solid transparent;cursor:pointer}
 .iqtr-nav button[aria-pressed=true] {border-bottom-color:#a51d1b;color:#a51d1b}
 .iqtr--vest .iqtr-nav {justify-content:space-between;gap:0 8px}
 .iqtr-switch {display:grid;align-items:start}
@@ -52,7 +52,7 @@
 .iqtr--tips img {aspect-ratio:1.26}
 .iqtr-guides {margin:18px 0 22px}
 @media(min-width:750px) and (max-width:1050px){
-  .iqtr-inner{width:92%}.iqtr h2{font-size:clamp(22px,2.9vw,31px)}.iqtr p,.iqtr li{font-size:15px}.iqtr-nav button{font-size:13px}
+  .iqtr-inner{width:92%}.iqtr h2{font-size:clamp(22px,2.9vw,31px)}.iqtr-nav button{font-size:13px}
 }
 @media(max-width:749px){
   .iqtr-inner {width:89%}
@@ -63,7 +63,7 @@
   .iqtr h2{font-size:clamp(22px,6.45vw,36px)}.iqtr p.iqtr-tag{font-size:11.5px}
   .iqtr-nav button{font-size:clamp(13px,3.5vw,16px)}
   .iqtr-links {display:block}.iqtr-links a{border-bottom:1px solid #dcdbd7}
-  .iqtr-ball p{font-size:14px}
+  .iqtr p,.iqtr li{font-size:14px}
 }
 @media(max-width:367px){.iqtr--vest .iqtr-nav button{flex:1 1 43%}}
 .iqtr--food [data-tr-media="0"] img{object-position:8% center}

@@ -364,11 +364,14 @@ document.addEventListener('click', function (e) {
               var title = header.querySelector('.xb_checkbox_upsell_title');
               var subtitle = header.querySelector('.xb_checkbox_upsell_subtitle');
 
+              {% # MagDock keeps its localized XBoost offer title. %}
+              {%- unless product.id == 12082391908616 %}
               if (title) {
                 title.textContent = isEn
                   ? 'Recommended: Your training setup'
                   : 'Empfohlen: Dein Trainings-Setup';
               }
+              {%- endunless %}
 
               if (subtitle) {
                 var currentText = subtitle.textContent.trim();

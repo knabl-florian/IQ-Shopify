@@ -534,8 +534,8 @@
         | replace: 'Alle 235 Bewertungen lesen', 'Alle Bewertungen lesen'
         | replace: 'Read all 235 reviews', 'Read all reviews'
       }}
-    {%- elsif product.id == 10709846688008 or product.id == 10709846753544 -%}
-      {%- render 'iq-product-identifier-schema', product: product -%}
+    {%- elsif product.id == 10709846491400 or product.id == 10709846688008 or product.id == 10709846753544 -%}
+      {%- render 'iq-training-product-data', product: product -%}
     {%- else -%}
       {{ product | structured_data }}
     {%- endif -%}
@@ -1935,6 +1935,34 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Weste 3.0 – Hinweis zur 4.0"
+    },
+    {
+      "type": "text",
+      "id": "iq_vest_link_de",
+      "label": "Linktext Deutsch",
+      "default": "Deine Größe fehlt? Zur Hundesportweste 4.0"
+    },
+    {
+      "type": "textarea",
+      "id": "iq_vest_note_de",
+      "label": "Hinweis Deutsch",
+      "default": "Die Rückentasche lässt sich per Reißverschluss für ein Apportierholz vergrößern. An den beiden MOLLE-Schlaufen befestigst Du die separat erhältliche MagDock-Futtertasche."
+    },
+    {
+      "type": "text",
+      "id": "iq_vest_link_en",
+      "label": "Linktext Englisch",
+      "default": "Size sold out? See the 4.0 training vest"
+    },
+    {
+      "type": "textarea",
+      "id": "iq_vest_note_en",
+      "label": "Hinweis Englisch",
+      "default": "Unzip the back pocket to make room for a retrieve dumbbell. The two MOLLE loops take the optional MagDock treat pouch."
     },
     {
       "type": "header",
