@@ -33,6 +33,86 @@
 -%}
 {%- if iq_video_gift -%}
   {% render 'iq-gift-video', slide: first_block, hero: section %}
+{%- elsif section.blocks.size == 1 and first_block.settings.iq_parka_b and request.page_type == 'index' and first_block.settings.background != blank and first_block.settings.background_mobile != blank -%}
+  {%- liquid
+    assign pb = first_block.settings
+    assign locale = request.locale.iso_code | slice: 0, 2
+    unless locale == 'en'
+      assign locale = 'de'
+    endunless
+    assign intro = 'parka_intro_' | append: locale
+    assign main_label = 'parka_main_' | append: locale
+    assign second_label = 'parka_alt_' | append: locale
+    assign photo_alt = 'parka_photo_' | append: locale
+    assign pb_title = pb.title | strip_html
+    if pb.split_title
+      assign pb_title = pb_title | replace: '? ', '?<br>' | replace: '?&nbsp;', '?<br>'
+    endif
+  -%}
+  {%- capture pb_photo -%}
+    <picture class="iqpb-photo">
+      <source media="(max-width:767px)" sizes="100vw"
+        srcset="{{ pb.background_mobile | image_url: width: 400 }} 400w, {{ pb.background_mobile | image_url: width: 600 }} 600w, {{ pb.background_mobile | image_url: width: 800 }} 800w, {{ pb.background_mobile | image_url: width: 1000 }} 1000w, {{ pb.background_mobile | image_url: width: 1179 }} 1179w"
+        width="{{ pb.background_mobile.width }}" height="{{ pb.background_mobile.height }}">
+      {{ pb.background | image_url: width: 1920 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '800,1000,1200,1300,1440,1600,1920', alt: pb[photo_alt] }}
+    </picture>
+  {%- endcapture -%}
+  <style>
+    /* Static single-slide layout. Both layers share the same responsive photo. */
+    #shopify-section-{{ section.id }} .iqpb{--paper:#f3f3f1;color:#171717;background:var(--paper);position:relative;isolation:isolate;overflow:hidden;text-align:left}
+    .iqpb .iqpb-scene{position:relative;aspect-ratio:var(--desktop);width:100%;overflow:hidden}
+    .iqpb .iqpb-photo,.iqpb .iqpb-photo img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .iqpb .iqpb-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--paper),rgba(243,243,241,.61) 11%,rgba(243,243,241,.18) 26%,transparent 39%)}
+    .iqpb .iqpb-wall{position:absolute;inset:0 auto 0 0;overflow:hidden;width:36%;pointer-events:none;mask-image:linear-gradient(90deg,transparent 1%,rgba(0,0,0,.09) 21%,rgba(0,0,0,.34) 55%,rgba(0,0,0,.54) 81%,transparent 100%);z-index:1}
+    .iqpb .iqpb-wall img{position:absolute;top:0;left:-316%;width:555%;max-width:none;height:198%}
+    @media(min-width:768px){
+      #shopify-section-{{ section.id }} .iqpb .iqpb-wall img{object-fit:cover!important}
+    }
+    .iqpb .iqpb-body{position:absolute;left:5.2%;width:31%;top:52%;transform:translateY(-50%);z-index:2}
+    .iqpb .iqpb-eyebrow{margin:0 0 clamp(10px,1.17vw,19px);font:700 clamp(11px,.91vw,15px)/1.2 Archivo,sans-serif;color:#a51d1b;text-transform:uppercase;letter-spacing:.1em}
+    .iqpb h1.iqpb-heading{font:italic 800 clamp(24px,3vw,58px)/1.04 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:-.04em;word-break:normal;margin:0;color:inherit}
+    .iqpb .iqpb-lead{font:400 clamp(14px,1.25vw,21px)/1.34 Archivo,sans-serif;text-wrap:balance;margin:clamp(10px,1.1vw,21px) 0 0;color:inherit;max-width:43ch}
+    .iqpb .iqpb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(12px,1.1vw,22px);margin-top:clamp(12px,1.15vw,22px)}
+    .iqpb .iqpb-actions a{display:inline-flex;align-items:center;gap:7px;min-height:44px;text-decoration:none;font:700 clamp(14px,1.04vw,17px)/1.2 Archivo,sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+    .iqpb .iqpb-actions .iqpb-parka{background:#a51d1b;color:white;padding:12px clamp(16px,1.35vw,26px);min-height:clamp(44px,3.32vw,52px);border-radius:40px;font-size:clamp(14px,1.1vw,18px)}
+    .iqpb .iqpb-parka:hover{background:#171717}
+    .iqpb .iqpb-actions .iqpb-coat:hover{text-decoration:underline;text-underline-offset:4px}
+    .iqpb .iqpb-actions a:focus-visible{outline:2px solid #171717;outline-offset:3px}
+    @media(min-width:768px) and (max-width:1200px){
+      .iqpb .iqpb-body{left:4%;top:51%;width:32%}
+      .iqpb .iqpb-actions{flex-direction:column;align-items:flex-start}
+    }
+    @media(max-width:767px){
+      #shopify-section-{{ section.id }} .section--slideshow:has(>.iqpb){padding-top:var(--header-height,69px)}
+      .iqpb .iqpb-scene{aspect-ratio:var(--mobile);overflow:visible}
+      .iqpb .iqpb-scene:after{background:linear-gradient(transparent 91%,var(--paper) 100%);bottom:-1px}
+      .iqpb .iqpb-wall{width:100%;height:26%;inset:auto 0 -14%;mask-image:linear-gradient(transparent,rgba(0,0,0,.33) 39%,transparent 96%)}
+      .iqpb .iqpb-wall img{left:-5%;width:110%;height:auto;top:auto;bottom:-14%;filter:blur(17px)}
+      .iqpb .iqpb-body{position:relative;top:auto;left:auto;transform:none;width:auto;padding:clamp(13px,3.3vw,24px) 5.35vw 10px}
+      .iqpb .iqpb-eyebrow{font-size:clamp(11px,2.7vw,13px);margin-bottom:10px}
+      .iqpb h1.iqpb-heading{font-size:clamp(23px,7.38vw,39px)}
+      .iqpb .iqpb-lead{font-size:clamp(15px,3.95vw,17px);margin-top:10px;text-wrap:pretty}
+      .iqpb .iqpb-actions{margin-top:15px;align-items:flex-start;flex-direction:column}
+      .iqpb .iqpb-actions .iqpb-parka{font-size:15px;padding:11px 21px}
+    }
+  </style>
+  <section class="section section-{{ section.id }} section--slideshow {{ section.settings.custom_class | escape }}" aria-labelledby="iqpb-title-{{ section.id }}" data-id="{{ section.id }}">
+    <div class="iqpb" style="--desktop:{{ pb.background.width }}/{{ pb.background.height }};--mobile:{{ pb.background_mobile.width }}/{{ pb.background_mobile.height }}" {{ first_block.shopify_attributes }}>
+      <div class="iqpb-scene">
+        {{ pb_photo }}
+        <div class="iqpb-wall" aria-hidden="true">{{ pb_photo }}</div>
+      </div>
+      <div class="iqpb-body">
+        <p class="iqpb-eyebrow">{{ pb.subheading | escape }}</p>
+        <h1 class="iqpb-heading" id="iqpb-title-{{ section.id }}">{{ pb_title }}</h1>
+        <p class="iqpb-lead">{{ pb[intro] | escape }}</p>
+        <div class="iqpb-actions">
+          {% if pb.parka_product != blank %}<a class="iqpb-parka" href="{{ pb.parka_product.url }}">{{ pb[main_label] | escape }}</a>{% endif %}
+          {% if pb.parka_coat != blank %}<a class="iqpb-coat" href="{{ pb.parka_coat.url }}">{{ pb[second_label] | escape }}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>{% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
 {%- else -%}
 {{ 'section-slideshow.css' | asset_url | stylesheet_tag }}
 {% unless iq_static_hero %}<script src="{{ 'slideshow-component.js' | asset_url }}" defer="defer"></script>{% endunless %}
@@ -791,6 +871,17 @@
           ],
           "default": "btn--primary"
         },
+        {"type":"checkbox","id":"iq_parka_b","label":"Winterparka · heller Übergang","default":false,"info":"Für eine einzelne Bildfolie. Nutzt die beiden Bilder, Unterüberschrift und Überschrift oben und die folgenden Kurztexte und Produktlinks."},
+        {"type":"product","id":"parka_product","label":"Winterparka · Hauptprodukt"},
+        {"type":"product","id":"parka_coat","label":"Winterparka · Zweites Produkt"},
+        {"type":"textarea","id":"parka_intro_de","label":"Kurztext · DE","visible_if":"{{ block.settings.iq_parka_b }}"},
+        {"type":"textarea","id":"parka_intro_en","label":"Kurztext · EN","visible_if":"{{ block.settings.iq_parka_b }}"},
+        {"type":"text","id":"parka_main_de","label":"Hauptbutton · DE","visible_if":"{{ block.settings.iq_parka_b }}"},
+        {"type":"text","id":"parka_main_en","label":"Hauptbutton · EN","visible_if":"{{ block.settings.iq_parka_b }}"},
+        {"type":"text","id":"parka_alt_de","label":"Zweiter Link · DE","visible_if":"{{ block.settings.iq_parka_b }}"},
+        {"type":"text","id":"parka_alt_en","label":"Zweiter Link · EN","visible_if":"{{ block.settings.iq_parka_b }}"},
+        {"type":"textarea","id":"parka_photo_de","label":"Alternativtext · DE","visible_if":"{{ block.settings.iq_parka_b }}"},
+        {"type":"textarea","id":"parka_photo_en","label":"Alternativtext · EN","visible_if":"{{ block.settings.iq_parka_b }}"},
         {"type": "checkbox", "id": "iq_mobile_ice", "label": "Kompakter weißer Textblock mit großem Mobilbild", "default": false},
         {"type": "checkbox", "id": "iq_hoodie_campaign", "label": "Hoodie-Hero mit mobilem Bildverlauf", "info": "Für das Weihnachtsmotiv mit kompaktem Mobiltext. Flacherer Desktop-Banner und wärmere Farben bei der Frau.", "default": false},
         {"type": "text", "id": "mobile_product_de", "label": "Produktzeile mobil · DE"},

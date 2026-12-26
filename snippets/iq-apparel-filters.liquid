@@ -1,0 +1,352 @@
+{% comment %}Apparel only. Let Shopify handle native filters. Read matching variant sizes from each page on demand.{% endcomment %}
+{%- liquid
+  assign narrow_variants = false
+  for facet in results.filters
+    if facet.type == 'price_range'
+      assign minimum = facet.min_value.value
+      assign maximum = facet.max_value.value
+      if minimum or maximum
+        assign narrow_variants = true
+      endif
+    elsif facet.active_values.size > 0
+      case facet.param_name
+        when 'filter.v.availability'
+          assign stock = facet.active_values | map: 'value' | join: ''
+          assign narrow_variants = true
+        when 'filter.v.option.farbe', 'filter.v.option.color'
+          assign colors = facet.active_values | map: 'value'
+          assign narrow_variants = true
+      endcase
+    endif
+  endfor
+  assign en = false
+  if request.locale.iso_code == 'en'
+    assign en = true
+  endif
+-%}
+<iq-apparel-filters>
+  <div data-index="iq-apparel-data" data-filter hidden>
+    <template data-iq-sizes data-total="{{ results.products_count }}" data-per="{{ section.settings.products_per_page | default: 24 }}">
+      {%- for item in results.products -%}
+        {%- assign sizes = '' -%}
+        {%- for opt in item.options_with_values -%}
+            {%- assign opt_key = opt.name | downcase | strip -%}
+            {%- if opt_key == 'größe' or opt_key == 'size' or opt_key == 'groesse' or opt_key == 'gürtellänge' or opt_key == 'belt length' -%}
+              {%- assign size_field = 'option' | append: forloop.index -%}
+              {%- if narrow_variants -%}
+                {%- for variant in item.variants -%}
+                  {%- if variant.matched == false -%}{%- continue -%}{%- endif -%}
+                  {%- if minimum and variant.price < minimum -%}{%- continue -%}{%- endif -%}
+                  {%- if maximum and variant.price > maximum -%}{%- continue -%}{%- endif -%}
+                  {%- if stock == '1' and variant.available == false -%}{%- continue -%}{%- endif -%}
+                  {%- if stock == '0' and variant.available -%}{%- continue -%}{%- endif -%}
+                  {%- if colors.size > 0 -%}
+                    {%- assign tone = variant.options | join: '|' | split: '|' -%}
+                    {%- assign accepted = false -%}
+                    {%- for shade in colors -%}
+                      {%- if tone contains shade -%}{%- assign accepted = true -%}{%- break -%}{%- endif -%}
+                    {%- endfor -%}
+                    {%- unless accepted -%}{%- continue -%}{%- endunless -%}
+                  {%- endif -%}
+                  {%- assign sizes = sizes | append: variant[size_field] | append: '|' -%}
+                {%- endfor -%}
+              {%- else -%}
+                {%- assign sizes = opt.values | join: '|' -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        <i data-id="iq-product-{{ item.id }}" data-size="{{ sizes | split: '|' | uniq | join: '|' | escape }}"></i>
+      {%- endfor -%}
+    </template>
+  </div>
+  <details open>
+    <summary>{% if en %}Size{% else %}Größe{% endif %}</summary>
+    <div class="iq-fit-choices" data-sizes></div>
+    <details data-accessory hidden>
+      <summary>{% if en %}Socks &amp; belts{% else %}Socken &amp; Gürtel{% endif %}</summary>
+      <div class="iq-fit-choices" data-sizes></div>
+    </details>
+    <div role="status" aria-live="polite" class="text-sm"></div>
+    <button type="button" data-clear-size hidden>{% if en %}Clear sizes{% else %}Größen zurücksetzen{% endif %}</button>
+  </details>
+</iq-apparel-filters>
+<style>
+  iq-apparel-filters{display:block}
+  iq-apparel-filters [hidden],#FacetDrawer [data-iq-covered],#ProductGridContainer [data-iq-covered],#FacetFiltersActive [data-iq-covered]{display:none!important}
+  iq-apparel-filters summary{cursor:pointer;list-style:none;min-height:50px;border-bottom:1px solid #dcdbd7;display:flex;align-items:center;justify-content:space-between;font:700 16px Archivo,sans-serif}
+  iq-apparel-filters summary::-webkit-details-marker{display:none}
+  iq-apparel-filters summary:after{content:'+';font:400 21px Archivo,sans-serif}
+  iq-apparel-filters details[open] summary:after{content:'−'}
+  iq-apparel-filters [data-accessory] summary{font-size:14px;min-height:44px}
+  #FacetDrawer .iq-fit-choices:empty{display:none}
+  #FacetDrawer .iq-fit-choices{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
+  #FacetDrawer .iq-fit-choices button{text-transform:none;font:700 14px/1.25 Archivo,sans-serif;color:#171717;cursor:pointer;background:#fff;border:1px solid #dcdbd7;border-radius:25px;min-height:44px;min-width:46px;padding:5px 12px}
+  #FacetDrawer .iq-fit-choices button[aria-pressed=true]{background:#171717;border-color:#171717;color:white}
+  #FacetDrawer .iq-fit-choices button:focus-visible{outline:2px solid #a51d1b;outline-offset:2px}
+  iq-apparel-filters [data-clear-size]{border:0;text-transform:none;font:700 14px Archivo,sans-serif;background:none;color:#a51d1b;min-height:44px;padding:4px 0;text-decoration:underline}
+  #FacetFiltersActive [data-iq-reset-all]{min-height:44px}
+  #FacetFiltersActive [data-iq-size]{height:auto;min-height:40px;display:inline-flex;align-items:center}
+</style>
+<script>
+(() => {
+  if (customElements.get('iq-apparel-filters')) return;
+  const en = {{ en | json }};
+  const order = ['XXXS','XXS','XS','S','M','L','XL','XXL','2XL','3XL','4XL','5XL','6XL'];
+  const sizeLabel = en ? 'Size' : 'Größe';
+  const normalise = v=>v.trim().replace(/\s*[-–]\s*(?=\d)/g,'–').replace(/\s*cm$/i,' cm');
+  const shade = v => v.trim().replace(/\s+[-–]\s+(rund|eckig|round|square)$/i,'').toLowerCase();
+  const colour = key => (en && ({anthrazit:'Anthracite',grayblue:'Blue-grey',lightblue:'Light blue'})[key]) || key[0].toUpperCase()+key.slice(1);
+  function choice(text, active, action) {
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=text;
+    button.setAttribute('aria-pressed',String(active));
+    button.onclick=action;
+    return button;
+  }
+  class Apparel extends HTMLElement {
+    connectedCallback(){
+      clearTimeout(this.cleanup);
+      if(this.events && !this.events.signal.aborted) return;
+      this.events=new AbortController();
+      const opts={signal:this.events.signal};
+      this.drawer=this.closest('#FacetDrawer');
+      this.note=this.querySelector('[role=status]');
+      this.reset=this.querySelector('[data-clear-size]');
+      this.reset.onclick=()=>{this.sizes.clear();this.apply();this.querySelector('summary').focus()};
+      this.sizes=new Set(new URL(location.href).searchParams.getAll('iq_size').map(normalise).filter(s=>s.length<=32));
+      this.watch=new MutationObserver(()=>{if(!this.drawer.hidden) this.prepare()});
+      this.watch.observe(this.drawer,{attributes:true,attributeFilter:['hidden','open']});
+      document.addEventListener('collection:rerendered',()=>this.refresh(),opts);
+      document.addEventListener('click',e=>{
+        if(e.target.closest('#FacetFiltersActive .facet-clear-all')) this.sizes.clear();
+      },{...opts,capture:true});
+      if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>this.refresh(),{...opts,once:true});
+      else this.refresh();
+    }
+    disconnectedCallback(){
+      this.cleanup=setTimeout(()=>{
+        if(this.isConnected) return;
+        this.watch.disconnect();
+        this.events.abort();
+        this.task?.abort();
+      },0);
+    }
+    colours(){
+      const groups=new Map(), form=this.drawer.querySelector('form[data-section-id]');
+      const inputs=form.querySelectorAll('input[type=checkbox][name="filter.v.option.farbe"],input[type=checkbox][name="filter.v.option.color"]');
+      const list=inputs[0]?.closest('ul');
+      if(!list) return;
+      const name=inputs[0].name;
+      for(const input of inputs){
+        const key=shade(input.value);
+        if(!key) continue;
+        if(!groups.has(key)) groups.set(key,[]);
+        groups.get(key).push(input);
+      }
+      if(!groups.size) return;
+      const wrap=document.createElement('div');
+      wrap.className='iq-fit-choices';
+      wrap.dataset.iqColours='';
+      for(const [key,items] of groups) {
+        const btn=choice(colour(key),items.some(x=>x.checked),()=>{
+          const select=!items.some(x=>x.checked);
+          for(const item of items) item.checked=select;
+          btn.setAttribute('aria-pressed',String(select));
+          items[0].dispatchEvent(new Event('change',{bubbles:true}));
+        });
+        btn.disabled=items.every(x=>x.disabled && !x.checked);
+        wrap.append(btn);
+      }
+      list.parentElement.querySelector('[data-iq-colours]')?.remove();
+      list.before(wrap);
+      list.setAttribute('data-iq-covered','');
+      list.closest('details')?.querySelectorAll('show-more-button,button[id^=Show-More]').forEach(x=>x.setAttribute('data-iq-covered',''));
+      const active=new URL(location.href).searchParams.getAll(name);
+      const seen=new Set();
+      for(const link of document.querySelectorAll('#FacetFiltersActive a[is="facet-remove"]:not(.facet-clear-all)')){
+        const u=new URL(link.href);
+        const left=u.searchParams.getAll(name);
+        const removed=active.filter(x=>!left.includes(x));
+        if(removed.length!==1) continue;
+        const key=shade(removed[0]);
+        if(seen.has(key)){link.setAttribute('data-iq-covered','');continue}
+        seen.add(key);
+        u.searchParams.delete(name);
+        left.filter(x=>shade(x)!==key).forEach(x=>u.searchParams.append(name,x));
+        link.href=u.href;
+        const text=link.querySelector('.facet-title');
+        if(text) text.textContent=colour(key);
+        link.setAttribute('aria-label',(en?'Remove ':'Entfernen – ')+colour(key));
+      }
+    }
+    refresh(){
+      this.task?.abort();
+      this.ready=false;
+      this.pending=false;
+      this.original=null;
+      this.source=this.querySelector('template[data-iq-sizes]');
+      this.total=Number(this.source?.dataset.total);
+      this.counter=document.getElementById('ProductCount');
+      this.initial=this.counter?.textContent;
+      this.note.textContent='';
+      this.querySelectorAll('[data-sizes]').forEach(x=>x.replaceChildren());
+      this.querySelector('[data-accessory]').hidden=true;
+      if(!en){
+        for(const x of this.drawer.querySelectorAll('price-range label[for*="ToPrice"],price-range span')){
+          if(x.textContent.trim().toLowerCase()==='zu') x.textContent='bis';
+        }
+      }
+      this.colours();
+      const params=new URL(location.href).searchParams;
+      const tones=['filter.v.option.farbe','filter.v.option.color'].flatMap(k=>params.getAll(k));
+      const extra=tones.length-new Set(tones.map(shade)).size;
+      this.badges=Array.from(document.querySelectorAll('#ProductGridWrapper .facet-drawer-button facet-count,#FacetDrawer facet-count'),el=>[el,Math.max(0,Number(el.textContent.replace(/\D/g,''))-extra)]);
+      this.mark();
+      if(!this.drawer.hidden || this.sizes.size) this.prepare();
+    }
+    async prepare(){
+      if(this.ready || this.pending || !this.source) return;
+      const task=this.task=new AbortController();
+      this.pending=true;
+      this.note.textContent=en?'Loading sizes…':'Größen werden geladen …';
+      const url=new URL(location.href);
+      url.searchParams.delete('iq_size');
+      const current=Number(url.searchParams.get('page')||1);
+      const shelves=!!document.querySelector('#ProductsList.iq-shelves');
+      if(shelves) url.searchParams.set('sort_by','best-selling');
+      url.searchParams.set('section_id',this.drawer.querySelector('form[data-section-id]').dataset.sectionId);
+      const per=Number(this.source.dataset.per);
+      const pages=Math.ceil(this.total/per);
+      try{
+        const records=new Map();
+        const parts=await Promise.all(Array.from({length:pages},async (_,i)=>{
+          if(!shelves && i+1===current) return document;
+          const u=new URL(url);
+          u.searchParams.set('page',i+1);
+          const r=await fetch(u,{signal:task.signal});
+          if(!r.ok) throw Error('collection');
+          return new DOMParser().parseFromString(await r.text(),'text/html');
+        }));
+        if(task.signal.aborted) return;
+        for(const doc of parts){
+          const template=doc.querySelector('template[data-iq-sizes]');
+          for(const item of template.content.querySelectorAll('i')){
+            const card=doc.getElementById(item.dataset.id);
+            if(!card) continue;
+            records.set(item.dataset.id,{card,sizes:item.dataset.size.split('|').map(normalise).filter(Boolean)});
+          }
+        }
+        if(records.size!==this.total) throw Error('Incomplete size list');
+        this.records=records;
+        this.shell=parts[0]?.getElementById('ProductsList')?.cloneNode(false);
+        this.ready=true;
+        const values=Array.from(new Set([...records.values()].flatMap(x=>x.sizes).concat([...this.sizes])));
+        const rank=s=>order.includes(s)?order.indexOf(s):100;
+        values.sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b,en?'en':'de',{numeric:true}));
+        this.querySelector('details').hidden=!values.length;
+        for(const value of values) {
+          const btn=choice(value,this.sizes.has(value),()=>{
+            if(this.sizes.has(value)) this.sizes.delete(value); else this.sizes.add(value);
+            this.apply();
+          });
+          const extra=this.querySelector('[data-accessory]');
+          if(/^\d+–\d+/.test(value)){
+            extra.hidden=false;
+            extra.querySelector('[data-sizes]').append(btn);
+            if(this.sizes.has(value)) extra.open=true;
+          }else this.querySelector('[data-sizes]').append(btn);
+        }
+        this.apply();
+      }catch(err){
+        if(task.signal.aborted) return;
+        this.note.textContent=en?'Sizes unavailable. Reopen filters to retry.':'Größen nicht geladen. Bitte Filter erneut öffnen.';
+        if(this.sizes.size){this.sizes.clear();this.mark()}
+      }finally{if(!task.signal.aborted) this.pending=false}
+    }
+    mark(){
+      const url=new URL(location.href);
+      url.searchParams.delete('iq_size');
+      for(const v of this.sizes) url.searchParams.append('iq_size',v);
+      if(url.href!==location.href) history.replaceState(history.state,'',url.href);
+      for(const a of document.querySelectorAll('#IQApparelGroups a.iq-group-filters__option:not(:first-child)')){
+        const target=new URL(a.href);
+        target.searchParams.delete('iq_size');
+        for(const v of this.sizes) target.searchParams.append('iq_size',v);
+        if(target.href!==a.href) a.href=target.href;
+      }
+      for(const [el,num] of this.badges){
+        el.hidden=!(num+this.sizes.size);
+        el.textContent='('+(num+this.sizes.size)+')';
+      }
+      this.reset.hidden=!this.sizes.size;
+      for(const btn of this.querySelectorAll('[data-sizes] button')) btn.setAttribute('aria-pressed',String(this.sizes.has(btn.textContent)));
+      const bar=document.getElementById('FacetFiltersActive');
+      if(!bar) return;
+      bar.querySelectorAll('[data-iq-size]').forEach(x=>x.remove());
+      for(const value of this.sizes){
+        const btn=document.createElement('button');
+        btn.type='button';btn.className='btn btn--secondary';btn.dataset.iqSize='';
+        btn.textContent=sizeLabel+' · '+value+'  ×';
+        btn.setAttribute('aria-label',(en?'Remove size ':'Größe entfernen – ')+value);
+        btn.onclick=()=>{
+          this.sizes.delete(value);
+          this.apply();
+          document.querySelector('#FacetFiltersActive [data-iq-size],.facet-drawer-button')?.focus({preventScroll:true});
+        };
+        bar.insertBefore(btn,bar.querySelector('.facet-clear-all'));
+      }
+      bar.querySelector('[data-iq-reset-all]')?.remove();
+      const chips=bar.querySelectorAll('a.facet-remove:not([data-iq-covered]),[data-iq-size]');
+      const resetAll=bar.querySelector('.facet-clear-all');
+      if(resetAll) resetAll.toggleAttribute('data-iq-covered',chips.length<2);
+      if(!resetAll && chips.length>1 && this.sizes.size){
+        const clear=document.createElement('button');
+        clear.type='button';clear.className='btn--link';clear.dataset.iqResetAll='';
+        clear.textContent=en?'Remove all':'Alle entfernen';
+        clear.onclick=()=>{
+          this.sizes.clear();
+          this.apply();
+          bar.querySelector('a.facet-remove:not([data-iq-covered])')?.click();
+        };
+        bar.append(clear);
+      }
+    }
+    apply(){
+      this.mark();
+      if(!this.ready) return;
+      const grid=document.getElementById('ProductsList');
+      const container=document.getElementById('ProductGridContainer');
+      this.note.textContent='';
+      container.querySelector('[data-iq-empty]')?.remove();
+      if(!this.sizes.size){
+        if(this.original && grid){
+          grid.replaceWith(this.original);
+          this.original=null;
+          container.querySelectorAll('[data-iq-covered]').forEach(x=>x.removeAttribute('data-iq-covered'));
+          if(this.counter) this.counter.textContent=this.initial;
+        }
+        return;
+      }
+      if(!grid || !this.shell) return;
+      const selected=[...this.records.values()].filter(r=>r.sizes.some(s=>this.sizes.has(s)));
+      const next=this.shell.cloneNode(false);
+      for(const r of selected) next.append(r.card.cloneNode(true));
+      if(!this.original) this.original=grid;
+      grid.replaceWith(next);
+      next.reload?.();
+      container.querySelectorAll('.pagination-wrapper').forEach(x=>x.setAttribute('data-iq-covered',''));
+      const n=selected.length;
+      this.note.textContent=n+' '+(en?(n===1?'product':'products'):(n===1?'Produkt':'Produkte'));
+      if(this.counter) this.counter.textContent=this.note.textContent;
+      if(n===0) {
+        const empty=document.createElement('p');
+        empty.dataset.iqEmpty='';
+        empty.textContent=en?'No matches. Try another size.':'Keine Treffer. Wähle eine andere Größe.';
+        next.before(empty);
+      }
+    }
+  }
+  customElements.define('iq-apparel-filters',Apparel);
+})();
+</script>

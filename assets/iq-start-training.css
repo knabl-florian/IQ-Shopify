@@ -84,3 +84,36 @@
 .iqtr-zoomed .iqtr-diagram{width:min(88vw,78dvh)}
 .iqtr-zoomed .iqtr-diagram img{max-height:none;max-width:none;height:auto}
 .iqtr-zoomed .iqtr-diagram picture img{width:100%}
+
+/* Homepage product columns and paired links. */
+body.index-template .iqtr--mag .iqtr-media {width:100%;max-width:520px;margin-inline:0}
+body.index-template .iqtr--mag {padding-top:clamp(24px,2.5vw,40px)}
+body.index-template .iqtr--vest .iqtr-media {width:100%;justify-self:center}
+.iqtr--vest .iqtr-vest-filled,.iqtr-zoomed img[src*="iq-hundesportweste-4-0-xl-rueckentasche-spielzeug"] {filter:saturate(.66)}
+.iqtr--vest .iqtr-vest-filled {object-fit:contain;box-sizing:border-box;padding:3.5%}
+.iqtr .iqtr-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:540px}
+.iqtr--jacket .iqtr-actions {margin-top:20px}
+.iqtr .iqtr-copy .iqtr-actions .btn {
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:0;width:100%;
+  min-height:50px;height:auto;margin:0;padding:12px 14px;border-radius:999px;text-align:center;
+  font:700 15px/1.25 Archivo,sans-serif;white-space:normal;text-transform:uppercase;
+  border:1px solid #171717;color:#fff;background:#171717;text-decoration:none
+}
+.iqtr .iqtr-copy .iqtr-actions .btn--secondary {color:#171717;background:transparent}
+.iqtr .iqtr-copy .iqtr-actions .btn::before,.iqtr .iqtr-copy .iqtr-actions .btn::after {content:none}
+.iqtr .iqtr-copy .iqtr-actions .btn:focus-visible {outline:2px solid #a51d1b;outline-offset:4px}
+@media(hover:hover){
+  .iqtr .iqtr-copy .iqtr-actions .btn:hover {color:#fff;background:#a51d1b;border-color:#a51d1b}
+}
+@media(max-width:989px){
+  .iqtr .iqtr-actions {grid-template-columns:minmax(0,1fr);gap:12px;max-width:360px}
+}
+@media(max-width:749px){
+  body.index-template .iqtr--mag .iqtr-media {max-width:420px;margin-inline:auto}
+  .iqtr--mag .iqtr-features [data-mobile="hide"],.iqtr--mag .iqtr-features [data-mobile="heading"] .iqtr-explanation {display:none}
+  .iqtr--mag .iqtr-features li:not(:has(~li:not([data-mobile="hide"]))) {border-bottom:0}
+  .iqtr--mag .iqtr-features li {padding-block:8px}
+  .iqtr--mag .iq-product-voice {margin-inline:0}
+  .iqtr--jacket .iqtr-media .iqtr-nav {margin:6px 0 0}
+  .iqtr .iqtr-copy .iqtr-actions .btn {min-height:48px}
+}

@@ -1,0 +1,284 @@
+{% doc %}
+  Size and book language for the All Products drawer when native facets are absent.
+  @param {collection} results - Current filtered collection page.
+{% enddoc %}
+{%- liquid
+  assign groups = results.filters | where: 'param_name', 'filter.p.m.custom.iq_product_groups' | first
+  assign keys = results.filters | map: 'param_name'
+  assign show_size = false
+  assign show_lang = false
+  for selected in groups.active_values
+    case selected.value
+      when 'all--jacken', 'all--westen', 'all--hoodies', 'all--hosen', 'all--shirts-accessoires', 'all--training', 'all--spielzeug'
+        assign show_size = true
+      when 'all--bucher'
+        assign show_lang = true
+    endcase
+  endfor
+  if keys contains 'filter.v.option.größe' or keys contains 'filter.v.option.size'
+    assign show_size = false
+  endif
+  if keys contains 'filter.p.m.custom.iq_book_languages'
+    assign show_lang = false
+  endif
+  assign narrow_variants = false
+  for facet in results.filters
+    if facet.active_values.size > 0
+      case facet.param_name
+        when 'filter.v.availability'
+          assign stock = facet.active_values | map: 'value' | join: ''
+          assign narrow_variants = true
+        when 'filter.v.option.farbe', 'filter.v.option.color'
+          assign colors = facet.active_values | map: 'value'
+          assign narrow_variants = true
+      endcase
+    endif
+  endfor
+  assign en = false
+  if request.locale.iso_code == 'en'
+    assign en = true
+  endif
+-%}
+{%- if show_size or show_lang -%}
+<iq-all-facets hidden>
+  <div data-index="iq-all-source" data-filter hidden>
+    <template data-iq-source data-total="{{ results.products_count }}" data-groups="{{ groups.active_values | map: 'value' | join: '|' | escape }}">
+      {%- for item in results.products -%}
+        {%- assign sizes = '' -%}
+        {%- if show_size -%}
+          {%- for opt in item.options_with_values -%}
+            {%- assign opt_key = opt.name | downcase | strip -%}
+            {%- if opt_key == 'größe' or opt_key == 'size' or opt_key == 'groesse' -%}
+              {%- assign size_field = 'option' | append: forloop.index -%}
+              {%- if narrow_variants -%}
+                {%- for variant in item.variants -%}
+                  {%- if variant.matched == false -%}{%- continue -%}{%- endif -%}
+                  {%- if stock == '1' and variant.available == false -%}{%- continue -%}{%- endif -%}
+                  {%- if stock == '0' and variant.available -%}{%- continue -%}{%- endif -%}
+                  {%- if colors.size > 0 -%}
+                    {%- assign tone = variant.options | join: '|' | split: '|' -%}
+                    {%- assign accepted = false -%}
+                    {%- for shade in colors -%}
+                      {%- if tone contains shade -%}{%- assign accepted = true -%}{%- break -%}{%- endif -%}
+                    {%- endfor -%}
+                    {%- unless accepted -%}{%- continue -%}{%- endunless -%}
+                  {%- endif -%}
+                  {%- assign sizes = sizes | append: variant[size_field] | append: '|' -%}
+                {%- endfor -%}
+              {%- else -%}
+                {%- assign sizes = opt.values | join: '|' -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        <i data-id="iq-product-{{ item.id }}" data-size="{{ sizes | split: '|' | uniq | join: '|' | escape }}"{% if show_lang %} data-lang="{{ item.metafields.custom.iq_book_languages.value | escape }}"{% endif %}></i>
+      {%- endfor -%}
+    </template>
+  </div>
+  <div data-iq-options></div>
+  <div role="status" aria-live="polite" class="text-sm" data-iq-count></div>
+  <button type="button" class="btn--link" hidden data-iq-reset>{% if en %}Clear selection{% else %}Auswahl aufheben{% endif %}</button>
+</iq-all-facets>
+<style>
+  iq-all-facets:not([hidden]){display:block}
+  iq-all-facets [hidden],#ProductsList [data-iq-excluded],#ProductGridContainer .pagination-wrapper[data-iq-excluded]{display:none!important}
+  iq-all-facets summary{cursor:pointer;list-style:none;min-height:50px;border-bottom:1px solid #dcdbd7;display:flex;align-items:center;justify-content:space-between;font:700 17px/1.25 Archivo,sans-serif}
+  iq-all-facets summary::-webkit-details-marker{display:none}
+  iq-all-facets summary:after{content:'+';font:400 21px Archivo,sans-serif}
+  iq-all-facets details[open] summary:after{content:'−'}
+  iq-all-facets .iq-choices{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
+  iq-all-facets .iq-choices label{position:relative;cursor:pointer;max-width:100%;margin:0}
+  iq-all-facets .iq-choices input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+  iq-all-facets .iq-choices span{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:46px;padding:5px 11px;border:1px solid #dcdbd7;border-radius:4px;font:700 15px/1.25 Archivo,sans-serif}
+  iq-all-facets .iq-choices input:checked+span{background:#171717;border-color:#171717;color:white}
+  iq-all-facets input:focus-visible+span{outline:2px solid #a51d1b;outline-offset:2px}
+  iq-all-facets [data-iq-reset]{border:0;font:700 14px Archivo,sans-serif;background:none;color:#a51d1b;height:auto;min-height:44px;padding:4px 0;text-decoration:underline}
+  #FacetFiltersActive [data-iq-clear]{height:auto;min-height:38px;display:inline-flex;gap:10px;align-items:center}
+</style>
+<script>
+(() => {
+  if (customElements.get('iq-all-facets')) return;
+  const en = {{ en | json }};
+  const captions = { size: {{ 'iq_filters.size' | t | json }}, lang: {{ 'iq_filters.book_language' | t | json }} };
+  const label = (key, v) => key === 'lang' ? ({ de: en ? 'German' : 'Deutsch', en: en ? 'English' : 'Englisch' }[v] || v) : v;
+  const order = ['XXXS','XXS','XS','S','M','L','XL','XXL','2XL','3XL','4XL','5XL','6XL'];
+  class IQAllFacets extends HTMLElement {
+    connectedCallback() {
+      clearTimeout(this.cleanup);
+      if(this.events && !this.events.signal.aborted) return;
+      this.drawer = this.closest('#FacetDrawer');
+      this.options = this.querySelector('[data-iq-options]');
+      this.note = this.querySelector('[data-iq-count]');
+      this.clear = this.querySelector('[data-iq-reset]');
+      this.chosen = {size: new Set(),lang: new Set()};
+      this.events = new AbortController();
+      const opts = {signal:this.events.signal};
+      this.options.addEventListener('change', e => {
+        const input = e.target, items = this.chosen[input.dataset.key];
+        if (!items) return;
+        if (input.checked) items.add(input.value); else items.delete(input.value);
+        this.apply();
+      },opts);
+      this.clear.addEventListener('click', () => {
+        Object.values(this.chosen).forEach(x => x.clear());
+        this.apply();
+        this.querySelector('summary')?.focus();
+      },opts);
+      this.opened = new MutationObserver(() => {if(!this.drawer.hidden) this.prepare()});
+      this.opened.observe(this.drawer,{attributes:true,attributeFilter:['hidden','open']});
+      document.addEventListener('collection:rerendered', () => this.refresh(), opts);
+      if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>this.refresh(),{once:true,signal:this.events.signal});
+      else this.refresh();
+    }
+    disconnectedCallback() {
+      this.cleanup=setTimeout(()=>{
+        if(this.isConnected) return;
+        this.opened?.disconnect();
+        this.events?.abort();
+        this.fetching?.abort();
+      },0);
+    }
+    read(source, target) {
+      source.content.querySelectorAll('[data-id]').forEach(node => {
+        target.set(node.dataset.id, {size:(node.dataset.size || '').split('|').filter(Boolean),lang:(node.dataset.lang || '').split('|').filter(Boolean)});
+      });
+    }
+    refresh() {
+      this.fetching?.abort();
+      const source = this.querySelector('[data-iq-source]');
+      if (!source) {
+        this.hidden=true;
+        this.ready=true;
+        this.group='';
+        return;
+      }
+      if (this.group !== source.dataset.groups) Object.values(this.chosen).forEach(x=>x.clear());
+      this.group = source.dataset.groups;
+      this.nativeCounts = Array.from(document.querySelectorAll('#ProductGridWrapper .facet-drawer-button facet-count,#FacetDrawer facet-count'),el=>[el,el.textContent,el.hidden]);
+      this.counter = document.getElementById('ProductCount');
+      this.initial = this.counter?.textContent || '';
+      this.records = new Map();
+      this.read(source,this.records);
+      this.total = Number(source.dataset.total);
+      this.cards = new Map();
+      this.ready = false;
+      this.pending = false;
+      this.hidden = true;
+      this.clear.hidden = true;
+      this.note.textContent = '';
+      if (this.records.size === this.total || !this.drawer.hidden || this.chosen.size.size || this.chosen.lang.size) this.prepare();
+    }
+    async prepare() {
+      if (this.ready || this.pending) return;
+      this.pending = true;
+      const task = this.fetching = new AbortController();
+      const records = new Map(this.records);
+      const cards = new Map();
+      try {
+        if (records.size < this.total) {
+          this.hidden = false;
+          this.options.replaceChildren();
+          this.note.textContent = en ? 'Loading filter options…' : 'Filter werden geladen …';
+          const u = new URL(location.href);
+          u.searchParams.set('section_id', this.drawer.querySelector('form[data-section-id]').dataset.sectionId);
+          const page = Number(u.searchParams.get('page') || 1);
+          const per = page === 1 ? records.size : Math.ceil((this.total-records.size)/(page-1));
+          if (!per) throw Error('missing page');
+          for (let n=1;n<=Math.ceil(this.total/per);n++) {
+            if(n===page) continue;
+            u.searchParams.set('page',n);
+            const response = await fetch(u,{signal:task.signal});
+            if(!response.ok) throw Error('collection');
+            const doc = new DOMParser().parseFromString(await response.text(),'text/html');
+            const data = doc.querySelector('[data-iq-source]');
+            if(!data || data.dataset.groups !== this.group) throw Error('group');
+            this.read(data,records);
+            doc.querySelectorAll('#ProductsList [data-product-card]').forEach(el=>cards.set(el.id,el));
+          }
+          if (records.size !== this.total) throw Error('incomplete');
+        }
+        if (task.signal.aborted) return;
+        this.records = records;
+        this.cards = cards;
+        this.ready = true;
+        this.render();
+        this.apply();
+      } catch (e) {
+        if(task.signal.aborted) return;
+        this.note.textContent = en ? 'Reopen filters to try again.' : 'Bitte Filter erneut öffnen.';
+      } finally {if(!task.signal.aborted) this.pending=false}
+    }
+    render() {
+      const folded = [...this.options.querySelectorAll('details:not([open])')].map(x=>x.dataset.key);
+      this.options.replaceChildren();
+      for (const key of ['size','lang']) {
+        const values = [...new Set([...this.records.values()].flatMap(x=>x[key]))];
+        for(const x of this.chosen[key]) if(!values.includes(x)) this.chosen[key].delete(x);
+        if (!values.length) continue;
+        const rank = s => order.includes(s)?order.indexOf(s):100;
+        values.sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b,en?'en':'de',{numeric:true}));
+        const details=document.createElement('details'), title=document.createElement('summary'), group=document.createElement('div');
+        details.open=!folded.includes(key);details.dataset.key=key;title.textContent=captions[key];group.className='iq-choices';
+        for(const value of values) {
+          const item=document.createElement('label'), box=document.createElement('input'), span=document.createElement('span');
+          box.type='checkbox';box.dataset.key=key;box.value=value;span.textContent=label(key,value);
+          item.append(box,span);group.append(item);
+        }
+        details.append(title,group);this.options.append(details);
+      }
+      this.hidden = !this.options.children.length;
+    }
+    apply() {
+      const grid=document.getElementById('ProductsList');
+      const picked=this.chosen.size.size+this.chosen.lang.size;
+      const matches=entry=>Object.keys(this.chosen).every(k=>!this.chosen[k].size || entry[k].some(v=>this.chosen[k].has(v)));
+      let count=0, added=false;
+      for(const [id,entry] of this.records) {
+        const pass=matches(entry);
+        if (pass) count++;
+        let card=document.getElementById(id);
+        if (picked && pass && !card && grid && this.cards.has(id)) {
+          card=this.cards.get(id);
+          card.dataset.iqExtra='';
+          grid.append(card);
+          added=true;
+        }
+        if (!card) continue;
+        if(!picked && 'iqExtra' in card.dataset) card.remove();
+        else card.toggleAttribute('data-iq-excluded',!pass);
+      }
+      if(added) grid.reload?.();
+      document.querySelector('#ProductGridContainer .pagination-wrapper')?.toggleAttribute('data-iq-excluded',!!picked);
+      if(this.counter && (picked || this.applied)) this.counter.textContent=picked?this.format(count):this.initial;
+      this.note.textContent=picked?this.format(count):'';
+      this.clear.hidden=!picked;
+      if(picked || this.applied) for (const [el,txt,hidden] of this.nativeCounts) {
+        el.hidden=!picked && hidden;
+        el.textContent=picked?'('+(Number(txt.replace(/\D/g,''))+picked)+')':txt;
+      }
+      this.applied=!!picked;
+      const bar=document.getElementById('FacetFiltersActive');
+      if(!bar) return;
+      bar.querySelectorAll('[data-iq-clear]').forEach(x=>x.remove());
+      this.options.querySelectorAll('input').forEach(input=>{
+        const key=input.dataset.key,value=input.value;
+        input.checked=this.chosen[key].has(value);
+        if(!input.checked) return;
+        const btn=document.createElement('button');
+        btn.type='button';btn.dataset.iqClear='';btn.className='btn btn--secondary';
+        btn.textContent=captions[key]+' · '+label(key,value)+'  ×';
+        btn.setAttribute('aria-label',(en?'Remove ':'Entfernen – ')+captions[key]+' '+label(key,value));
+        btn.onclick=()=>{this.chosen[key].delete(value);this.apply();document.querySelector('#FacetFiltersActive [data-iq-clear],.facet-drawer-button')?.focus({preventScroll:true})};
+        bar.append(btn);
+      });
+    }
+    format(n) {
+      return n+' '+(en?(n===1?'product':'products'):(n===1?'Produkt':'Produkte'));
+    }
+  }
+  customElements.define('iq-all-facets',IQAllFacets);
+})();
+</script>
+{%- else -%}
+  <div data-index="iq-all-source" data-filter hidden></div>
+{%- endif -%}

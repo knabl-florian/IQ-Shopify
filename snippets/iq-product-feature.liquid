@@ -18,7 +18,7 @@
   endif
   assign mobile = s.mobile_image | default: s.image
 %}
-<section class="iq-product-feature{% if s.second_image != blank %} iq-product-feature--gallery{% endif %}{% if s.compact_guide %} iq-product-feature--compact{% endif %}{% if s.image == blank %} iq-product-feature--text-only{% endif %}{% if s.photo_square %} iq-product-feature--square{% endif %}{% if s.copy_left %} iq-product-feature--copy-left{% endif %}{% if s.detail_image != blank %} iq-product-feature--detail{% endif %}" aria-labelledby="IQFeature-{{ block.id }}">
+<section class="iq-product-feature{% if collection.id == 580009918728 and template.suffix == 'hoodie' %} iq-hoodie-gallery{% endif %}{% if s.second_image != blank %} iq-product-feature--gallery{% endif %}{% if s.compact_guide %} iq-product-feature--compact{% endif %}{% if s.image == blank %} iq-product-feature--text-only{% endif %}{% if s.photo_square %} iq-product-feature--square{% endif %}{% if s.copy_left %} iq-product-feature--copy-left{% endif %}{% if s.detail_image != blank %} iq-product-feature--detail{% endif %}" aria-labelledby="IQFeature-{{ block.id }}">
   {% if s.image != blank %}
   {% if s.second_image != blank %}<div class="iq-product-feature__gallery">{% endif %}
   <picture class="iq-product-feature__photo">

@@ -3,7 +3,11 @@
   as long as no filter, sorting or further page is active.
   @param {section} section - Parent collection section with iq_shelf and iq_shelf_doors blocks.
 {% enddoc %}
-{{ 'iq-shelves.css' | asset_url | stylesheet_tag }}
+{% if collection.id == 391330365688 and template.suffix == 'bekleidung' and section.settings.compact_filter_bar %}
+  {% assign apparel = true %}
+{% else %}
+  {{ 'iq-shelves.css' | asset_url | stylesheet_tag }}
+{% endif %}
 {%- liquid
   assign en = false
   if request.locale.iso_code == 'en'
@@ -11,7 +15,7 @@
   endif
   assign card_index = 0
 -%}
-<div id="ProductsList" class="iq-shelves">
+<div id="ProductsList" class="iq-shelves{% if apparel %} iq-shelves--paired{% endif %}">
   {%- for block in section.blocks -%}
     {%- assign s = block.settings -%}
     {%- if s.only_collection.handle != collection.handle or s.only_collection == blank -%}{%- continue -%}{%- endif -%}
@@ -31,8 +35,13 @@
             -%}
             {%- if s[k_col] != blank and s[k_img] != blank -%}
               <a href="{{ s[k_col].url }}">
+                {% if apparel %}
+                  {{ s[k_img] | image_url: width: 800 | image_tag: widths: '180,240,320,400,480,600,720,800', sizes: '(max-width: 749px) 46vw, (max-width: 1600px) 20vw, 320px', loading: 'eager', alt: '' }}
+                  <span>{{ door_label | escape }}<span class="iq-shelves__open">{% if en %}Shop the collection{% else %}Kollektion entdecken{% endif %}</span></span>
+                {% else %}
                 {{ s[k_img] | image_url: width: 1400 | image_tag: widths: '400,600,800,1000,1400', sizes: '(min-width: 750px) 48vw, 46vw', loading: 'lazy', alt: '' }}
                 <span>{{ door_label | escape }} <span aria-hidden="true">→</span></span>
+                {% endif %}
               </a>
             {%- endif -%}
           {%- endfor -%}
@@ -89,5 +98,25 @@
         </section>
     {%- endcase -%}
   {%- endfor -%}
+  {% if apparel %}
+    {%- liquid
+      assign target = section.settings.related_collection_url
+      assign caption = section.settings.related_collection_label_de
+      if en
+        assign caption = section.settings.related_collection_label_en | default: caption
+      endif
+      assign local_prefix = routes.root_url | append: '/'
+      assign first_char = target | slice: 0
+      if first_char == '/' and routes.root_url != '/'
+        unless target contains local_prefix
+          assign target = routes.root_url | append: target
+        endunless
+      endif
+    -%}
+    {% if target != blank and caption != blank %}
+      <a class="iq-group-collection-link" href="{{ target | escape }}">{{ caption | escape }}</a>
+    {% endif %}
+  {% else %}
   <p class="iq-shelves__all"><a href="{{ collection.url }}?sort_by=best-selling">{% if en %}Show all {{ collection.all_products_count }} products as a list{% else %}Alle {{ collection.all_products_count }} Produkte als Liste zeigen{% endif %}</a></p>
+  {% endif %}
 </div>

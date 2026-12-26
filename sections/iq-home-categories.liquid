@@ -5,7 +5,24 @@
  assign en = true
  endif
 %}
-<section class="iqh iqh-categories"><iq-category-navigation><div class="iqh-wrap"><div class="iqh-category-head">{% if section.settings.heading != blank or section.settings.heading_en != blank %}<h2 class="iqh-heading">{% if en and section.settings.heading_en != blank %}{{ section.settings.heading_en | escape }}{% else %}{{ section.settings.heading | escape }}{% endif %}</h2>{% endif %}<div class="iqh-category-controls"><button type="button" data-category-prev aria-controls="IQCategoryGrid-{{ section.id }}" aria-label="{% if en %}Previous categories{% else %}Vorherige Kategorien{% endif %}" disabled>←</button><button type="button" data-category-next aria-controls="IQCategoryGrid-{{ section.id }}" aria-label="{% if en %}More categories{% else %}Weitere Kategorien{% endif %}">→</button></div></div><div id="IQCategoryGrid-{{ section.id }}" class="iqh-category-grid">{% for block in section.blocks %}{% assign category = block.settings.collection %}{% if category != blank %}<a class="iqh-category" style="--iqh-category-desktop-y:{{ block.settings.position_y | default: 0 }}%;--iqh-category-mobile-y:{{ block.settings.mobile_position_y | default: 0 }}%" href="{{ category.url }}" {{ block.shopify_attributes }}>{% assign photo = block.settings.image | default: category.image %}{% if photo != blank %}<picture>{% if block.settings.mobile_image != blank %}<source media="(max-width:749px)" srcset="{{ block.settings.mobile_image | image_url: width: 540 }}">{% endif %}{% assign alt = block.settings.alt %}{% if en and block.settings.alt_en != blank %}{% assign alt = block.settings.alt_en %}{% endif %}{{ photo | image_url: width: 1000 | image_tag: widths: '240,360,540,720,1000', sizes: '(min-width:1440px) 16vw, (min-width:990px) 23vw, (min-width:750px) 30vw, 44vw', loading: 'lazy', alt: alt, style: 'object-position:50% var(--iqh-category-current-y,0%)' }}</picture>{% endif %}<span class="iqh-category-label"><span>{% if en and block.settings.title_en != blank %}{{ block.settings.title_en | escape }}{% else %}{{ block.settings.title | escape }}{% endif %}</span><span class="iqh-category-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" style="display:block"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span></a>{% endif %}{% endfor %}</div></div></iq-category-navigation></section>
+<section class="iqh iqh-categories"><iq-category-navigation><div class="iqh-wrap"><div class="iqh-category-head">{% if section.settings.heading != blank or section.settings.heading_en != blank %}<h2 class="iqh-heading">{% if en and section.settings.heading_en != blank %}{{ section.settings.heading_en | escape }}{% else %}{{ section.settings.heading | escape }}{% endif %}</h2>{% endif %}{% if section.settings.all_collection != blank %}<a class="iqh-all-inline" href="{{ section.settings.all_collection.url }}">{% if en %}{{ section.settings.all_label_en | escape }}{% else %}{{ section.settings.all_label | escape }}{% endif %} <span aria-hidden="true">→</span></a>{% endif %}<div class="iqh-category-controls"><button type="button" data-category-prev aria-controls="IQCategoryGrid-{{ section.id }}" aria-label="{% if en %}Previous categories{% else %}Vorherige Kategorien{% endif %}" disabled>←</button><button type="button" data-category-next aria-controls="IQCategoryGrid-{{ section.id }}" aria-label="{% if en %}More categories{% else %}Weitere Kategorien{% endif %}">→</button></div></div><div id="IQCategoryGrid-{{ section.id }}" class="iqh-category-grid">{% for block in section.blocks %}{% assign category = block.settings.collection %}{% if category != blank %}<a class="iqh-category" style="--iqh-category-desktop-y:{{ block.settings.position_y | default: 0 }}%;--iqh-category-mobile-y:{{ block.settings.mobile_position_y | default: 0 }}%" href="{{ category.url }}" {{ block.shopify_attributes }}>{% assign photo = block.settings.image | default: category.image %}{% if photo != blank %}<picture>{% if block.settings.mobile_image != blank %}<source media="(max-width:749px)" srcset="{{ block.settings.mobile_image | image_url: width: 540 }}">{% endif %}{% assign alt = block.settings.alt %}{% if en and block.settings.alt_en != blank %}{% assign alt = block.settings.alt_en %}{% endif %}{{ photo | image_url: width: 1000 | image_tag: widths: '240,360,540,720,1000', sizes: '(min-width:1440px) 16vw, (min-width:990px) 23vw, (min-width:750px) 30vw, 44vw', loading: 'lazy', alt: alt, style: 'object-position:50% var(--iqh-category-current-y,0%)' }}</picture>{% endif %}<span class="iqh-category-label"><span>{% if en and block.settings.title_en != blank %}{{ block.settings.title_en | escape }}{% else %}{{ block.settings.title | escape }}{% endif %}</span><span class="iqh-category-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" style="display:block"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span></a>{% endif %}{% endfor %}</div></div></iq-category-navigation></section>
+{% if section.settings.all_collection != blank %}
+<style>
+#shopify-section-{{ section.id }} .iqh-category-head{display:flex;align-items:center;gap:12px;margin:0 0 8px;flex-wrap:wrap}
+#shopify-section-{{ section.id }} .iqh-category-head .iqh-heading{font:italic 800 clamp(20px,2.1vw,36px)/1.14 Montserrat,sans-serif;letter-spacing:-.035em;text-transform:uppercase;margin:0}
+#shopify-section-{{ section.id }} .iqh-all-inline{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;gap:8px;text-decoration:none;font:700 14px/1.3 Archivo,sans-serif;color:#171717}
+#shopify-section-{{ section.id }} .iqh-all-inline:hover{color:#a51d1b}
+#shopify-section-{{ section.id }} .iqh-all-inline span{font-size:20px}
+#shopify-section-{{ section.id }} .iqh-category-grid{margin-top:0}
+@media(max-width:749px){
+#shopify-section-{{ section.id }} .iqh-category-controls{display:none}
+#shopify-section-{{ section.id }} .iqh-category-head{gap:6px}
+#shopify-section-{{ section.id }} .iqh-all-inline{font-size:13px}
+#shopify-section-{{ section.id }} .iqh-category-grid{grid-template-columns:none;grid-auto-columns:42%;gap:10px}
+#shopify-section-{{ section.id }} .iqh-category-grid>.iqh-category{width:100%;min-width:0}
+}
+</style>
+{% endif %}
 {% javascript %}
 if (!customElements.get('iq-category-navigation')) {
   customElements.define('iq-category-navigation', class extends HTMLElement {
@@ -52,6 +69,9 @@ if (!customElements.get('iq-category-navigation')) {
 {
   "name": "IQ Start · Kategorien",
   "settings": [
+    {"type":"collection","id":"all_collection","label":"Link zu allen Produkten"},
+    {"type":"text","id":"all_label","label":"Linktext · DE","default":"Alle Produkte ansehen"},
+    {"type":"text","id":"all_label_en","label":"Linktext · EN","default":"View all products"},
     {
       "type": "text",
       "id": "heading",

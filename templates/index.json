@@ -65,7 +65,18 @@
             "mobile_product_en": "",
             "mobile_summary_de": "",
             "mobile_summary_en": "",
-            "split_title": true
+            "split_title": true,
+            "iq_parka_b": true,
+            "parka_product": "iq-winter-parka-unisex",
+            "parka_coat": "iq-zipp-off-wintermantel-damen",
+            "parka_intro_de": "Extra warm gefüttert fürs Training und fürs lange Warten im Schnee.",
+            "parka_intro_en": "Extra insulation for winter training and long waits in the snow.",
+            "parka_main_de": "Winterparka entdecken",
+            "parka_main_en": "Explore the winter parka",
+            "parka_alt_de": "Zip-Off-Mantel für Damen",
+            "parka_alt_en": "Women’s Zip-Off Coat",
+            "parka_photo_de": "Hundeführer im IQ Winterparka mit einem Welpen auf dem Arm und bei der Fußarbeit in der Halle.",
+            "parka_photo_en": "Handler in the IQ winter parka holding a puppy and practising heelwork with the pup indoors."
           }
         },
         "slide_cJJaMN": {
@@ -277,7 +288,22 @@
         "point_3_en": "Made for rough days with your dog",
         "button_en": "Explore the Zip-Off Winter Coat",
         "video_alt_en": "Handler zips off the lower part of the long IQ Zip-Off Winter Coat, ending in bite work with a Malinois"
-      }
+      },
+      "blocks": {
+        "iq_quote_coat": {
+          "type": "voice",
+          "settings": {
+            "product_de": "Zip-off-Wintermantel",
+            "product_en": "Zip-Off Winter Coat",
+            "quote_de": "„Mit der abzippbaren Verlängerung kann ich je nach Bedarf zwischen langem Wintermantel und kürzerem Parka wechseln.“",
+            "quote_en": "“The zip-off extension is a BRILLIANT feature, allowing me to switch between a long winter coat and a shorter parka depending on what I’m doing.”",
+            "author": "Rosy"
+          }
+        }
+      },
+      "block_order": [
+        "iq_quote_coat"
+      ]
     },
     "iq_home_categories": {
       "type": "iq-home-categories",
@@ -372,7 +398,10 @@
       "name": "Kategorien · Bilder & Ziele",
       "settings": {
         "heading": "Kategorien",
-        "heading_en": "Categories"
+        "heading_en": "Categories",
+        "all_collection": "all",
+        "all_label": "Alle Produkte ansehen",
+        "all_label_en": "View all products"
       }
     },
     "iq_all_products_link": {
@@ -382,7 +411,8 @@
         "collection": "all",
         "label": "Alle Produkte ansehen",
         "label_en": "View all products"
-      }
+      },
+      "disabled": true
     },
     "iq_home_coat": {
       "type": "iq-zip-off-coat",
@@ -553,8 +583,9 @@
             "m_body_en": "",
             "heading_de": "1.100 ml in zwei Fächern",
             "heading_en": "1,100 ml in two compartments",
-            "body_de": "Futter und besondere Leckerchen bleiben getrennt.",
-            "body_en": "Keep everyday rewards and special treats separate."
+            "body_de": "Zwei Sorten Futter, getrennt und griffbereit.",
+            "body_en": "Keep two kinds of treats separate and within reach.",
+            "mobile_mode": "heading"
           }
         },
         "plus1": {
@@ -564,10 +595,11 @@
             "m_heading_en": "",
             "m_body_de": "",
             "m_body_en": "",
-            "heading_de": "Belohnen, ohne zu kramen",
-            "heading_en": "Reward without rummaging",
-            "body_de": "Metallbügel halten die Tasche offen, bis Du den Rand zusammendrückst und der Magnetverschluss einrastet. So greifst Du direkt zum Futter und kannst Deinen Hund genau dann belohnen, wenn er das gewünschte Verhalten zeigt.",
-            "body_en": "Metal stays keep the pouch open until you squeeze the rim to close the magnetic clasp. You can reach straight in and reward your dog the moment they do what you’re looking for."
+            "heading_de": "Magnetisch andocken. Mechanisch verriegeln.",
+            "heading_en": "Magnetic docking. Mechanical lock.",
+            "body_de": "Zieh an der Lasche, um die Tasche zu lösen.",
+            "body_en": "Pull the tab to release the pouch.",
+            "mobile_mode": "heading"
           }
         },
         "plus2": {
@@ -577,10 +609,11 @@
             "m_heading_en": "",
             "m_body_de": "",
             "m_body_en": "",
-            "heading_de": "Mit oder ohne MOLLE. Mit einem Zug lösen.",
-            "heading_en": "With or without MOLLE. Release with one pull.",
-            "body_de": "Befestige den Clip an den MOLLE-Schlaufen oder direkt an Deiner Bekleidung, zum Beispiel an der Hosentasche. Geeignet für Stoffe bis Jeansstärke. Die Tasche dockt magnetisch an und verriegelt mechanisch.",
-            "body_en": "Attach the clip to the MOLLE loops or directly to your clothing, for example to a trouser pocket. Suitable for fabrics up to the thickness of denim. The pouch docks magnetically and locks mechanically."
+            "heading_de": "An MOLLE oder direkt an Deiner Kleidung",
+            "heading_en": "Clip it to MOLLE or your clothing",
+            "body_de": "Der Clip hält an Stoffen bis Jeansstärke.",
+            "body_en": "Works on fabrics up to the thickness of denim.",
+            "mobile_mode": "heading"
           }
         },
         "plus3": {
@@ -593,15 +626,28 @@
             "heading_de": "Diese IQ-Modelle haben bereits MOLLE-Schlaufen",
             "heading_en": "These IQ models have built-in MOLLE loops",
             "body_de": "Softshelljacke 3.0, Winterparka, Zip-off-Wintermantel, Multifunktionsjacke 4.0 und Hundesportweste 4.0.",
-            "body_en": "Softshell Jacket 3.0, Winter Parka, Zip-Off Winter Coat, Multifunctional Jacket 4.0 and Dog Training Vest 4.0."
+            "body_en": "Softshell Jacket 3.0, Winter Parka, Zip-Off Winter Coat, Multifunctional Jacket 4.0 and Dog Training Vest 4.0.",
+            "mobile_mode": "hide"
+          }
+        },
+        "iq_quote_magdock": {
+          "type": "voice",
+          "settings": {
+            "photo": "shopify://shop_images/iq-futtertasche-magdock-action-michelle-1536x1536-20261219.jpg",
+            "product_de": "MagDock",
+            "product_en": "MagDock",
+            "quote_de": "„Die Tasche wechsel ich immer zwischen meinen IQ Jacken, so muss ich das Futter nicht immer umfüllen.“",
+            "quote_en": "“I move the pouch from one IQ jacket to another, so I don’t have to transfer the treats every time.”",
+            "author": "Jenni H."
           }
         }
       },
       "block_order": [
-        "plus0",
         "plus1",
         "plus2",
-        "plus3"
+        "plus0",
+        "plus3",
+        "iq_quote_magdock"
       ],
       "name": "IQ Start · MagDock",
       "settings": {
@@ -618,12 +664,12 @@
         "kind": "mag",
         "label_de": "IQ MagDock Futtertasche",
         "label_en": "IQ MagDock Treat Pouch",
-        "heading_de": "Für lange Trainingstage",
-        "heading_en": "For long training days",
-        "accent_de": "und den richtigen Moment.",
-        "accent_en": "and the right moment.",
-        "intro_de": "Ob Training, Seminar oder lange Tour mit Deinem Hund – Du hast reichlich Futter dabei und Deine Jackentaschen bleiben sauber.",
-        "intro_en": "Whether you’re training, attending a seminar or out for a long walk with your dog, you can carry plenty of treats and keep your pockets clean.",
+        "heading_de": "Kein Kramen.",
+        "heading_en": "No fumbling.",
+        "accent_de": "Punktgenau belohnen.",
+        "accent_en": "Reward on cue.",
+        "intro_de": "Die MagDock bleibt offen, bis Du sie zudrückst. So hast Du das Futter im richtigen Moment griffbereit.",
+        "intro_en": "MagDock stays open until you squeeze it shut. Treats are right there when it’s time to reward.",
         "note_de": "Ein Clip ist dabei. Weitere Clips gibt es separat.",
         "note_en": "One clip included. Additional clips sold separately.",
         "product": "iq-futtertasche-magdock",
@@ -667,23 +713,22 @@
             "m_extra_en": "",
             "tab_de": "XL-Rückentasche",
             "tab_en": "XL back pocket",
-            "heading_de": "Platz fürs Apportierholz",
-            "heading_en": "Room for a retrieving dumbbell",
-            "body_de": "Erst Fußarbeit, dann Apportieren? Öffne den Reißverschluss an der durchgehenden Rückentasche. So hast Du Platz fürs Apportierholz und beide Hände frei für die nächste Übung.",
-            "body_en": "Heelwork first, retrieves next? Unzip the full-width back pocket to make room for your dumbbell and keep both hands free for the next exercise.",
-            "extra_de": "Brauchst Du weniger Platz, ziehst Du den Reißverschluss wieder zu. Dann liegt die Tasche flach am Rücken an.",
-            "extra_en": "When you’re carrying less, zip the pocket back up so it sits flat against your back.",
-            "alt_de": "Weste 4.0 mit geöffneter Erweiterung der Rückentasche und Trainingszubehör",
-            "alt_en": "Training gear in the expanded back pocket of the 4.0 vest",
-            "image": "shopify://shop_images/IQ-Weste-schwarz-Rueckentasche-offen.jpg",
-            "image_en": "shopify://shop_images/IQ-Weste-schwarz-Rueckentasche-offen_EN.jpg",
-            "side": false,
-            "mark_de": "",
-            "caption_de": "",
+            "heading_de": "",
+            "heading_en": "",
+            "body_de": "Öffne den Reißverschluss und die Rückentasche bietet Platz für großes Spielzeug oder Dein Apportierholz.",
+            "body_en": "Unzip the back pocket to make room for a retrieve dumbbell or a larger toy.",
+            "extra_de": "",
+            "extra_en": "",
+            "alt_de": "IQ Hundesportweste 4.0 mit Trainingsspielzeug in der erweiterten Rückentasche",
+            "alt_en": "IQ Dog Training Vest 4.0 with training toys in the expanded back pocket",
+            "mark_de": "Geschlossen",
+            "caption_de": "Erweitert",
             "hint_de": "",
-            "mark_en": "",
-            "caption_en": "",
-            "hint_en": ""
+            "mark_en": "Closed",
+            "caption_en": "Expanded",
+            "hint_en": "",
+            "detail_view": "zip",
+            "filled_pocket": true
           }
         },
         "vest2": {
@@ -697,23 +742,22 @@
             "m_extra_en": "",
             "tab_de": "MagDock",
             "tab_en": "MagDock",
-            "heading_de": "Kompatibel mit der MagDock-Futtertasche",
-            "heading_en": "Compatible with the MagDock Treat Pouch",
-            "body_de": "Gerade wenn Du oft hintereinander belohnst, zählt der schnelle Griff zum Futter. Metallspangen halten die Tasche offen, bis Du sie magnetisch schließt. In zwei Fächern hast Du Platz für insgesamt 1.100 ml Futter.",
-            "body_en": "When you’re rewarding frequently, you need instant access to treats. Metal stays hold the pouch open until you close the magnetic clasp. Two compartments give you 1,100 ml of space in total.",
-            "extra_de": "Der Clip bleibt an einer der beiden MOLLE-Schlaufen. Dock die Tasche magnetisch an und löse sie mit einem Zug zum Nachfüllen.",
-            "extra_en": "Leave the clip on one of the two MOLLE loops. Snap the pouch on magnetically and pull the tab to take it off for a refill.",
-            "alt_de": "MagDock-Futtertasche am Clip der Weste 4.0, vergrößerte Ansicht der angedockten Tasche",
-            "alt_en": "MagDock Treat Pouch attached to the 4.0 vest with a close-up of the pouch",
-            "image": "shopify://shop_images/IQ-Weste-schwarz-Futtertasche.jpg",
-            "image_en": "shopify://shop_images/IQ-Weste-schwarz-Futtertasche_EN.jpg",
-            "side": false,
+            "heading_de": "",
+            "heading_en": "",
+            "body_de": "Clip an einer der beiden MOLLE-Schlaufen befestigen. Futtertasche magnetisch andocken und mit einem Zug lösen.",
+            "body_en": "Attach the clip to either MOLLE loop. The treat pouch snaps on magnetically and releases with one pull.",
+            "extra_de": "",
+            "extra_en": "",
+            "alt_de": "MagDock-Futtertasche an der Seite der IQ Hundesportweste 4.0",
+            "alt_en": "MagDock Treat Pouch attached to the side of the IQ 4.0 vest",
+            "image": "shopify://shop_images/IQ-Weste-schwarz-Seite-mit-Futtertasche.jpg",
             "mark_de": "",
             "caption_de": "",
             "hint_de": "",
             "mark_en": "",
             "caption_en": "",
-            "hint_en": ""
+            "hint_en": "",
+            "detail_view": "pouch"
           }
         },
         "vest0": {
@@ -727,23 +771,22 @@
             "m_extra_en": "",
             "tab_de": "Vorsitz",
             "tab_en": "Front sit",
-            "heading_de": "Patentierte Brusttasche",
-            "heading_en": "Patented chest pocket",
-            "body_de": "Greifst Du seitlich nach dem Spielzeug, folgt Dein Hund oft schon Deiner Hand. Verbinde die beiden Brusttaschen und greif mit beiden Händen mittig hinein. So kannst Du ihn belohnen, während er gerade vor Dir sitzt.",
-            "body_en": "When you reach to one side for a toy, your dog may follow your hand. Join the two chest pockets and reach in with both hands. You can reward your dog right in the centre while they sit straight in front of you.",
-            "extra_de": "Für mehr Spannung lässt Du das Spielzeug per Zug fallen, ohne die Belohnung vorher durch einen Griff anzukündigen.",
-            "extra_en": "For extra anticipation, pull the cord to drop the toy without giving the moment away by reaching for it.",
-            "alt_de": "Brusttaschen der IQ Weste 4.0 mit Detail der verbundenen Tasche an der 3.0",
-            "alt_en": "Chest pockets on the IQ 4.0 vest with the joined pocket shown on the 3.0",
+            "heading_de": "",
+            "heading_en": "",
+            "body_de": "Aus der patentierten Brusttasche belohnst Du mittig, ohne Deinen Hund aus dem geraden Vorsitz zu ziehen.",
+            "body_en": "Reward from the centre of the patented chest pocket without drawing your dog out of a straight front sit.",
+            "extra_de": "",
+            "extra_en": "",
+            "alt_de": "Vorderansicht der IQ Hundesportweste 4.0 mit Brusttaschen",
+            "alt_en": "Front view of the IQ Dog Training Vest 4.0 with chest pockets",
             "image": "shopify://shop_images/IQ-Weste-schwarz-Front.jpg",
-            "inset": "shopify://shop_images/Hundesportweste-front-Brusttasche-Kissen_933ec94b-4f48-4313-b457-1d5ee0345747.jpg",
-            "side": false,
-            "mark_de": "Patentierte Brusttasche",
-            "caption_de": "Verbinde beide Taschen zu einer mittigen Brusttasche.",
+            "mark_de": "",
+            "caption_de": "",
             "hint_de": "Detail an der Weste 3.0",
-            "mark_en": "Patented chest pocket",
-            "caption_en": "Two pockets join to form one central pocket.",
-            "hint_en": "Detail shown on the 3.0 vest"
+            "mark_en": "",
+            "caption_en": "",
+            "hint_en": "Detail shown on the 3.0 vest",
+            "detail_view": "chest"
           }
         },
         "vest1": {
@@ -757,23 +800,22 @@
             "m_extra_en": "",
             "tab_de": "Fußarbeit",
             "tab_en": "Heelwork",
-            "heading_de": "IQ Balltasche für aufmerksames Fußlaufen",
-            "heading_en": "IQ Ball Pouch for focused heelwork",
-            "body_de": "Ein Ball unter der Achsel ist sichtbar und kann zu früh herunterfallen. In der IQ Balltasche am linken Armausschnitt bleibt er verdeckt. Dein Hund sieht also auch dann keinen Unterschied, wenn Du ohne Ball trainierst.",
-            "body_en": "A ball tucked under your arm is easy to spot and can slip out too soon. The IQ Ball Pouch conceals it under your left arm, so your dog can’t tell at a glance whether you brought a ball.",
-            "extra_de": "Dein Hund läuft auf Deiner Höhe und schaut Dich an? Genau jetzt gibst Du den Ball per Kordelzug frei.",
-            "extra_en": "Your dog is in position at your side and looking up at you. That’s your moment to pull the cord and release the ball.",
-            "alt_de": "Linker Armausschnitt der Weste 4.0 mit Detail der optionalen IQ Balltasche an der 3.0",
-            "alt_en": "Left armhole on the 4.0 vest with the optional IQ Ball Pouch shown on the 3.0",
+            "heading_de": "",
+            "heading_en": "",
+            "body_de": "Die IQ Balltasche hält den Ball unter Deinem linken Arm verdeckt. Ein Zug an der Kordel gibt ihn frei.",
+            "body_en": "The IQ Ball Pouch keeps the ball hidden under your left arm. Pull the cord to release it.",
+            "extra_de": "",
+            "extra_en": "",
+            "alt_de": "IQ Hundesportweste 4.0 von der linken Seite",
+            "alt_en": "Left side of the IQ Dog Training Vest 4.0",
             "image": "shopify://shop_images/IQ-Weste-schwarz-Seite-links.jpg",
-            "inset": "shopify://shop_images/Hundesportweste-links-Balltasche-Ball-faellt_765f7cac-6f2b-4922-83f6-5ce66bd1cf0a.jpg",
-            "side": true,
-            "mark_de": "IQ Balltasche",
-            "caption_de": "Der Ball bleibt verdeckt, bis Du am Zugband ziehst.",
+            "mark_de": "",
+            "caption_de": "",
             "hint_de": "Detail an der Weste 3.0",
-            "mark_en": "IQ Ball Pouch",
-            "caption_en": "The ball stays hidden until you pull the cord.",
-            "hint_en": "Detail shown on the 3.0 vest"
+            "mark_en": "",
+            "caption_en": "",
+            "hint_en": "Detail shown on the 3.0 vest",
+            "detail_view": "heel"
           }
         },
         "soft": {
@@ -799,19 +841,19 @@
             "label_en": "IQ Softshell Jacket 3.0",
             "heading_de": "Futtertaschen integriert.",
             "heading_en": "Built-in treat pockets.",
-            "accent_de": "Bereit für MagDock.",
-            "accent_en": "Ready for MagDock.",
-            "intro_de": "Für die tägliche Runde hast Du Leckerchen in den beschichteten Futtertaschen griffbereit. Wenn Du im Training häufiger belohnst, dockst Du die separat erhältliche MagDock-Futtertasche an.",
-            "intro_en": "The coated front pockets keep treats handy on everyday walks. For training sessions with frequent rewards, snap on the MagDock Treat Pouch, sold separately.",
-            "extra_de": "Für Dein Apportierholz oder mehr Ausrüstung erweiterst Du die Rückentasche per Reißverschluss. Das winddichte Softshell mit weichem Innenfleece hält Dich an kühlen Tagen warm.",
-            "extra_en": "Unzip the back pocket to make room for a retrieving dumbbell or extra gear. Windproof softshell with a soft fleece lining keeps you warm on cool days.",
-            "team_de": "Für Dein Team. Tausche den IQ Patch am linken Oberarm gegen Euren Vereins-Patch. Auch Euer Teamlogo lässt sich auf die Jacke drucken.",
-            "team_en": "For your team. Swap the IQ patch on your upper left sleeve for your club patch. The jacket is also suitable for printing your team logo.",
+            "accent_de": "MagDock optional.",
+            "accent_en": "Optional MagDock.",
+            "intro_de": "Beschichtete Futtertaschen und erweiterbare Rückentasche.",
+            "intro_en": "Coated treat pockets and an expandable back pocket.",
+            "extra_de": "Winddichtes Softshell mit weichem Innenfleece.",
+            "extra_en": "Windproof softshell with a soft fleece lining.",
+            "team_de": "Vereins-Patch einsetzen oder Teamlogo aufdrucken lassen.",
+            "team_en": "Swap in your club patch or have your team logo printed.",
             "product": "iq-nylcot-ball",
             "ball_de": "IQ Nylcot Ball",
             "ball_en": "IQ Nylcot Ball",
-            "about_de": "Gibt beim Zubeißen nach. Mit Handschlaufe fürs gemeinsame Zerrspiel.",
-            "about_en": "Soft enough to give under pressure, with a hand loop for a game of tug."
+            "about_de": "Liegt beim Apportieren angenehm im Fang. Die Handschlaufe gibt Dir Halt beim Zerren.",
+            "about_en": "Comfortable for your dog to carry. The hand loop gives you a firm grip for tug."
           }
         },
         "women": {
@@ -869,10 +911,10 @@
         "heading_en": "A straight front sit.",
         "accent_de": "Aufmerksam bei Fuß.",
         "accent_en": "Focused heelwork.",
-        "intro_de": "Beim Vorsitz belohnst Du aus Deiner Körpermitte, beim Fußlaufen direkt an Deiner linken Seite. So kommt die Belohnung dorthin, wo Dein Hund bleiben soll.",
-        "intro_en": "Reward from the centre of your body for a front sit and at your left side for heelwork. The reward comes to your dog right where you want them to stay.",
-        "note_de": "Du kannst die MagDock-Futtertasche andocken und die XL-Rückentasche per Reißverschluss erweitern.",
-        "note_en": "Attach the MagDock Treat Pouch and unzip the XL back pocket for more room.",
+        "intro_de": "Beim Vorsitz belohnst Du mittig. Bei der Fußarbeit kommt der Ball genau von dort, wo Dein Hund hinschauen soll.",
+        "intro_en": "Reward from the centre for a straight front sit. In heelwork, the ball drops from the exact spot you want your dog to focus on.",
+        "note_de": "",
+        "note_en": "",
         "product": "iq-hundesportweste-4-0-unisex",
         "cta_de": "Zur Hundesportweste 4.0",
         "cta_en": "Explore the 4.0 vest",
@@ -882,8 +924,8 @@
         "photo_label_en": "",
         "alt_de": "",
         "alt_en": "",
-        "highlight_de": "Neu bei der 4.0",
-        "highlight_en": "New on the 4.0",
+        "highlight_de": "",
+        "highlight_en": "",
         "pouch_de": "IQ Balltasche",
         "pouch_en": "IQ Ball Pouch",
         "pouch": "iq-magnettasche",
@@ -904,8 +946,8 @@
         "cafka": {
           "type": "story",
           "settings": {
-            "m_body_de": "",
-            "m_body_en": "",
+            "m_body_de": "Seit einem Magen-Darm-Infekt reagiert Cafka empfindlich auf Futter. Farrado Sensitive Pferd verträgt er sehr gut. Es liefert ihm Nährstoffe für seinen aktiven Alltag.",
+            "m_body_en": "Cafka’s digestion has been sensitive since a stomach bug. Farrado Sensitive Horse agrees with him and provides nutrients for his active lifestyle.",
             "tab_de": "Cafka",
             "tab_en": "Cafka",
             "image": "shopify://shop_images/patrica-cafka-banner.jpg",
@@ -960,7 +1002,8 @@
             "link": "shopify://products/iq-pure-bites-rinderlunge-trainingshappen-mini",
             "heading_de": "Pure Bites fürs Training",
             "heading_en": "Pure Bites for training"
-          }
+          },
+          "disabled": true
         },
         "food": {
           "type": "guide",
@@ -980,7 +1023,8 @@
             "link": "shopify://pages/uber-iq-dogsport",
             "heading_de": "Patricia & Florian · Über uns",
             "heading_en": "Patricia & Florian · About us"
-          }
+          },
+          "disabled": true
         }
       },
       "block_order": [
@@ -1294,7 +1338,8 @@
         "rating_en": "4.9 / 5",
         "review_count": "Über 3.000 Bewertungen",
         "review_count_en": "Over 3,000 reviews"
-      }
+      },
+      "disabled": true
     },
     "iq_home_newsletter": {
       "type": "iq-home-newsletter",
@@ -1710,9 +1755,9 @@
   "order": [
     "slideshow_MjtkGQ",
     "custom_liquid_wgBwNj",
-    "iq_home_coat_video",
     "iq_home_categories",
     "iq_all_products_link",
+    "iq_home_coat_video",
     "iq_home_coat",
     "iq_home_gifts",
     "iq_home_magdock_video",

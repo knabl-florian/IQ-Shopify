@@ -57,7 +57,53 @@
     endcase
   -%}
   <style>
+{% if part == 'mag' or part == 'vest' or part == 'jacket' %}
+#shopify-section-{{ section.id }} .iqtr--{{ part }} :not(.iqtr-actions)>.btn--primary{margin-top:12px}
+#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-points{margin:14px 0 8px;padding:0;list-style:none}
+#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-points li{border:0;padding:3px 0 3px 23px;margin:0;line-height:1.42}
+{% if part == 'mag' %}
+#shopify-section-{{ section.id }} .iqtr--mag .iqtr-top .iqtr-small{margin:12px 0 18px}
+#shopify-section-{{ section.id }} .iqtr--mag .iqtr-copy ul{margin-bottom:0}
+#shopify-section-{{ section.id }} .iqtr--mag .iqtr-copy li:last-child{border-bottom:none}
+{% endif %}
+{% endif %}
 #shopify-section-{{ section.id }} .iqtr--{{ part }} .iqhc-short{display:none}@media(max-width:749px){#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqhc-long{display:none}#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqhc-short{display:contents}}
+{% if part == 'vest' %}
+  #shopify-section-{{ section.id }} .iqtr--vest h2 span { color:inherit }
+  #shopify-section-{{ section.id }} .iqtr--vest h2 { font-size:clamp(22px,2.8vw,43px);text-wrap:balance }
+  #shopify-section-{{ section.id }} .iqtr--vest .iqtr-top .iqtr-tag {margin-bottom:10px}
+  #shopify-section-{{ section.id }} .iqtr--vest .iqtr-top p:not(.iqtr-tag) {margin:12px 0 0;max-width:57ch;text-wrap:pretty}
+  #shopify-section-{{ section.id }} .iqtr--vest .iqtr-nav {margin:15px 0 13px}
+  #shopify-section-{{ section.id }} .iqtr--vest .iqtr-switch p {margin:0;max-width:58ch;text-wrap:pretty}
+  #shopify-section-{{ section.id }} .iqtr--vest .iqtr-copy .btn {margin-top:21px}
+  #shopify-section-{{ section.id }} .iqtr--vest .iqtr-copy .iqtr-small {margin:12px 0 0;font-size:13px}
+  #shopify-section-{{ section.id }} .iqtr--vest .iqtr-zoom {inset:0 auto auto 0;display:grid;place-items:center;width:44px;height:44px;background:none;padding:0;cursor:zoom-in;color:#171717}
+  /* Also used by the existing zoom dialog, which clones the diagram outside the section. */
+  .iqtr-diagram.iqv-plate {aspect-ratio:1.21}
+  .iqtr-diagram.iqv-plate picture {width:86%;left:-19%;top:50%;transform:translateY(-50%)}
+  .iqv-plate .iqv-views {position:absolute;inset:0 0 0 53%;display:flex;flex-direction:column;justify-content:center;gap:4cqw}
+  .iqv-plate figure {margin:0;width:100%}
+  .iqv-plate figcaption {text-align:center;margin:1.4cqw 0 0;font:400 clamp(12px,3.15cqw,17px)/1.25 Archivo,sans-serif;color:#171717}
+  .iqv-plate .iqv-cut {position:relative;overflow:hidden;aspect-ratio:1}
+  .iqv-plate .iqv-cut img {position:absolute;top:0;left:0;width:var(--cut-width);height:auto;max-width:none;max-height:none;transform:translate(var(--cut-x),var(--cut-y))}
+  .iqv-zip .iqv-cut {aspect-ratio:16/9}
+  /* The detail photographs are square. Only the unmarked centre of each original close-up is visible. */
+  .iqv-zip .iqv-cut {--cut-width:378.788%;--cut-x:-62.7%;--cut-y:-51.2%}
+  .iqv-zip .iqv-closed {--cut-width:326.797%;--cut-x:-60.4%;--cut-y:-49.8%}
+  .iqv-chest .iqv-cut {aspect-ratio:1.18;--cut-width:243.902%;--cut-x:-29.5%;--cut-y:-17.5%}
+  .iqv-heel .iqv-cut {--cut-width:312.5%;--cut-x:-35%;--cut-y:-36%}
+  .iqv-pouch .iqv-cut {--cut-width:307.692%;--cut-x:-33%;--cut-y:-66%}
+  .iqtr-zoomed .iqv-plate {width:min(88vw,68dvh,560px);aspect-ratio:auto}
+  .iqtr-zoomed .iqv-plate.iqv-zip {width:min(88vw,60dvh,520px)}
+  .iqtr-zoomed .iqv-plate picture {display:none}
+  .iqtr-zoomed .iqv-plate .iqv-views {position:static;gap:3cqw}
+  @media(max-width:749px) {
+    #shopify-section-{{ section.id }} .iqtr--vest h2 {font-size:clamp(21px,6.25vw,34px)}
+    #shopify-section-{{ section.id }} .iqtr--vest .iqtr-media {margin:12px auto 0}
+    #shopify-section-{{ section.id }} .iqtr--vest .iqtr-nav {margin:5px 0 11px}
+    #shopify-section-{{ section.id }} .iqtr--vest .iqtr-copy .btn {margin-top:17px}
+  }
+{% endif %}
 {% if info.iq_bg != blank %}#shopify-section-{{ section.id }} .iqtr--{{ part }}{background-color:{{ info.iq_bg }}}{% endif %}
 {% if info.iq_text != blank %}#shopify-section-{{ section.id }} .iqtr--{{ part }},#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-top p:not(.iqtr-tag),#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-copy p,#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-copy li,#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-ball p,#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-links a,#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-guides a{color:{{ info.iq_text }}}{% endif %}
 {% if info.iq_title != blank %}#shopify-section-{{ section.id }} .iqtr--{{ part }} h2,#shopify-section-{{ section.id }} .iqtr--{{ part }} h3,#shopify-section-{{ section.id }} .iqtr--{{ part }} li b,#shopify-section-{{ section.id }} .iqtr--{{ part }} .iqtr-ball b{color:{{ info.iq_title }}}{% endif %}
@@ -69,9 +115,18 @@
         <div class="iqtr-top">
           {% if info[label_key] != blank %}<p class="iqtr-tag">{{ info[label_key] | escape }}</p>{% endif %}
           <h2 id="tr-{{ section.id }}-{{ part }}">{% render 'iq-home-copy', data: info, field: heading_key %} <span>{% render 'iq-home-copy', data: info, field: accent_key %}</span></h2>
-          {% if info[intro_key] != blank %}<p>{% render 'iq-home-copy', data: info, field: intro_key %}</p>{% endif %}
-          {% if part == 'vest' %}<p class="iqtr-small"><strong>{{ info[highlight_key] | escape }}</strong> · {{ info[note_key] | escape }}</p>{% endif %}
-          {% if part == 'jacket' %}<p>{% render 'iq-home-copy', data: info, field: extra_key %}</p><p>{% render 'iq-home-copy', data: info, field: team_key %}</p>{% endif %}
+          {% if part != 'jacket' and info[intro_key] != blank %}<p>{% render 'iq-home-copy', data: info, field: intro_key %}</p>{% endif %}
+          {% if part == 'vest' and info[note_key] != blank %}<p class="iqtr-small"><strong>{{ info[highlight_key] | escape }}</strong> · {{ info[note_key] | escape }}</p>{% endif %}
+          {% if part == 'jacket' %}
+            <ul class="iqtr-points" role="list">
+              {% if info[intro_key] != blank %}<li>{% render 'iq-home-copy', data: info, field: intro_key %}</li>{% endif %}
+              {% if info[extra_key] != blank %}<li>{% render 'iq-home-copy', data: info, field: extra_key %}</li>{% endif %}
+              {% if info[team_key] != blank %}<li>{% render 'iq-home-copy', data: info, field: team_key %}</li>{% endif %}
+            </ul>
+          {% elsif part == 'mag' %}
+            {% if info.product != blank %}<a class="btn btn--primary" href="{{ info.product.url }}">{{ info[cta_key] | escape }}</a>{% endif %}
+            {% if info[note_key] != blank %}<p class="iqtr-small">{{ info[note_key] | escape }}</p>{% endif %}
+          {% endif %}
         </div>
         <div class="iqtr-media">
           {% if part == 'mag' %}
@@ -109,6 +164,10 @@
               {% liquid
                 assign media = item.settings
                 assign picture = media.image
+                assign vest_photo = nil
+                if part == 'vest' and media.filled_pocket and media.image == blank
+                  assign vest_photo = 'iq-hundesportweste-4-0-xl-rueckentasche-spielzeug-studio-iq-1254x1254-20261225.jpg'
+                endif
                 assign small_picture = media.mobile
                 if language == '_en' and media.mobile_en != blank
                   assign small_picture = media.mobile_en
@@ -120,42 +179,75 @@
                 endif
               %}
               <div data-tr-media="{{ forloop.index0 }}" data-tr-id="{{ item.id }}"{% unless forloop.first %} hidden{% endunless %}{% if part == 'tips' %} {{ item.shopify_attributes }}{% endif %}>
-                {% if picture != blank %}
-                  {% if media.inset != blank %}<div class="iqtr-diagram{% if media.side %} iqtr-side{% endif %}">{% endif %}
+                {% if picture != blank or vest_photo != blank %}
+                  {% if media.inset != blank %}<div class="iqtr-diagram iqv-plate iqv-{{ media.detail_view | default: 'chest' | escape }}">{% endif %}
                   <picture>
                     {% if small_picture != blank %}<source media="(max-width:749px)" srcset="{{ small_picture | image_url: width: 880 }}">{% endif %}
-                    {% if part == 'tips' and picture.aspect_ratio > 2.0 %}
+                    {% if vest_photo != blank and picture == blank %}
+                      <img class="iqtr-vest-filled" src="{{ vest_photo | asset_img_url: '850x' }}"
+                        srcset="{{ vest_photo | asset_img_url: '400x' }} 400w, {{ vest_photo | asset_img_url: '650x' }} 650w, {{ vest_photo | asset_img_url: '850x' }} 850w, {{ vest_photo | asset_url }} 1254w"
+                        sizes="(max-width:749px) min(370px, 90vw), (max-width:1260px) 45vw, 565px"
+                        width="1254" height="1254" loading="lazy" alt="{{ media[alt_key] | escape }}">
+                    {% elsif part == 'tips' and picture.aspect_ratio > 2.0 %}
                       {{ picture | image_url: width: 693, height: 550, crop: 'center' | image_tag: loading: 'lazy', alt: media[alt_key] }}
                     {% else %}
                       {{ picture | image_url: width: 1300 | image_tag: widths: '400,640,850,1000,1300', sizes: '(max-width:749px) 92vw, (max-width:1400px) 45vw, 620px', loading: 'lazy', alt: media[alt_key] }}
                     {% endif %}
                   </picture>
                   {% if media.inset != blank %}
-                    <div class="iqtr-desc"><b>{{ media[mark_key] | escape }}</b>{{ media[caption_key] | escape }}</div>
-                    <svg aria-hidden="true" viewBox="0 0 1000 1000" fill="none" stroke="#a51d1b" stroke-width="3">
-                      {% if media.side %}<circle cx="292" cy="386" r="18"/><path d="M310 386 H514 L571 594"/>{% else %}<circle cx="354" cy="423" r="18"/><path d="M372 423 H492 L571 594"/>{% endif %}
-                    </svg>
-                    <div class="iqtr-inset">{{ media.inset | image_url: width: 900 | image_tag: loading: 'lazy', alt: '' }}</div>
-                    <div class="iqtr-hint">{{ media[hint_key] | escape }}</div>
+                    <div class="iqv-views">
+                      {% if media.detail_view == 'zip' and media.inset_closed != blank %}
+                        <figure>
+                          <div class="iqv-cut iqv-closed">{{ media.inset_closed | image_url: width: 1000 | image_tag: loading: 'lazy', alt: '' }}</div>
+                          <figcaption>{{ media[mark_key] | escape }}</figcaption>
+                        </figure>
+                      {% endif %}
+                      <figure>
+                        <div class="iqv-cut">{{ media.inset | image_url: width: 1000 | image_tag: loading: 'lazy', alt: '' }}</div>
+                        {% if media.detail_view == 'zip' %}
+                          <figcaption>{{ media[caption_key] | escape }}</figcaption>
+                        {% elsif media[hint_key] != blank %}
+                          <figcaption>{{ media[hint_key] | escape }}</figcaption>
+                        {% endif %}
+                      </figure>
+                    </div>
                     </div>
                   {% endif %}
                   {% if part == 'vest' %}
-                    <a class="iqtr-zoom" href="{{ media.inset | default: picture | image_url: width: 1500 }}" target="_blank" rel="noopener" aria-label="{% if language == '_en' %}Enlarge{% else %}Vergrößern{% endif %} · {{ media[heading_key] | escape }}">＋</a>
+                    <a class="iqtr-zoom" href="{% if vest_photo != blank and picture == blank %}{{ vest_photo | asset_url }}{% else %}{{ picture | image_url: width: 1500 }}{% endif %}" target="_blank" rel="noopener" aria-label="{% if language == '_en' %}Enlarge{% else %}Vergrößern{% endif %} · {{ media[tab_key] | escape }}">
+                      <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="m15.5 15.5 6 6M7 10h6M10 7v6"/></svg>
+                    </a>
                   {% endif %}
                 {% endif %}
               </div>
             {% endfor %}
+            {% if part == 'jacket' and items.size > 1 %}
+              <div class="iqtr-nav" role="group" aria-label="{% if language == '_en' %}Change photo{% else %}Foto wechseln{% endif %}">
+                {% for item in items %}<button type="button" data-tr-tab="{{ forloop.index0 }}" aria-pressed="{{ forloop.first }}">{{ item.settings[tab_key] | escape }}</button>{% endfor %}
+              </div>
+            {% endif %}
           {% endif %}
         </div>
         <div class="iqtr-copy">
           {% if part == 'mag' %}
-            <ul>{% for item in items %}<li {{ item.shopify_attributes }}><b>{% render 'iq-home-copy', data: item.settings, field: heading_key %}</b>{% render 'iq-home-copy', data: item.settings, field: body_key %}</li>{% endfor %}</ul>
+            <ul class="iqtr-features">
+              {% for item in items %}
+                <li data-mobile="{{ item.settings.mobile_mode | default: 'full' }}" {{ item.shopify_attributes }}>
+                  <b>{% render 'iq-home-copy', data: item.settings, field: heading_key %}</b>
+                  <div class="iqtr-explanation">{% render 'iq-home-copy', data: item.settings, field: body_key %}</div>
+                </li>
+              {% endfor %}
+            </ul>
+            {% assign voice = section.blocks | where: 'type', 'voice' | first %}
+            {% if voice != blank %}{% render 'iq-home-product-quote', voice: voice %}{% endif %}
           {% elsif part == 'tips' %}
             <div class="iqtr-guides">{% for guide in guides %}<a href="{{ guide.settings.link }}" {{ guide.shopify_attributes }}>{% render 'iq-home-copy', data: guide.settings, field: heading_key %} <span aria-hidden="true">→</span></a>{% endfor %}</div>
-            <a class="btn btn--primary" href="{{ info.books }}">{{ info[cta_key] | escape }}</a>
-            <a class="iqtr-blog" href="{{ info.blog }}">{{ info[blog_key] | escape }} →</a>
+            <div class="iqtr-actions">
+              {% if info.books != blank and info[cta_key] != blank %}<a class="btn btn--primary" href="{{ info.books }}">{{ info[cta_key] | escape }}</a>{% endif %}
+              {% if info.blog != blank and info[blog_key] != blank %}<a class="btn btn--secondary" href="{{ info.blog }}">{{ info[blog_key] | escape }}</a>{% endif %}
+            </div>
           {% else %}
-            {% if items.size > 1 %}
+            {% if items.size > 1 and part != 'jacket' %}
               <div class="iqtr-nav" role="group" aria-labelledby="tr-{{ section.id }}-{{ part }}">
                 {% for item in items %}<button type="button" data-tr-tab="{{ forloop.index0 }}" aria-pressed="{{ forloop.first }}">{{ item.settings[tab_key] | escape }}</button>{% endfor %}
               </div>
@@ -164,22 +256,28 @@
               {% for item in items %}
                 {% assign content = item.settings %}
                 <div data-tr-panel="{{ forloop.index0 }}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}" {{ item.shopify_attributes }}>
-                  {% if part == 'vest' %}<h3>{% render 'iq-home-copy', data: content, field: heading_key %}</h3>{% endif %}
+                  {% if part == 'vest' and content[heading_key] != blank %}<h3>{% render 'iq-home-copy', data: content, field: heading_key %}</h3>{% endif %}
                   {% if content[body_key] != blank %}<p>{% render 'iq-home-copy', data: content, field: body_key %}</p>{% endif %}
                   {% if content[extra_key] != blank %}<p>{% render 'iq-home-copy', data: content, field: extra_key %}</p>{% endif %}
                   {% if part == 'food' %}<p class="iqtr-small">{{ info[note_key] | escape }}</p>{% endif %}
-                  {% if content.product != blank %}
-                    <a{% if part == 'jacket' %} class="btn btn--primary"{% endif %} href="{{ content.product.url }}">{{ content[cta_key] | escape }}{% if part == 'food' %} →{% endif %}</a>
+                  {% if content.product != blank and part != 'jacket' %}
+                    <a href="{{ content.product.url }}">{{ content[cta_key] | escape }}{% if part == 'food' %} →{% endif %}</a>
                   {% endif %}
                 </div>
               {% endfor %}
             </div>
           {% endif %}
-          {% if part == 'mag' or part == 'vest' %}
+          {% if part == 'jacket' %}
+            <div class="iqtr-actions">
+              {% for model in items %}
+                {% if model.settings.product != blank and model.settings[cta_key] != blank %}
+                  <a class="btn {% if forloop.first %}btn--primary{% else %}btn--secondary{% endif %}" href="{{ model.settings.product.url }}">{{ model.settings[cta_key] | escape }}</a>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% elsif part == 'vest' %}
             {% if info.product != blank %}<a class="btn btn--primary" href="{{ info.product.url }}">{{ info[cta_key] | escape }}</a>{% endif %}
-            {% if part == 'mag' %}<p class="iqtr-small">{{ info[note_key] | escape }}</p>{% else %}
-              <p class="iqtr-small"><a href="{{ info.pouch.url }}">{{ info[pouch_key] | escape }}</a> {% if language == '_en' %}and{% else %}und{% endif %} <a href="{{ info.mag.url }}">{{ info[mag_key] | escape }}</a> {{ info[separate_key] | escape }}</p>
-            {% endif %}
+            <p class="iqtr-small"><a href="{{ info.pouch.url }}">{{ info[pouch_key] | escape }}</a> {% if language == '_en' %}and{% else %}und{% endif %} <a href="{{ info.mag.url }}">{{ info[mag_key] | escape }}</a> {{ info[separate_key] | escape }}</p>
           {% endif %}
         </div>
       </div>
@@ -446,10 +544,12 @@
     }
   ],
   "blocks": [
+    {"type":"voice","name":"Kundenstimme","limit":1,"settings":[{"type":"image_picker","id":"photo","label":"Produktdetail"},{"type":"text","id":"product_de","label":"Produkt · DE"},{"type":"text","id":"product_en","label":"Produkt · EN"},{"type":"textarea","id":"quote_de","label":"Zitat · DE"},{"type":"textarea","id":"quote_en","label":"Zitat · EN"},{"type":"text","id":"author","label":"Öffentlicher Anzeigename"}]},
     {
       "type": "plus",
       "name": "MagDock-Vorteil",
       "settings": [
+        {"type":"select","id":"mobile_mode","label":"Anzeige mobil","default":"full","options":[{"value":"full","label":"Überschrift und Text"},{"value":"heading","label":"Nur Überschrift"},{"value":"hide","label":"Ausblenden"}]},
         {"type":"header","content":"Mobil · leer für Desktoptext"},
         {"type":"textarea","id":"m_heading_de","label":"Überschrift mobil DE"},
         {"type":"textarea","id":"m_heading_en","label":"Überschrift mobil EN"},
@@ -482,6 +582,7 @@
       "name": "Westenfunktion",
       "settings": [
         {"type":"image_picker","id":"mobile","label":"Bild mobil DE"},
+        {"type":"checkbox","id":"filled_pocket","label":"Weste mit gefüllter Rückentasche","info":"Wird angezeigt, wenn das Feld Bild leer ist. Wähle dort ein eigenes Foto, um das Motiv zu ersetzen.","default":false},
         {"type":"image_picker","id":"mobile_en","label":"Bild mobil EN"},
         {"type":"header","content":"Mobil · leer für Desktoptext"},
         {"type":"textarea","id":"m_heading_de","label":"Überschrift mobil DE"},
@@ -556,11 +657,15 @@
           "label": "Detailfoto"
         },
         {
-          "type": "checkbox",
-          "id": "side",
-          "label": "Seitenansicht",
-          "default": false
+          "type":"select","id":"detail_view","label":"Detailausschnitt","default":"chest",
+          "options":[
+            {"value":"zip","label":"Rückentasche im Vergleich"},
+            {"value":"pouch","label":"MagDock"},
+            {"value":"chest","label":"Brusttasche"},
+            {"value":"heel","label":"Balltasche"}
+          ]
         },
+        {"type":"image_picker","id":"inset_closed","label":"Rückentasche geschlossen","visible_if":"{{ block.settings.detail_view == 'zip' }}"},
         {
           "type": "text",
           "id": "mark_de",

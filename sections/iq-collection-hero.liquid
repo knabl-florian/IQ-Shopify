@@ -27,6 +27,27 @@
 -%}
 {%- if section.settings.only_collection.handle == collection.handle or section.settings.only_collection == blank and section.settings.require_collection != true -%}
 {%- if desktop != blank -%}
+{%- capture iq_banner_key -%}{% render 'iq-collection-key', collection: collection %}{%- endcapture -%}
+{%- liquid
+  assign iq_banner_key = iq_banner_key | strip
+  assign iq_blend = ''
+  case iq_banner_key
+    when 'hundesport-jacken-damen', 'hundesport-jacken', 'hundesport-jacken-herren', 'hundesportbekleidung', 'hundesport-westen'
+      assign iq_blend = 'snow'
+    when 'hundesport-hoodies-herren', 'gutschein-fun-stuff', 'trainingsfutter-supplemente', 'hundesport-t-shirts-hoodies'
+      assign iq_blend = 'light'
+    when 'hundesport-hosen'
+      assign iq_blend = 'field'
+    when 'hundesportbekleidung-damen', 'hundesportbekleidung-herren', 't-shirt-pullover-frauen', 'hundesport-trainingszubehoer', 'k9-diensthundefuehrer-ausruestung', 'bucher-deutsch', 'hundesport-zubehoer-damen', 'hundesport-spielzeug'
+      assign iq_blend = 'dark'
+  endcase
+  case section.settings.iq_banner_blend
+    when 'light', 'dark'
+      assign iq_blend = section.settings.iq_banner_blend
+    when 'off'
+      assign iq_blend = ''
+  endcase
+-%}
 <style>
 {% if womens_portrait %}
 @media(min-width:750px){
@@ -39,15 +60,73 @@
 .iqcb .iqcb__image{display:block;width:100%;height:100%;object-fit:cover}
 .iqcb .iqcb__copy{position:absolute}
 @media(max-width:749px){#shopify-section-{{ section.id }}{min-height:0}.iqcb{aspect-ratio:4/5;max-height:none}.iqcb[data-mobile-layout="below"]{aspect-ratio:auto;background:#FFFFFF}.iqcb[data-mobile-layout="below"] .iqcb__picture{position:relative;inset:auto;aspect-ratio:var(--iqcb-mobile-ratio,4/3)}.iqcb[data-mobile-layout="below"] .iqcb__copy{position:relative}}
+{% if iq_blend != blank %}
+{% assign iq_scope = '#shopify-section-' | append: section.id | append: ' .iqcb[data-iq-blend]' %}
+{{ iq_scope }}{--paper:#f3f3f1;--ink:#171717;--detail:#a51d1b;--edge:17%;--angle:90deg;background-color:var(--paper);color:var(--ink)}
+{{ iq_scope }}[data-iq-blend="snow"]{--edge:10%}
+{{ iq_scope }}[data-iq-blend="dark"]{--paper:#171717;--ink:#fff;--detail:#fff}
+{{ iq_scope }} .iqcb__copy :is(.iqcb__title,.iqcb__title span,.iqcb__description,.iqcb__label){color:var(--ink)!important;text-shadow:none!important}
+{{ iq_scope }} .iqcb__copy .iqcb__label{color:var(--detail)!important;border:0;padding:0}
+{{ iq_scope }} .iqcb__copy .iqcb__title::before{display:none}
+{{ iq_scope }}[data-accent="brand"] .iqcb__copy .iqcb__title span{color:var(--detail)!important}
+{{ iq_scope }} .iqcb__copy .iqcb__title{text-wrap:balance;hyphens:manual}
+{{ iq_scope }} .iqcb__copy .iqcb__description{text-wrap:pretty}
+{{ iq_scope }}[data-accent="marker"] .iqcb__copy .iqcb__title{text-wrap:wrap}
+@media(min-width:750px){
+  {{ iq_scope }}[data-iq-blend="light"][data-position="right"]::before{background-position:right top}
+  {{ iq_scope }}[data-position="right"]{--angle:270deg}
+  {{ iq_scope }}::before{background:linear-gradient(var(--angle),var(--paper),transparent 62%);background:linear-gradient(var(--angle),var(--paper),color-mix(in srgb,var(--paper) 88%,transparent) 14%,color-mix(in srgb,var(--paper) 76%,transparent) 32%,color-mix(in srgb,var(--paper) 61%,transparent) 42%,color-mix(in srgb,var(--paper) 17%,transparent) 54%,transparent 63%)}
+  {{ iq_scope }}[data-iq-blend="light"]::before{background-size:83% 100%;background-repeat:no-repeat}
+  {{ iq_scope }} .iqcb__copy{left:5.2%;width:40%}
+  {{ iq_scope }}[data-position="right"] .iqcb__copy{left:auto;right:5.2%}
+  {{ iq_scope }} .iqcb__title{font-size:clamp(25px,3.22cqw,60px)}
+  {{ iq_scope }}[data-accent="marker"] .iqcb__title{font-size:min(2.82cqw,54px)}
+  {{ iq_scope }} .iqcb__description{margin-top:clamp(10px,1vw,18px);line-height:1.4}
+  {{ iq_scope }} .iqcb__label{margin-bottom:clamp(6px,.7vw,12px)}
+}
+@media(min-width:750px) and (max-width:1050px){
+  {{ iq_scope }} .iqcb__copy{top:50%;bottom:auto;transform:translateY(-50%);width:43%}
+  {{ iq_scope }} .iqcb__title{font-size:clamp(22px,3.05cqw,31px)}
+  {{ iq_scope }} .iqcb__button{margin-top:10px}
+  {{ iq_scope }} .iqcb__description{line-height:1.33}
+}
+@media(max-width:749px){
+  {{ iq_scope }}[data-mobile-layout="below"] .iqcb__picture{mask-image:linear-gradient(#171717 calc(100% - var(--edge)),rgba(23,23,23,.87) calc(100% - var(--edge)*.72),rgba(23,23,23,.25) calc(100% - var(--edge)*.28),transparent 100%)}
+  {{ iq_scope }}[data-mobile-layout="below"] .iqcb__copy{max-width:none;padding:clamp(8px,2.6vw,15px) 5.35% clamp(17px,4.6vw,24px)}
+  {{ iq_scope }}[data-mobile-layout="below"] .iqcb__title{font-size:clamp(24px,6.35cqw,36px);line-height:1.07}
+  {{ iq_scope }}[data-mobile-layout="below"] .iqcb__description{margin-top:8px;line-height:1.38;font-size:clamp(14px,3.65cqw,16px);max-width:58ch}
+  {{ iq_scope }}[data-accent="marker"][data-mobile-layout="below"] .iqcb__title{font-size:clamp(18px,5.74cqw,34px)}
+  {{ iq_scope }}[data-mobile-layout="overlay"]{--from:0deg}
+  {{ iq_scope }}[data-mobile-layout="overlay"][data-mobile-position="top"]{--from:180deg}
+  {{ iq_scope }}[data-mobile-layout="overlay"]::before{background:linear-gradient(var(--from),var(--paper),color-mix(in srgb,var(--paper) 78%,transparent) 25%,transparent 59%)}
+  {{ iq_scope }}[data-iq-blend="field"][data-mobile-layout="overlay"]{--ink:#fff;--paper:#171717}
+  {{ iq_scope }}[data-iq-blend="field"][data-mobile-layout="overlay"] .iqcb__copy{left:5.35%;width:89.3%}
+  {{ iq_scope }}[data-accent="marker"][data-mobile-layout="below"] .iqcb__picture{aspect-ratio:5/6;--edge:10%}
+  {{ iq_scope }}[data-accent="marker"][data-mobile-layout="below"] .iqcb__image{object-fit:cover;object-position:center 55%}
+}
+{% if section.settings.iq_desktop_action %}
+@media(min-width:750px){
+  {{ iq_scope }}{--paper:#171717;--ink:#fff;--detail:#fff}
+  {{ iq_scope }} .iqcb__picture{left:max(16%,calc(66% - 920px));width:max-content;max-width:none;height:100%;mask-image:linear-gradient(90deg,transparent,#171717 24%,#171717 92%,transparent)}
+  {{ iq_scope }} .iqcb__image{width:auto;max-width:none;height:100%;object-fit:contain}
+  {{ iq_scope }}[data-iq-blend]::before{background:linear-gradient(90deg,#171717 16%,rgba(23,23,23,.84) 31%,rgba(23,23,23,.69) 40%,transparent 56%)}
+  {{ iq_scope }} .iqcb__label{display:none}
+  {{ iq_scope }} .iqcb__copy{width:39%}
+}
+@media(min-width:1051px){
+  {{ iq_scope }}[data-position="bottom"] .iqcb__copy{bottom:9%}
+}
+{% endif %}
+{% endif %}
 </style>
-<div class="iqcb" data-iq-collection-hero data-desktop-uncropped="{{ section.settings.desktop_uncropped }}" data-mobile-crop="{{ section.settings.mobile_crop_4_3 }}" data-mobile-layout="{{ section.settings.mobile_layout | default: 'below' }}" data-accent="{{ section.settings.accent_style | default: 'brand' }}" data-tone="{{ section.settings.text_tone }}" data-position="{{ section.settings.desktop_position }}" data-mobile-position="{{ section.settings.mobile_position }}" data-mobile-tone="{{ section.settings.mobile_tone }}" data-mobile-align="{{ section.settings.mobile_alignment }}" style="--iqcb-mobile-ratio:{% if section.settings.mobile_crop_4_3 %}1.333333{% else %}{{ mobile.aspect_ratio | default: 1.333333 }}{% endif %};--iqcb-mobile-x:{{ section.settings.mobile_focus_x | default: 50 }}%;--iqcb-focus:{{ section.settings.focus_y }}%;--iqcb-shade:{{ section.settings.overlay_desktop | default: 0 | divided_by: 100.0 }};--iqcb-shade-mobile:{{ section.settings.overlay_mobile | default: 0 | divided_by: 100.0 }};">
+<div class="iqcb" data-iq-collection-hero{% if iq_blend != blank %} data-iq-blend="{{ iq_blend }}"{% endif %} data-desktop-uncropped="{{ section.settings.desktop_uncropped }}" data-mobile-crop="{{ section.settings.mobile_crop_4_3 }}" data-mobile-layout="{{ section.settings.mobile_layout | default: 'below' }}" data-accent="{{ section.settings.accent_style | default: 'brand' }}" data-tone="{{ section.settings.text_tone }}" data-position="{{ section.settings.desktop_position }}" data-mobile-position="{{ section.settings.mobile_position }}" data-mobile-tone="{{ section.settings.mobile_tone }}" data-mobile-align="{{ section.settings.mobile_alignment }}" style="--iqcb-mobile-ratio:{% if section.settings.mobile_crop_4_3 %}1.333333{% else %}{{ mobile.aspect_ratio | default: 1.333333 }}{% endif %};--iqcb-mobile-x:{{ section.settings.mobile_focus_x | default: 50 }}%;--iqcb-focus:{{ section.settings.focus_y }}%;--iqcb-shade:{{ section.settings.overlay_desktop | default: 0 | divided_by: 100.0 }};--iqcb-shade-mobile:{{ section.settings.overlay_mobile | default: 0 | divided_by: 100.0 }};">
   <picture class="iqcb__picture">
     <source media="(max-width:749px)" srcset="{{ mobile | image_url: width: 400 }} 400w, {{ mobile | image_url: width: 600 }} 600w, {{ mobile | image_url: width: 750 }} 750w, {{ mobile | image_url: width: 800 }} 800w, {{ mobile | image_url: width: 1000 }} 1000w, {{ mobile | image_url: width: 1200 }} 1200w{% if section.settings.mobile_crop_4_3 %}, {{ mobile | image_url: width: 1920 }} 1920w{% endif %}" sizes="{% if section.settings.mobile_crop_4_3 %}240vw{% else %}100vw{% endif %}" width="{{ mobile.width }}" height="{{ mobile.height }}">
     {{ desktop | image_url: width: 2560 | image_tag: widths: '800,1200,1600,1920,2560', sizes: desktop_sizes, loading: 'eager', fetchpriority: 'high', alt: image_alt, class: 'iqcb__image' }}
   </picture>
   <div class="iqcb__copy">
     {% if label != blank %}<p class="iqcb__label{% unless section.settings.show_mobile_label %} iqcb__label--desktop{% endunless %}">{{ label | escape }}</p>{% endif %}
-    <{{ heading_tag }} class="iqcb__title">{{ title | escape }}{% if accent != blank %}<span>{{ accent | escape }}</span>{% endif %}</{{ heading_tag }}>
+    <{{ heading_tag }} class="iqcb__title">{{ title | escape }}{% if accent != blank %}{% if iq_blend != blank %} {% endif %}<span>{{ accent | escape }}</span>{% endif %}</{{ heading_tag }}>
     {% if description != blank %}<p class="iqcb__description iqcb__desktop">{{ description | escape }}</p>{% endif %}
     {% if mobile_description != blank %}<p class="iqcb__description iqcb__mobile">{{ mobile_description | escape }}</p>{% endif %}
     {% if button != blank %}<a class="iqcb__button" href="{{ button_url | escape }}">{{ button | escape }}</a>{% endif %}
@@ -156,10 +235,30 @@
       "info": "JPG, sRGB, ohne eingebrannten Text. Menschen und Hunde vollständig mit etwas Abstand zum Bildrand anlegen. Text im Editor eingeben."
     },
     {
+      "type": "checkbox",
+      "id": "iq_desktop_action",
+      "label": "Desktopmotiv rechts mit dunklem Übergang",
+      "info": "Für breite Fotos mit mittigem Motiv. Der mobile Ausschnitt bleibt unverändert.",
+      "default": false
+    },
+    {
       "type": "image_picker",
       "id": "mobile_image",
       "label": "Mobilbild – 1600 × 1200 px (4:3)",
       "info": "1600 × 1200 px (4:3), JPG, sRGB, ohne Text. Das vollständige Bild wird gezeigt; Text folgt darunter. Abweichende Bildformate behalten ihr Seitenverhältnis."
+    },
+    {
+      "type": "select",
+      "id": "iq_banner_blend",
+      "label": "Bildverlauf",
+      "options": [
+        {"value": "auto", "label": "Automatisch"},
+        {"value": "light", "label": "Hell"},
+        {"value": "dark", "label": "Dunkel"},
+        {"value": "off", "label": "Ohne neuen Verlauf"}
+      ],
+      "default": "auto",
+      "info": "Automatisch nutzt die Voreinstellung der Collection. Hell und Dunkel passen die Schrift mit an. Ohne neuen Verlauf gelten wieder die bisherigen Bild- und Schriftfarben."
     },
     {
       "type": "select",

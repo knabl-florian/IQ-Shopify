@@ -376,11 +376,11 @@
           "settings": {
             "only_collection": "hundesportbekleidung",
             "collection_1": "hundesportbekleidung-damen",
-            "image_1": "shopify://shop_images/iq-damen-03-mobile-clean.jpg",
+            "image_1": "shopify://shop_images/iq-multifunktionsjacke-3-0-damen-action-nina-drebes-2000x2000-20261219.jpg",
             "label_1_de": "Damen",
             "label_1_en": "Women",
             "collection_2": "hundesportbekleidung-herren",
-            "image_2": "shopify://shop_images/herren-mobile-final-09-12.jpg",
+            "image_2": "shopify://shop_images/iq-trainingshoodie-train-hard-schwarz-action-1000x1000-20261218.jpg",
             "label_2_de": "Herren",
             "label_2_en": "Men"
           }
@@ -391,8 +391,8 @@
             "only_collection": "hundesportbekleidung",
             "title_de": "Jacken & Mäntel",
             "title_en": "Jackets & coats",
-            "text_de": "Gegen Regen, gegen Kälte oder leicht fürs Training.",
-            "text_en": "For rain, for cold or light for training.",
+            "text_de": "Die Futtertaschen der Multifunktionsjacke 4.0 wäschst Du separat. Den Zip-Off-Mantel kürzt Du zum Parka.",
+            "text_en": "Wash the treat pockets of the Multifunctional Jacket 4.0 separately. Unzip the hem of the Zip-Off coat to wear it as a parka.",
             "products": [
               "mfj-4-0-damen-wasserdichte-winterjacke-hundesport",
               "iq-multifunktionsjacke-3-0-unisex",
@@ -416,8 +416,8 @@
             "only_collection": "hundesportbekleidung",
             "title_de": "Westen",
             "title_en": "Vests",
-            "text_de": "Futter und Spielzeug am Körper, Hände frei.",
-            "text_en": "Treats and toys on you, hands free.",
+            "text_de": "Für einen geraden Vorsitz belohnst Du mittig aus der patentierten Brusttasche.",
+            "text_en": "Reward from the centre of the patented chest pocket to help your dog sit squarely in front of you.",
             "products": [
               "iq-hundesportweste-3-0-unisex",
               "iq-hundesportweste-4-0-unisex",
@@ -437,8 +437,8 @@
             "only_collection": "hundesportbekleidung",
             "title_de": "Hoodies",
             "title_en": "Hoodies",
-            "text_de": "Für den Platz und für danach.",
-            "text_en": "For the field and for afterwards.",
+            "text_de": "Leine und Spielzeug in die Rückentasche. Die Futtertaschen wischst Du nach dem Training einfach aus.",
+            "text_en": "Stash your lead and toys in the back pocket. Wipe the treat pockets clean after training.",
             "products": [
               "iq-trainingshoodie-train-hard-unisex-schwarz",
               "iq-zip-hoodie-damen-grau",
@@ -457,9 +457,9 @@
           "settings": {
             "only_collection": "hundesportbekleidung",
             "title_de": "Shirts & Hosen",
-            "title_en": "Shirts & pants",
-            "text_de": "Leicht, robust und mit Platz für Belohnung.",
-            "text_en": "Light, tough and with room for rewards.",
+            "title_en": "Shirts & trousers",
+            "text_de": "Die Leine passt in die Rückentasche des Trainingsshirts. Das Spielzeug bleibt in der Trainer Pants versteckt.",
+            "text_en": "Zip your lead into the back pocket of your training shirt. Keep your toy out of sight in the Trainer Pants.",
             "products": [
               "iq-dogsport-hose-unisex",
               "iq-trainingsshirt-damen",
@@ -482,8 +482,8 @@
             "only_collection": "hundesportbekleidung",
             "title_de": "Accessoires",
             "title_en": "Accessories",
-            "text_de": "Mützen, Taschen und Gürtel für jeden Tag mit Hund.",
-            "text_en": "Beanies, pouches and belts for every day with your dog.",
+            "text_de": "Mit der MagDock wechselst Du die Jacke, ohne das Futter umzufüllen.",
+            "text_en": "Switch jackets without transferring treats. Just move your MagDock pouch.",
             "products": [
               "iq-thermo-beanie-wintermuetze-hundesport",
               "iq-futtertasche-magdock",
@@ -539,7 +539,7 @@
         "show_section_divider": true,
         "divider_width": "fixed",
         "related_collection_label_de": "Ausrüstung für Diensthundeführer",
-        "related_collection_label_en": "Equipment for duty dog handlers",
+        "related_collection_label_en": "K9 handler equipment",
         "related_collection_url": "/collections/k9-diensthundefuehrer-ausruestung"
       }
     },

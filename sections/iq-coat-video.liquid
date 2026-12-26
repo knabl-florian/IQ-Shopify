@@ -27,6 +27,7 @@
 {% if s.iq_title != blank %}#shopify-section-{{ section.id }} .iq-coat-video .iq-coat-title,#shopify-section-{{ section.id }} .iq-coat-video h2{color:{{ s.iq_title }}}{% endif %}
 {% if s.iq_accent != blank %}#shopify-section-{{ section.id }} .iq-coat-video .iq-coat-title span,#shopify-section-{{ section.id }} .iq-coat-video h2 span,#shopify-section-{{ section.id }} .iq-coat-video .iq-coat-eyebrow{color:{{ s.iq_accent }}}{% endif %}
 </style>
+{% assign voice = section.blocks | where: 'type', 'voice' | first %}
 {% if s.coat_hero %}
   {%- liquid
     assign label_key = 'label' | append: suffix
@@ -65,6 +66,20 @@
       #CoatHero-{{ section.id }} .iq-coat-rating{margin-top:12px;font-size:13px;justify-content:center}
       #CoatHero-{{ section.id }} .iq-coat-music{bottom:56px;left:10px;padding:7px 12px;font-size:14px}
     }
+    {% if request.page_type == 'index' and section.index != 1 %}
+      #CoatHero-{{ section.id }}{
+        grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,70px);
+        padding:clamp(38px,4vw,64px) var(--iq-section-inset,32px) clamp(24px,2.5vw,40px);
+        background:{{ s.iq_bg | default: '#F3F3F1' }};
+      }
+      #CoatHero-{{ section.id }} .iq-coat-video__media{max-width:520px}
+      #CoatHero-{{ section.id }} .iq-coat-video__copy{padding:0}
+      #CoatHero-{{ section.id }} .iq-coat-video__media video{display:block}
+      @media(max-width:749px){
+        #CoatHero-{{ section.id }}{grid-template-columns:100%;gap:20px;padding:28px 20px 18px}
+        #CoatHero-{{ section.id }} .iq-coat-video__media{width:100%;max-width:420px;margin-inline:auto}
+      }
+    {% endif %}
   </style>
   {% if section.index == 1 %}
     <div class="iq-coat-space" aria-hidden="true">&#8203;</div>
@@ -106,6 +121,7 @@
       <div class="iq-coat-video__body">{% render 'iq-home-copy', data: s, field: body_key, rich: true %}</div>
       {% if s.product != blank and s[button_key] != blank %}<a class="iq-coat-video__link" href="{{ s.product.url }}">{{ s[button_key] | escape }} <span aria-hidden="true">→</span></a>{% endif %}
       {% if s[reviews_key] != blank %}<div class="iq-coat-rating"><span><b aria-hidden="true">★★★★★</b> {{ s[reviews_key] | escape }}</span><span>{{ s[followers_key] | escape }}</span></div>{% endif %}
+      {% if voice != blank %}{% render 'iq-home-product-quote', voice: voice %}{% endif %}
     </div>
     <script>
       (() => {
@@ -165,6 +181,7 @@
       {%- endfor -%}
     </ul>
     {% if s.product != blank and s[button_key] != blank %}<a class="iq-coat-video__link" href="{{ s.product.url }}">{{ s[button_key] | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+    {% if voice != blank %}{% render 'iq-home-product-quote', voice: voice %}{% endif %}
   </div>
 </section>
 {% endif %}
@@ -220,6 +237,7 @@
     { "type": "text", "id": "button_en", "label": "Button · EN" },
     { "type": "text", "id": "video_alt_en", "label": "Videobeschreibung · EN" }
   ],
+  "blocks": [{"type":"voice","name":"Kundenstimme","limit":1,"settings":[{"type":"image_picker","id":"photo","label":"Produktdetail"},{"type":"text","id":"product_de","label":"Produkt · DE"},{"type":"text","id":"product_en","label":"Produkt · EN"},{"type":"textarea","id":"quote_de","label":"Zitat · DE"},{"type":"textarea","id":"quote_en","label":"Zitat · EN"},{"type":"text","id":"author","label":"Öffentlicher Anzeigename"}]}],
   "presets": [{ "name": "IQ Mantel-Video" }]
 }
 {% endschema %}

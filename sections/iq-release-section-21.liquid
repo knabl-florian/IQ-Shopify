@@ -16,40 +16,82 @@
 #shopify-section-{{ section.id }} .iq-trust__i{flex-direction:column;padding:0 8px;gap:8px;font-size:12px;line-height:1.35;white-space:normal}
 #shopify-section-{{ section.id }} .iq-trust__i svg{width:21px;height:21px}
 }
+#shopify-section-{{ section.id }} .iq-trust--rated .iq-trust__i{padding-inline:4px;text-wrap:balance}
+#shopify-section-{{ section.id }} .iq-trust--rated .iq-trust__rating{font-weight:700}
+@media(max-width:749px){
+  #shopify-section-{{ section.id }} .iq-trust--rated{padding-inline:6px}
+  #shopify-section-{{ section.id }} .iq-trust--rated .iq-trust__i{padding-inline:2px;font-size:clamp(11px,3.13vw,12px)}
+  #shopify-section-{{ section.id }} .iq-rating-dot{display:none}
+  #shopify-section-{{ section.id }} .iq-rating-count{display:block}
+}
 </style>
 
 <div class="iq-trust-wrap">
-  <div class="iq-trust">
+  {% if request.page_type == 'index' %}
+    {%- liquid
+assign iq_reviews_count = shop.metafields.judgeme.all_reviews_count.value | default: shop.metafields.judgeme.all_reviews_count | plus: 0
+assign iq_reviews_score = shop.metafields.judgeme.all_reviews_rating.value | default: shop.metafields.judgeme.all_reviews_rating | plus: 0.0 | round: 2
+assign iq_digits = iq_reviews_count | append: '' | size
+assign iq_count_label = iq_reviews_count
+if iq_digits > 3 and iq_digits < 7
+  assign iq_first_digits = iq_digits | minus: 3
+  assign iq_first = iq_reviews_count | append: '' | slice: 0, iq_first_digits
+  assign iq_last = iq_reviews_count | append: '' | slice: -3, 3
+  assign iq_delimiter = '.'
+  if request.locale.iso_code == 'en'
+    assign iq_delimiter = ','
+  endif
+  assign iq_count_label = iq_first | append: iq_delimiter | append: iq_last
+endif
+    -%}
+  {% endif %}
+  {%- assign rated = false -%}
+  {% if iq_reviews_count > 0 and iq_reviews_score > 0 and iq_reviews_score <= 5 %}{%- assign rated = true -%}{% endif %}
+  {%- capture iq_rating_column -%}
+    {% if rated %}
+      <div class="iq-trust__i iq-trust__rating">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFB400" d="m12 1 3 8h8l-6.5 5 2.5 8-7-5-7 5 2.5-8L1 9h8z"/></svg>
+        <span>{% if request.locale.iso_code == 'en' %}{{ iq_reviews_score }}{% else %}{{ iq_reviews_score | replace: '.', ',' }}{% endif %}/5<span class="iq-rating-dot"> · </span><span class="iq-rating-count">{{ iq_count_label }} {% if request.locale.iso_code == 'en' %}reviews{% else %}Bewertungen{% endif %}</span></span>
+      </div>
+    {% endif %}
+  {%- endcapture -%}
+  <div class="iq-trust{% if rated %} iq-trust--rated{% endif %}">
 {%- if request.locale.iso_code == 'en' -%}
     <div class="iq-trust__i iq-trust__i--wm">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 8 22l4-2.4 4 2.4-1-7.5"/></svg>
       <span>{{ iq_part_1.settings.text_2 | escape }}</span>
     </div>
     <span class="iq-trust__d iq-trust__d--wm"></span>
+    {{ iq_rating_column }}
     <div class="iq-trust__i">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18C9.5 18.4 9.5 5.6 12 3z"/></svg>
       <span>{{ iq_part_1.settings.text_3 | escape }}</span>
     </div>
+    {% unless rated %}
     <span class="iq-trust__d"></span>
     <div class="iq-trust__i">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/></svg>
       <span>{{ iq_part_1.settings.text_4 | escape }}</span>
     </div>
+    {% endunless %}
 {%- else -%}
     <div class="iq-trust__i iq-trust__i--wm">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 8 22l4-2.4 4 2.4-1-7.5"/></svg>
       <span>{{ iq_part_1.settings.text_5 | escape }}</span>
     </div>
     <span class="iq-trust__d iq-trust__d--wm"></span>
+    {{ iq_rating_column }}
     <div class="iq-trust__i">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h11v9H2z"/><path d="M13 10h4.5l3 3.2V16H13z"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
       <span>{{ iq_part_1.settings.text_6 | escape }}</span>
     </div>
+    {% unless rated %}
     <span class="iq-trust__d"></span>
     <div class="iq-trust__i">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/></svg>
       <span>{{ iq_part_1.settings.text_7 | escape }}</span>
     </div>
+    {% endunless %}
 {%- endif -%}
   </div>
 </div>

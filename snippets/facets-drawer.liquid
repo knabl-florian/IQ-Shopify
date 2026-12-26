@@ -1,5 +1,13 @@
 {%- liquid
   assign active_values_count = 0
+  assign drawer_label = 'products.facets.filter_button' | t
+  if request.page_type == 'collection' and results.id == 391330365688 and template.suffix == 'bekleidung' and enable_sorting
+    assign combined_drawer = true
+    assign drawer_label = 'Filtern & sortieren'
+    if request.locale.iso_code == 'en'
+      assign drawer_label = 'Filter & sort'
+    endif
+  endif
 
   for filter in results.filters
     if filter.type == 'price_range'
@@ -14,6 +22,7 @@
   endfor
 -%}
 
+{%- if combined_drawer -%}{{ 'iq-shelves.css' | asset_url | stylesheet_tag }}{%- endif -%}
 <div class="facet-drawer-wrapper">
   <button
     class="btn btn--secondary flex items-center gap-2 facet-drawer-button"
@@ -24,7 +33,7 @@
   >
     {%- render 'icon-filters' -%}
     <span>
-      {{ 'products.facets.filter_button' | t }}
+      {{ drawer_label | escape }}
       <facet-count
         {% if active_values_count == 0 %}
           hidden
@@ -43,14 +52,19 @@
       <div class="drawer__content flex flex-col h-full w-full">
         <div class="drawer__header facet-drawer__header flex items-center">
           <h2 class="drawer__heading h3 flex items-center gap-3">
-            <span>{{ 'products.facets.filter_button' | t }}</span>
+            <span>{{ drawer_label | escape }}</span>
           </h2>
         </div>
         <div class="drawer__body flex-grow v-scrollable" id="FacetFiltersContainer">
           {%- if enable_sorting -%}
-            <div class="flex items-center gap-3 md:hidden facet-short-drawer" id="SortByContainerMobile">
+            <div class="flex items-center gap-3{% unless combined_drawer %} md:hidden{% endunless %} facet-short-drawer" id="SortByContainerMobile">
               {%- render 'facet-short', results: results, label_class: 'h4' -%}
             </div>
+          {%- endif -%}
+          {%- if request.page_type == 'collection' and results.id == 579195633928 -%}
+            {%- render 'iq-all-size-language', results: results -%}
+          {%- elsif request.page_type == 'collection' and results.id == 391330365688 and template.suffix == 'bekleidung' -%}
+            {%- render 'iq-apparel-filters', results: results -%}
           {%- endif -%}
           {%- render 'facets', context: 'drawer', results: results -%}
           <div class="drawer__sticky drawer__sticky--bottom w-full z-1">

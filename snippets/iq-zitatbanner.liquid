@@ -1,20 +1,53 @@
-{% comment %}IQ start page only. A changed review always takes precedence over its old excerpt.{% endcomment %}
-<style>
-#shopify-section-{{ section.id }} .iqz-wall .iqhc-short{display:none}@media(max-width:749px){#shopify-section-{{ section.id }} .iqz-wall .iqhc-long{display:none}#shopify-section-{{ section.id }} .iqz-wall .iqhc-short{display:contents}}
-{% if section.settings.iq_text != blank %}#shopify-section-{{ section.id }} .iqz-wall .iqz-say,#shopify-section-{{ section.id }} .iqz-wall .iqz-walltop,#shopify-section-{{ section.id }} .iqz-wall .iqz-turn,#shopify-section-{{ section.id }} .iqz-wall .iqz-turn span{color:{{ section.settings.iq_text }}}{% endif %}
-{% if section.settings.iq_title != blank %}#shopify-section-{{ section.id }} .iqz-wall .iqz-walltop h2{color:{{ section.settings.iq_title }}}{% endif %}
-{% if section.settings.iq_accent != blank %}#shopify-section-{{ section.id }} .iqz-wall .iqz-mark path{fill:{{ section.settings.iq_accent }}}{% endif %}
-{% if section.settings.iq_bg != blank %}#shopify-section-{{ section.id }} .iqz-wall{--iqz-background:{{ section.settings.iq_bg }}}{% endif %}
-</style>
-<iq-quote-strip class="iqz-wall" role="region" aria-labelledby="iqz-heading-{{ section.id }}">
-  <div class="iqz-wrap">
-    <div class="iqz-walltop">
-      <h2 id="iqz-heading-{{ section.id }}">{% if en %}{{ section.settings.strip_title_en | escape }}{% else %}{{ section.settings.strip_title_de | escape }}{% endif %}</h2>
-      <span>{% if en %}Tap a quote to read more{% else %}Zitat antippen und weiterlesen{% endif %}</span>
+{% doc %}
+  @param {object} section - Homepage review section
+  @param {boolean} en - English storefront
+{% enddoc %}
+{%- liquid
+  assign title = section.settings.strip_title_de | default: 'Kundenstimmen'
+  assign more = 'Weiterlesen'
+  assign ahead = 'Nächste Kundenstimmen'
+  assign back = 'Vorherige Kundenstimmen'
+  assign close = 'Schließen'
+  assign suffix = '_de'
+  if en
+    assign title = section.settings.strip_title_en | default: 'Customer reviews'
+    assign more = 'Read more'
+    assign ahead = 'Next reviews'
+    assign back = 'Previous reviews'
+    assign close = 'Close'
+    assign suffix = '_en'
+  endif
+  assign ordering = '3,0,2,4,5,1' | split: ','
+-%}
+{% capture arrow %}<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="square" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>{% endcapture %}
+<iq-review-spread id="iqz-{{ section.id }}" role="region" aria-labelledby="iqz-heading-{{ section.id }}" style="--iqv-fg:{{ section.settings.iq_text | default: '#171717' }};--iqv-title:{{ section.settings.iq_title | default: 'currentColor' }};--iqv-red:{{ section.settings.iq_accent | default: '#A51D1B' }};--iqv-bg:{{ section.settings.iq_bg | default: '#F3F3F1' }}">
+  <div class="iqv-inner">
+    <div class="iqv-header">
+      <h2 class="iqv-title" id="iqz-heading-{{ section.id }}">{{ title | escape }}</h2>
+      <div class="iqv-nav">
+        <button type="button" data-prev aria-label="{{ back }}" aria-controls="iqv-groups-{{ section.id }}">{{ arrow }}</button>
+        <span aria-live="polite" aria-atomic="true"><b>01</b> / 02</span>
+        <button type="button" data-next aria-label="{{ ahead }}" aria-controls="iqv-groups-{{ section.id }}">{{ arrow }}</button>
+      </div>
     </div>
-    <div class="iqz-paint" id="iqz-list-{{ section.id }}" aria-live="polite">
-    {% for pos in (0..5) %}
+    <div id="iqv-groups-{{ section.id }}">
+    {% for page_index in (0..1) %}
       {% liquid
+        assign start = page_index | times: 3
+        if page_index == 0
+          assign photo = images['iq-futtertasche-magdock-action-michelle-1536x1536-20261219.jpg']
+        else
+          assign photo = images['iq-zip-off-wintermantel-damen-action-lang-schaeferhund-wald-leonie-kopecny-1536x1536-20261220.jpg']
+        endif
+      %}
+      <div class="iqv-layout" data-page="{{ page_index }}"{% if page_index == 1 %} hidden{% endif %}>
+        {% if photo != blank %}
+          <div class="iqv-picture">{{ photo | image_url: width: 1080 | image_tag: loading: 'lazy', widths: '240, 360, 480, 640, 800, 960, 1080', sizes: '(max-width: 759px) 89vw, (min-width: 1800px) 365px, 21vw', alt: '' }}</div>
+        {% endif %}
+        {% assign side_quotes = '' %}
+        {% for item in ordering offset: start limit: 3 %}
+        {% liquid
+        assign pos = item | plus: 0
         assign excerpt = ''
         assign entry = nil
         case pos
@@ -40,6 +73,11 @@
             assign original = entry.settings.quote_en
             assign product_label = entry.settings.context_en | split: ' · ' | first
           endif
+          if en and original == '“My first one is seven years old and still has no holes or tears from training.”'
+            assign excerpt = '“My first one is seven years old …”'
+          elsif en == false and original == '„Meine erste ist sieben Jahre alt und hat weder Löcher noch Risse vom Training.“'
+            assign excerpt = '„Meine erste ist sieben Jahre alt …“'
+          endif
         when 2
           assign entry = section.blocks | where: 'id', 'review1' | first
           assign author = entry.settings.name
@@ -52,7 +90,7 @@
           if en and original == '“Two pouches turn into one big reward bag – brilliant for the front sit and retrieves.”'
             assign excerpt = '“… brilliant for the front sit and retrieves.”'
           elsif en == false and original == '„Aus zwei Taschen wird eine große Belohnungstasche – genial für Vorsitz und Apportieren.“'
-            assign excerpt = '„… genial für Vorsitz und Apportieren.“'
+            assign excerpt = '„ … genial für Vorsitz und Apportieren.“'
           endif
         when 3
           assign author = section.settings.iqz_1_0
@@ -65,7 +103,7 @@
           if en and original == '“Two compartments, one for treats and one for valuables. I move the pouch between my IQ jackets, so I never have to transfer the treats.”'
             assign excerpt = '“… so I never have to transfer the treats.”'
           elsif en == false and original == '„Zwei Fächer für Futter und Wertsachen. Die Tasche wechsle ich zwischen meinen IQ Jacken, so muss ich das Futter nicht umfüllen.“'
-            assign excerpt = '„… so muss ich das Futter nicht umfüllen.“'
+            assign excerpt = '„ … so muss ich das Futter nicht umfüllen.“'
           endif
         when 4
           assign author = section.settings.iqz_5_0
@@ -89,174 +127,130 @@
             assign original = entry.settings.quote_en
             assign product_label = entry.settings.context_en | split: ' · ' | first
           endif
+          if en and original == '“Functionality in training that genuinely delivers – especially the big back pocket.”'
+            assign excerpt = '“… especially the big back pocket.”'
+          elsif en == false and original == '„Funktionalität im Training, die wirklich überzeugt – besonders die große Rückentasche.“'
+            assign excerpt = '„ … besonders die große Rückentasche.“'
+          endif
         endcase
-      %}
-      {% if original != blank %}
-        <button type="button" class="iqz-say iqz-say{{ pos }}" data-iqz-open="{{ pos }}" aria-haspopup="dialog" aria-controls="iqz-pop-{{ section.id }}" {% if entry %}{{ entry.shopify_attributes }}{% endif %}>
-          {% if pos == 0 or pos == 4 %}
-            <svg aria-hidden="true" class="iqz-mark" viewBox="0 0 300 80" preserveAspectRatio="none"><path fill="#a51d1b" d="M5 19L46 13 29 10 227 4 216 7 284 2 277 9 299 7 289 23 297 26 287 38 290 49 273 53 288 57 243 64 252 65 58 76 98 70 12 78 21 68 0 71 8 56 3 48 10 40 4 39 15 24Z"/><path stroke="#D93B36" d="M21 13L161 2M200 70L293 60M4 75L45 71" stroke-width="2"/></svg>
-          {% endif %}
-          <span>{%- assign quote_key = 'quote_' | append: pos | append: '_de' -%}{%- if en -%}{%- assign quote_key = 'quote_' | append: pos | append: '_en' -%}{%- endif -%}{%- assign full_quote = excerpt | default: original -%}{% render 'iq-home-copy', data: section.settings, field: quote_key, value: full_quote %}</span>
-          <b>{{ author | escape }} · {{ product_label | escape }}</b>
-          <template>{{ original | escape }}</template>
-        </button>
-      {% endif %}
+        assign quote_key = 'quote_' | append: pos | append: suffix
+        assign short_quote = excerpt | default: original
+        %}
+        {% capture quote_button %}
+        {% if original != blank %}
+          <button type="button" data-iqz-open="{{ pos }}" class="iqv-quote{% if forloop.first %} iqv-main{% endif %}" aria-haspopup="dialog" aria-controls="iqz-pop-{{ section.id }}"{% if entry %} {{ entry.shopify_attributes }}{% endif %}>
+            <span data-copy>{% render 'iq-home-copy', data: section.settings, field: quote_key, value: short_quote %}</span>
+            <span class="iqv-label"><b>{{ author | escape }}</b><span>{{ product_label | escape }}</span></span>
+            <span class="iqv-read">{% if forloop.first %}<b>{{ more }}</b>{% endif %}{{ arrow }}</span>
+            <template>{{ original | escape }}</template>
+          </button>
+        {% endif %}
+        {% endcapture %}
+        {% if forloop.first %}{{ quote_button }}{% else %}{% assign side_quotes = side_quotes | append: quote_button %}{% endif %}
+        {% endfor %}
+        <div class="iqv-side">{{ side_quotes }}</div>
+      </div>
     {% endfor %}
     </div>
-    <button class="iqz-turn" type="button" data-iqz-more aria-controls="iqz-list-{{ section.id }}" data-back="{% if en %}← Back{% else %}← Zurück{% endif %}"><span>1 / 3</span> <b>{% if en %}More reviews →{% else %}Weitere Stimmen →{% endif %}</b></button>
-    <dialog class="iqz-pop" id="iqz-pop-{{ section.id }}" aria-labelledby="iqz-who-{{ section.id }}" aria-describedby="iqz-text-{{ section.id }}">
-      <form method="dialog"><button type="submit" aria-label="{% if en %}Close{% else %}Schließen{% endif %}">×</button></form>
-      <blockquote id="iqz-text-{{ section.id }}"></blockquote>
-      <p id="iqz-who-{{ section.id }}"></p>
-    </dialog>
   </div>
-</iq-quote-strip>
+  <dialog aria-labelledby="iqz-who-{{ section.id }}" aria-describedby="iqz-text-{{ section.id }}" id="iqz-pop-{{ section.id }}">
+    <div class="iqv-modal">
+      <div class="iqv-header"><p class="iqv-title" id="iqz-who-{{ section.id }}"></p>
+        <form method="dialog"><button aria-label="{{ close }}" type="submit" autofocus><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg></button></form>
+      </div>
+      <blockquote id="iqz-text-{{ section.id }}"></blockquote><b></b>
+    </div>
+  </dialog>
+</iq-review-spread>
 <script>
-  if (!customElements.get('iq-quote-strip')) {
-    customElements.define('iq-quote-strip', class extends HTMLElement {
-      constructor() {
-        super();
-        this.addEventListener('click', event => {
-          const btn = event.target.closest('button');
-          const dialog = this.querySelector('.iqz-pop');
-          if (btn?.hasAttribute('data-iqz-open')) {
-            dialog.querySelector('blockquote').textContent = btn.querySelector('template').content.textContent;
-            dialog.querySelector('p').textContent = btn.querySelector('b').textContent;
-            dialog.showModal();
-          } else if (btn?.hasAttribute('data-iqz-more')) {
-            const panel = this.querySelector('.iqz-paint');
-            const page = (Number(panel.dataset.page || 0) + 1) % 3;
-            if (page) panel.dataset.page = String(page);
-            else delete panel.dataset.page;
-            const label = btn.querySelector('b');
-            btn.dataset.forward ||= label.textContent;
-            label.textContent = page === 2 ? btn.dataset.back : btn.dataset.forward;
-            btn.querySelector('span').textContent = (page + 1) + ' / 3';
-          } else if (event.target === dialog) {
-            dialog.close();
-          }
-        });
-      }
-    });
-  }
+if (!customElements.get('iq-review-spread')) {
+  customElements.define('iq-review-spread', class extends HTMLElement {
+    constructor() {
+      super();
+      this.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        const dialog = this.querySelector('dialog');
+        if (event.target === dialog) return dialog.close();
+        if (button?.matches('[data-next],[data-prev]')) {
+          this.selectGroup(this.querySelector('[data-page="0"]').hidden ? 0 : 1);
+        } else if (button?.hasAttribute('data-iqz-open')) {
+          dialog.querySelector('blockquote').textContent = button.querySelector('template').content.textContent;
+          dialog.querySelector('.iqv-title').textContent = button.querySelector('.iqv-label span').textContent;
+          dialog.querySelector('.iqv-modal > b').textContent = button.querySelector('.iqv-label b').textContent;
+          button.focus({preventScroll:true});
+          dialog.showModal();
+        }
+      });
+      this.addEventListener('shopify:block:select', event => {
+        const group = event.target.closest('[data-page]');
+        if (group) this.selectGroup(Number(group.dataset.page));
+      });
+    }
+    selectGroup(index) {
+      this.querySelectorAll('[data-page]').forEach((el, i) => el.hidden = i !== index);
+      this.querySelector('.iqv-nav b').textContent = '0' + (index + 1);
+    }
+  });
+}
 </script>
 <style>
-.iqz-wall{display:block;font:400 16px/1.48 Archivo,sans-serif}
-.iqz-wrap{width:min(88%,1280px);margin:auto}
-.iqz-walltop h2{margin:0;font:700 13px/1.48 Archivo,sans-serif;letter-spacing:.105em;text-transform:uppercase}
-.iqz-say,.iqz-turn{display:block;font:700 15px/1.3 Archivo,sans-serif;color:#fff;cursor:pointer;background:transparent;appearance:none;border:0;border-radius:0;text-transform:none;min-height:44px;margin:0}
-.iqz-wall button:focus-visible{outline:3px solid #D93B36;outline-offset:3px}
-.iqz-pop{position:fixed;inset:0;max-height:90vh;background:white;color:#171717;border:0;width:min(90vw,600px);padding:56px 32px 38px;margin:auto;text-align:left}
-.iqz-pop:not([open]){display:none}
-.iqz-pop::backdrop{background:#171717cc}
-.iqz-pop form{position:absolute;top:6px;right:6px;margin:0}
-.iqz-pop button{cursor:pointer;background:white;font:700 24px/1 Archivo,sans-serif;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #dcdbd7;color:#171717}
-.iqz-pop blockquote{margin:0 0 16px;padding:0;border:none;font:700 clamp(20px,2vw,26px)/1.22 Archivo,sans-serif}
-.iqz-pop p{margin:0;color:#a51d1b;font:700 14px/1.35 Archivo,sans-serif}
-.iqz-wall{background:var(--iqz-background,#171717);color:white;position:relative;overflow:hidden;padding:22px 0 27px;background-image:radial-gradient(#ffffff26 1px,transparent 1.4px),linear-gradient(112deg,#17171700 1%,var(--iqz-background,#171717) 25%,var(--iqz-background,#171717) 83%,#17171700 98%);background-size:7px 7px,100% 100%}
-
-.iqz-wall:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 0%,var(--iqz-background,#171717) 19%,var(--iqz-background,#171717) 77%,transparent);pointer-events:none}
-
-.iqz-wall .iqz-wrap{position:relative}
-.iqz-walltop{display:flex;justify-content:space-between;font-size:13px;align-items:center;color:#dcdbd7;padding-bottom:10px}
-.iqz-walltop h2{color:white;margin:0}
-.iqz-walltop h2:before{content:'';display:inline-block;width:25px;border-top:3px solid #D93B36;margin-right:10px;vertical-align:middle;transform:rotate(-8deg)}
-
-.iqz-paint{display:grid;grid-template-columns:30fr 36fr 30fr;gap:13px 3%;align-items:center}
-
-.iqz-say{position:relative;isolation:isolate;line-height:1.04;transform:rotate(-3deg);padding:9px 5px;text-align:center;font-size:clamp(17px,1.52vw,24px);text-wrap:balance;letter-spacing:-.02em}
-
-.iqz-say span{display:block}
-.iqz-say b{display:block;margin-top:8px;font:400 13px/1.1 Archivo;letter-spacing:.01em}
-.iqz-say:hover{text-decoration:none}
-.iqz-say:hover b{text-decoration:underline;text-underline-offset:3px}
-
-.iqz-say0 span,.iqz-say2 span,.iqz-say4 span{font:italic 800 clamp(18px,1.65vw,26px)/1.03 Montserrat;text-transform:uppercase;letter-spacing:-.04em}
-
-.iqz-say0 span{font-size:clamp(20px,2.1vw,32px)}
-.iqz-say1,.iqz-say5{transform:rotate(2deg)}
-.iqz-say2{transform:rotate(-4deg)}
-.iqz-say3{transform:rotate(1deg)}
-.iqz-say4{transform:rotate(-2deg)}
-.iqz-say5{font-size:clamp(16px,1.4vw,22px)}
-.iqz-mark{position:absolute;inset:-5% 0;width:100%;height:111%;z-index:-1}
-
-.iqz-say1:after,.iqz-say2:after,.iqz-say3:after{content:'';position:absolute;bottom:19px;left:15%;width:70%;height:7px;border-top:3px solid #D93B36;border-radius:60%;transform:rotate(-2deg);z-index:-1}
-.iqz-say3:after{transform:rotate(1deg);width:45%;left:34%}
-.iqz-say2:after{width:44%;left:37%;border-top-width:5px}
-
-.iqz-turn{display:none}
-.iqz-say0:before,.iqz-say5:before{content:'';position:absolute;top:-4px;right:0;background:#D93B36;width:22px;height:28px;clip-path:polygon(0 75%,13% 0,28% 7%,10% 75%,73% 10%,87% 22%,22% 84%,100% 59%,100% 72%,14% 100%)}
-.iqz-say5:before{transform:rotate(235deg);left:-10px;top:40%}
-
-@media(max-width:980px){.iqz-walltop{font-size:12px}
-.iqz-paint{gap:12px 4%}
-.iqz-say b{font-size:12px}
-.iqz-say0:before,.iqz-say5:before{display:none}
+iq-review-spread{display:block;background:var(--iqv-bg);color:var(--iqv-fg);border-top:1px solid #dcdbd7;font:400 16px/1.4 Archivo,sans-serif;text-align:left}
+.iqv-inner{max-width:1800px;margin:auto;container-type:inline-size}
+.iqv-header,.iqv-nav,.iqv-title,.iqv-read,.iqv-label{display:flex;align-items:center}
+.iqv-header{justify-content:space-between}
+.iqv-inner>.iqv-header{padding:1.8cqw 6% 1.4cqw}
+iq-review-spread .iqv-title{margin:0;padding:0;color:var(--iqv-title);font:700 clamp(12px,1.1cqw,18px)/1.3 Archivo,sans-serif;letter-spacing:.15em;text-transform:uppercase;gap:13px}
+.iqv-title:before{content:"";width:2.4em;height:.24em;background:var(--iqv-red);transform:skewX(-16deg);flex:none}
+iq-review-spread button{height:auto;white-space:normal;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0;margin:0;border:0;box-shadow:none;background:transparent;color:inherit;border-radius:0;cursor:pointer;font:700 15px/1.3 Archivo,sans-serif;text-transform:none;letter-spacing:normal;text-align:left;min-height:44px;min-width:44px;touch-action:manipulation}
+iq-review-spread button:focus-visible{outline:3px solid var(--iqv-red);outline-offset:2px}
+.iqv-nav{gap:.65cqw;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:clamp(14px,1.1cqw,20px)}
+.iqv-nav [data-prev] svg{transform:rotate(180deg)}
+.iqv-layout{display:grid;grid-template-columns:23% 34% 37%;gap:3%;align-items:stretch;padding:0 6% 3.5cqw}
+.iqv-layout[hidden],.iqv-quote .iqhc-short{display:none}
+.iqv-picture{position:relative;min-height:20cqw}
+.iqv-picture img{width:100%;height:100%;position:absolute;inset:0;display:block;object-fit:cover;object-position:55% 38%}
+.iqv-side{border-left:1px solid #dcdbd7;padding-left:3cqw;display:grid;grid-template-rows:1fr 1fr;min-width:0}
+.iqv-side button+button{border-top:1px solid #dcdbd7}
+iq-review-spread .iqv-quote{align-self:stretch;flex-direction:column;align-items:flex-start;width:100%;position:relative;padding:1.6cqw 0;gap:1.25cqw;overflow-wrap:anywhere}
+iq-review-spread .iqv-main{gap:2cqw}
+.iqv-quote [data-copy]{display:block;font:700 2.08cqw/1.09 Archivo,sans-serif;letter-spacing:-.035em;width:92%;text-wrap:balance}
+.iqv-main [data-copy]{font:italic 800 2.85cqw/1.07 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:-.022em}
+.iqv-label{width:calc(100% - 2.35cqw);gap:0 .72em;flex-wrap:wrap;font:400 clamp(14px,1.08cqw,19px)/1.4 Archivo,sans-serif}
+.iqv-label span:before{content:"";display:inline-block;vertical-align:middle;width:1px;height:1em;margin-right:.72em;background:currentColor;opacity:.46}
+.iqv-read{color:var(--iqv-red);gap:9px;font-size:clamp(14px,1.1cqw,20px)}
+.iqv-side .iqv-read{position:absolute;right:max(6px,.4cqw);top:50%;transform:translateY(-50%)}
+.iqv-read svg{transform:rotate(-45deg);width:max(20px,1.8cqw);height:auto}
+.iqv-main .iqv-read svg{width:1.25em}
+@media(hover:hover){.iqv-quote:hover [data-copy],.iqv-nav button:hover{color:var(--iqv-red)}.iqv-main:hover .iqv-read b{text-decoration:underline}}
+iq-review-spread dialog{margin:auto;padding:0;border:0;width:min(560px,92vw);max-height:90dvh;background:#fff;color:#171717}
+iq-review-spread dialog::backdrop{background:rgba(23,23,23,.73)}
+.iqv-modal{padding:clamp(20px,5vw,42px)}
+.iqv-modal .iqv-title{font-size:13px;letter-spacing:.08em;color:#171717}
+.iqv-modal blockquote{font:700 clamp(21px,3.6vw,32px)/1.2 Archivo,sans-serif;letter-spacing:-.025em;margin:26px 0;border:none;padding:0;color:#171717;background:none}
+.iqv-modal blockquote:before,.iqv-modal blockquote:after{content:none}
+@media(max-width:960px){
+  .iqv-inner>.iqv-header,.iqv-layout{padding-inline:4%}
+  .iqv-quote:not(.iqv-main) [data-copy]{font-size:2.3cqw}
+  .iqv-label{display:block}.iqv-label span{display:block}.iqv-label span:before{display:none}
 }
-
-@media(max-width:749px){
-.iqz-wall{padding:18px 0 5px}
-.iqz-walltop{font-size:11px;gap:10px}
-.iqz-walltop h2{font-size:10px}
-.iqz-walltop h2:before{width:15px;margin-right:6px}
-.iqz-paint{display:flex;flex-direction:column;align-items:stretch;gap:5px}
-.iqz-say{width:94%;padding:7px 0;font-size:17px}
-.iqz-say0,.iqz-say3{width:86%;align-self:start}
-.iqz-say1,.iqz-say4{align-self:end}
-.iqz-say2,.iqz-say5{align-self:start}
-.iqz-say b{font-size:12px;margin-top:5px}
-.iqz-say0 span{font-size:clamp(18px,5.1vw,23px)}
-.iqz-say2 span,.iqz-say4 span{font-size:17px}
-.iqz-paint .iqz-say{display:none}
-.iqz-paint:not([data-page]) .iqz-say:nth-child(-n+2),.iqz-paint[data-page="1"] .iqz-say:nth-child(n+3):nth-child(-n+4),.iqz-paint[data-page="2"] .iqz-say:nth-child(n+5){display:block}
-.iqz-say1:after,.iqz-say2:after,.iqz-say3:after{bottom:13px}
-.iqz-say0:before{display:block;right:0;top:-8px}
-.iqz-say2{transform:rotate(-2deg)}
-.iqz-turn{display:block;margin-left:auto;font-size:13px;padding:6px 0 6px 12px}
+@media(max-width:759px){
+  .iqv-inner>.iqv-header{padding:13px 5.5% 15px}
+  .iqv-layout{display:block;padding:0 5.5% 15px}
+  .iqv-nav{gap:0;font-size:13px;margin-right:-9px}
+  .iqv-picture{height:clamp(165px,55cqw,360px)}
+  .iqv-picture img{object-position:55% 19%}
+  .iqv-layout[data-page="1"] img{object-position:center 4%}
+  .iqv-side{display:block;border:0;padding:0}
+  iq-review-spread .iqv-quote{padding:19px 0;gap:9px}
+  .iqv-side button{border-top:1px solid #dcdbd7}
+  .iqv-quote [data-copy],.iqv-quote .iqv-label{width:calc(100% - 28px);text-wrap:pretty}
+  .iqv-main [data-copy]{font-size:clamp(23px,6.45cqw,32px)}
+  .iqv-quote:not(.iqv-main) [data-copy]{font-size:clamp(20px,5.15cqw,26px)}
+  .iqv-label{display:flex;font-size:14px}
+  .iqv-label span:before{display:inline-block}
+  .iqv-quote .iqv-read{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
+  .iqv-quote .iqv-read svg{width:20px}.iqv-read b{display:none}
 }
-
-@media(max-width:360px){.iqz-walltop{font-size:10px}
-.iqz-walltop h2{font-size:9px}
-}
-
-
-.iqz-say0:before{display:none}
-.iqz-say4 span{font-size:clamp(15px,1.38vw,22px)}
-.iqz-say4{padding-inline:6%}
-.iqz-say5:before{left:-16px}
-.iqz-say1:after,.iqz-say2:after,.iqz-say3:after{bottom:17px}
-
-@media(max-width:749px){.iqz-say1:after,.iqz-say2:after,.iqz-say3:after{bottom:12px}
-.iqz-say4{padding:9px 5%}
-.iqz-say1,.iqz-say5{font-size:16px}
-.iqz-say0:before{display:block;left:-12px;top:-10px;transform:rotate(-82deg);width:18px;height:20px}
-.iqz-walltop{padding-bottom:16px}
-.iqz-say2{margin-top:5px}
-}
-
-.iqz-say1:after,.iqz-say2:after,.iqz-say3:after{bottom:21px}
-.iqz-say b{margin-top:11px}
-@media(max-width:749px){.iqz-say1:after,.iqz-say2:after,.iqz-say3:after{bottom:16px}
-.iqz-say b{margin-top:8px}
-}
-
-@media(max-width:749px){.iqz-wrap{width:89%}}
-.iqz-wall .iqz-say,.iqz-wall .iqz-turn{height:auto!important;max-height:none;white-space:normal;overflow:visible}
-.iqz-wall .iqz-say{min-height:max-content;flex:none}
-.iqz-wall .iqz-paint{grid-auto-rows:max-content;row-gap:19px}
-.iqz-wall .iqz-say span,.iqz-wall .iqz-say b{height:auto;max-height:none}
-.iqz-wall .iqz-turn span{color:#dcdbd7;font-weight:400;margin-right:15px}
-@media(max-width:749px){
-.iqz-wall{padding:14px 0 3px}
-.iqz-wall .iqz-wrap{width:85%;max-width:455px}
-.iqz-wall .iqz-paint{row-gap:6px;min-height:144px;justify-content:center}
-.iqz-walltop{padding-bottom:8px}
-.iqz-wall .iqz-say{padding-block:6px;width:92%}
-.iqz-wall .iqz-say0{width:83%}
-.iqz-wall .iqz-say0 span{font-size:clamp(16px,4.55vw,20px)}
-.iqz-wall .iqz-say b{font-size:12px}
-.iqz-wall .iqz-say1,.iqz-wall .iqz-say3,.iqz-wall .iqz-say5{font-size:15px;align-self:end}
-.iqz-wall .iqz-turn{min-height:44px;font-size:12px}
-}
+@media(max-width:749px){.iqv-quote .iqhc-long{display:none}.iqv-quote .iqhc-short{display:contents}}
+@media(max-width:360px){.iqv-inner .iqv-title{font-size:11px;gap:9px}.iqv-title:before{width:1.7em}}
 </style>

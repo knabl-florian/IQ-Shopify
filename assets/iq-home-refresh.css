@@ -383,8 +383,10 @@ body:has(.iqh-hero-editorial) header.header{background:#171717!important}
   body.index-template {
     --iq-home-content-width: 1360px;
     --iq-home-content-gutter: 32px;
+    --iq-section-inset: max(var(--iq-home-content-gutter), calc((100% - var(--iq-home-content-width)) / 2 + var(--iq-home-content-gutter)));
   }
   body.index-template #MainContent [id*="__iq_home_"] .iqh-wrap,
+  body.index-template #MainContent .iqtr > .iqtr-inner,
   body.index-template #MainContent .iq-home-blog > .page-width,
   body.index-template #MainContent .iq-all-products-link,
   body.index-template #MainContent .iqseo .iqseo__wrap.page-width {
@@ -447,3 +449,9 @@ body.index-template #MainContent>.shopify-section[id$="__iq_home_reviews"]{backg
 
 /* Product photos with a side view need the full image inside the breed preview. */
 .iqh-feature--gifts .iqh-gift-breed--full img{transform:none}
+
+/* Space between the category rail and the first product video. */
+body.index-template #MainContent .iqh-categories {padding-bottom:clamp(28px,3vw,48px)}
+@media(max-width:749px){
+  body.index-template #MainContent .iqtr > .iqtr-inner {width:auto;margin-inline:20px}
+}

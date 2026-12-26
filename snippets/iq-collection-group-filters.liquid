@@ -5,6 +5,14 @@ Native product groups, filtered on Shopify across all result pages.
 {%- capture collection_key -%}{%- render 'iq-collection-key' -%}{%- endcapture -%}
 {%- assign collection_key = collection_key | strip -%}
 {%- liquid
+ assign apparel = false
+ if collection.id == 391330365688 and template.suffix == 'bekleidung' and section.settings.compact_filter_bar
+   assign apparel = true
+   assign en = false
+   if request.locale.iso_code == 'en'
+     assign en = true
+   endif
+ endif
  assign group_filter = collection.filters | where: 'param_name', 'filter.p.m.custom.iq_product_groups' | first
  capture group_order
   render 'iq-filter-group-order'
@@ -16,10 +24,18 @@ Native product groups, filtered on Shopify across all result pages.
  endif
 -%}
 {% assign related_label = section.settings.related_collection_label_de %}{% if request.locale.iso_code == 'en' %}{% assign related_label = section.settings.related_collection_label_en | default: related_label %}{% endif %}
-<div id="IQCollectionGroupFilters"{% if section.settings.related_collection_url != blank and related_label != blank %} class="iq-groups-with-link"{% endif %}>
+{% if apparel %}
+  {% unless section.settings.enable_filtering and section.settings.enable_sorting and collection.all_products_count > 0 %}{{ 'iq-shelves.css' | asset_url | stylesheet_tag }}{% endunless %}
+{% endif %}
+<div id="IQCollectionGroupFilters"{% if apparel %} class="iq-apparel-nav"{% elsif section.settings.related_collection_url != blank and related_label != blank %} class="iq-groups-with-link"{% endif %}>
 {%- if group_filter != blank and group_order.first != blank -%}
- <nav class="iq-group-filters" aria-label="{{ 'iq_filters.product_group' | t }}">
+ {%- capture group_nav -%}
+ <nav class="iq-group-filters"{% if apparel %} id="IQApparelGroups"{% endif %} aria-label="{{ 'iq_filters.product_group' | t }}">
+  {% if apparel %}
+   <a class="iq-group-filters__option{% if group_filter.active_values.size == 0 and collection.sort_by == blank and collection.products_count == collection.all_products_count %} is-active{% endif %}" href="{{ collection.url }}#IQApparelGroups"{% if group_filter.active_values.size == 0 and collection.sort_by == blank and collection.products_count == collection.all_products_count %} aria-current="true"{% endif %}>{% if en %}Overview{% else %}Übersicht{% endif %}</a>
+  {% else %}
   <a class="iq-group-filters__option{% if group_filter.active_values.size == 0 %} is-active{% endif %}" href="{{ group_filter.url_to_remove | escape }}#IQCollectionGroupFilters"{% if group_filter.active_values.size == 0 %} aria-current="true"{% endif %}>{{ 'iq_filters.all' | t }}</a>
+  {% endif %}
   {%- for group_key in group_order -%}
    {%- assign option = group_filter.values | where: 'value', group_key | first -%}
    {%- if option != blank -%}
@@ -32,13 +48,69 @@ Native product groups, filtered on Shopify across all result pages.
     {%- endif -%}
     {%- if option.active -%}{%- assign href = option.url_to_remove -%}{%- endif -%}
     {%- if option.count > 0 or option.active or single_select -%}
-     <a class="iq-group-filters__option{% if option.active %} is-active{% endif %}" href="{{ href | escape }}#IQCollectionGroupFilters"{% if option.active %} aria-current="true"{% endif %}>{% render 'iq-filter-label', param: group_filter.param_name, value: option.value, fallback: option.label %}{% unless single_select and group_filter.active_values.size > 0 and option.active == false %}<span class="iq-group-filters__count">({{ option.count }})</span>{% endunless %}</a>
+     <a class="iq-group-filters__option{% if option.active %} is-active{% endif %}" href="{{ href | escape }}#{% if apparel %}IQApparelGroups{% else %}IQCollectionGroupFilters{% endif %}"{% if option.active %} aria-current="true"{% endif %}>{% render 'iq-filter-label', param: group_filter.param_name, value: option.value, fallback: option.label %}{% unless apparel or single_select and group_filter.active_values.size > 0 and option.active == false %}<span class="iq-group-filters__count">({{ option.count }})</span>{% endunless %}</a>
     {%- else -%}
-     <span class="iq-group-filters__option is-disabled" aria-disabled="true">{% render 'iq-filter-label', param: group_filter.param_name, value: option.value, fallback: option.label %}<span class="iq-group-filters__count">(0)</span></span>
+     <span class="iq-group-filters__option is-disabled" aria-disabled="true">{% render 'iq-filter-label', param: group_filter.param_name, value: option.value, fallback: option.label %}{% unless apparel %}<span class="iq-group-filters__count">(0)</span>{% endunless %}</span>
     {%- endif -%}
    {%- endif -%}
   {%- endfor -%}
  </nav>
+ {%- endcapture -%}
+{%- if collection_key == 'all' and collection.id == 579195633928 -%}
+  {%- liquid
+    assign group_name = 'Alle Kategorien'
+    assign group_selected = 'Kategorien ausgewählt'
+    if request.locale.iso_code == 'en'
+      assign group_name = 'All categories'
+      assign group_selected = 'categories selected'
+    endif
+    assign selected_count = group_filter.active_values.size
+    assign selected_option = group_filter.active_values | first
+  -%}
+  <style>
+    #IQCollectionGroupFilters .iqa-menu{display:none}
+    .iq-toolbar--groups:has(> #IQCollectionGroupFilters .iqa-line){row-gap:8px;padding-block:10px 12px}
+    .iq-toolbar--groups #IQCollectionGroupFilters:has(.iqa-line){order:-1;flex:0 0 100%;width:100%}
+    #IQCollectionGroupFilters .iqa-line .iq-group-filters{display:flex;flex-wrap:wrap;gap:0 18px;overflow:visible;margin:0;padding:0;border-bottom:1px solid #dcdbd7}
+    #IQCollectionGroupFilters .iqa-line .iq-group-filters__option{min-height:44px;padding:5px 0 3px;border:0;border-radius:0;border-bottom:3px solid transparent;color:#171717;background:transparent;gap:4px}
+    #IQCollectionGroupFilters .iqa-line .iq-group-filters__option:is(.is-active,a:hover){border-color:#a51d1b;color:#a51d1b}
+    #IQCollectionGroupFilters .iqa-line .iq-group-filters__count{font-size:12px}
+    @media(max-width:767px){
+      #IQCollectionGroupFilters .iqa-line{display:none}
+      .iq-toolbar--groups:has(> #IQCollectionGroupFilters .iqa-line){container-type:inline-size;align-items:flex-start;flex-wrap:nowrap;gap:10px}
+      .iq-toolbar--groups #IQCollectionGroupFilters:has(.iqa-line){order:0;flex:1 1 0;width:auto}
+      #IQCollectionGroupFilters .iqa-menu{display:block;position:static}
+      #IQCollectionGroupFilters .iqa-menu summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:9px 16px;border:1px solid #171717;border-radius:24px;font:700 14px/1.3 Archivo,sans-serif;cursor:pointer;color:#fff;background:#171717}
+      #IQCollectionGroupFilters .iqa-menu summary::-webkit-details-marker{display:none}
+      #IQCollectionGroupFilters .iqa-menu summary:focus-visible{outline:2px solid #a51d1b;outline-offset:2px}
+      #IQCollectionGroupFilters .iqa-menu summary:after{content:"";width:8px;height:8px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+      #IQCollectionGroupFilters .iqa-menu[open] summary:after{transform:translateY(2px) rotate(225deg)}
+      #IQCollectionGroupFilters .iqa-menu .iq-group-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;background:white;width:100cqw;max-width:none;margin:10px 0 0 calc(100% - 100cqw);padding:4px 0;border-block:1px solid #dcdbd7;max-height:52vh;max-height:52dvh;overflow-y:auto;scroll-padding:4px}
+      #IQCollectionGroupFilters .iqa-menu .iq-group-filters__option{border:0;border-radius:0;padding:6px;white-space:normal;overflow-wrap:anywhere;justify-content:space-between;line-height:1.25;min-height:44px}
+      #IQCollectionGroupFilters .iqa-menu .iq-group-filters__count{flex:none;white-space:nowrap;font-weight:400}
+      #IQCollectionGroupFilters .iqa-menu .iq-group-filters__option:first-child{grid-column:1/-1}
+      #IQCollectionGroupFilters .iqa-menu .is-active{background:#f3f3f1;color:#a51d1b;box-shadow:inset 3px 0 #a51d1b;padding-left:10px}
+      #IQCollectionGroupFilters .iqa-menu .iq-group-filters__option:focus-visible{outline-offset:-2px}
+    }
+  </style>
+  <details class="iqa-menu">
+    <summary>
+      {%- if selected_count == 1 -%}
+        {% render 'iq-filter-label', param: group_filter.param_name, value: selected_option.value, fallback: selected_option.label %}
+      {%- elsif selected_count > 1 -%}
+        {{ selected_count }} {{ group_selected }}
+      {%- else -%}
+        {{ group_name }}
+      {%- endif -%}
+    </summary>
+    {{ group_nav }}
+  </details>
+  <div class="iqa-line">{{ group_nav }}</div>
+{%- else -%}
+  {{ group_nav }}
 {%- endif -%}
-{% if section.settings.related_collection_url != blank and related_label != blank %}{% assign related_target = section.settings.related_collection_url %}{% assign related_prefix = routes.root_url | append: '/' %}{% unless routes.root_url == '/' or related_target contains related_prefix %}{% assign related_target = routes.root_url | append: related_target %}{% endunless %}<a class="iq-group-collection-link" href="{{ related_target }}">{{ related_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+{%- endif -%}
+{% if apparel %}
+  <a class="iq-apparel-all" href="{{ collection.url }}?sort_by=best-selling#IQApparelGroups">{% if en %}All {{ collection.all_products_count }} products{% else %}Alle {{ collection.all_products_count }} Produkte{% endif %}</a>
+{% elsif section.settings.related_collection_url != blank and related_label != blank %}{% assign related_target = section.settings.related_collection_url %}{% assign related_prefix = routes.root_url | append: '/' %}{% unless routes.root_url == '/' or related_target contains related_prefix %}{% assign related_target = routes.root_url | append: related_target %}{% endunless %}<a class="iq-group-collection-link" href="{{ related_target }}">{{ related_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
 </div>
