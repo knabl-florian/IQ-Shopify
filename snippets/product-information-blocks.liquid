@@ -1,6 +1,57 @@
 {%- liquid
   assign product_form_id = 'product-form-' | append: section.id
   assign iq_purchase_blocks = section.blocks
+  assign iq_compact = false
+  if iq_pdp and section.settings.iq_compact and context == 'main-product'
+    assign iq_compact = true
+    assign iq_picker = section.blocks | where: 'type', 'variant_picker' | first
+    if iq_picker.settings.picker_type == 'button' and iq_picker.settings.swatch_type == 'color_swatch'
+      for iq_option in product.options_with_values
+        assign iq_key = iq_option.name | downcase
+        if iq_option.values.size == 1
+          case iq_key
+            when 'farbe', 'colour', 'color'
+              assign iq_single = iq_option
+          endcase
+        endif
+      endfor
+    endif
+  endif
+  if iq_pdp
+    assign iq_price = section.blocks | where: 'type', 'price' | first
+    assign iq_buy = section.blocks | where: 'type', 'buy_buttons' | first
+    if iq_price and section.settings.iq_pdp_price
+      assign iq_badge = section.blocks | where: 'type', 'badges' | first
+      assign iq_stock = section.blocks | where: 'type', 'inventory' | first
+    endif
+    if iq_buy and section.settings.iq_pdp_trust
+      assign iq_trust = section.blocks | where: 'type', 'icon-with-text' | first
+    endif
+    for entry in section.blocks
+      if entry.type == 'iq_pdp_intro' and entry.settings.target.id == product.id
+        assign iq_intro = entry
+        break
+      endif
+    endfor
+    if request.locale.iso_code == 'en'
+      assign iq_name = iq_intro.settings.name_en
+      assign iq_fit = iq_intro.settings.fit_en
+    else
+      assign iq_name = iq_intro.settings.name_de
+      assign iq_fit = iq_intro.settings.fit_de
+    endif
+  endif
+  assign iq_horizontal_set = false
+  if context == 'main-product' and request.page_type == 'product' and settings.iq_product_set_row
+    assign iq_horizontal_set = true
+    unless product.id == 12082391908616
+      if request.locale.iso_code == 'en'
+        assign iq_set_heading = settings.iq_product_set_title_en | default: 'Complete your set-up'
+      else
+        assign iq_set_heading = settings.iq_product_set_title_de | default: 'Ergänze Dein Set'
+      endif
+    endunless
+  endif
   assign iq_jacket_purchase_flow = false
   if context == 'main-product'
     if product.tags contains 'Jackets' or product.id == 10709846753544
@@ -40,8 +91,13 @@
     assign title_tag = 'h2'
   endif
 -%}
+{% if iq_horizontal_set %}
+  <style>{{ 'iq-product-set.css' | inline_asset_content }}</style>
+  <script src="{{ 'iq-product-set.js' | asset_url }}" defer></script>
+{% endif %}
 <div
   id="ProductInfo-{{ section.id }}"
+  {% if iq_horizontal_set %}data-iq-set="{{ iq_set_heading | escape }}"{% endif %}
   data-section="{{ section.id }}"
   data-url="{{ product.url }}"
   class="product__info-container{% if enable_sticky_info %} sticky-element{% endif %}"
@@ -50,8 +106,34 @@
     {%- for block in iq_purchase_blocks -%}
       {%- case block.type -%}
         {%- when '@app' -%}
+          {%- capture iq_app_content -%}{% render block %}{%- endcapture -%}
+          {%- if iq_waiting_title != blank and iq_app_content contains 'jdgm-preview-badge' -%}
+            <div class="iq-head">
+              {{ iq_waiting_title }}
+              <div class="iq-rating">{{ iq_app_content }}</div>
+              {%- if iq_single -%}
+                {%- capture iq_chip -%}
+                  {%- render 'product-variant-options', product: product, option: iq_single, block: iq_picker, picker_type: 'color' -%}
+                {%- endcapture -%}
+              {%- endif -%}
+              {%- if iq_chip contains '--swatch-background:' -%}
+                {%- assign iq_bg = iq_chip | split: '--swatch-background:' | last | split: '"' | first | strip -%}
+                {%- assign iq_men = product.collections | where: 'id', 566472016136 | first -%}
+                <div class="iq-color" data-iq-static><i style="--swatch-background: {{ iq_bg | escape }}"></i>{%- render 'iq-color-label', value: iq_single.selected_value, herren_options: iq_men -%}</div>
+              {%- else -%}
+                <div class="iq-color" hidden></div>
+              {%- endif -%}
+              {%- if iq_price -%}
+                {%- render 'iq-pdp-lead', product: product, entry: iq_intro, automatic: section.settings.iq_pdp_lead -%}
+                {%- assign iq_lead_shown = true -%}
+              {%- endif -%}
+            </div>
+            {%- assign iq_waiting_title = nil -%}
+            {%- continue -%}
+          {%- endif -%}
+          {{- iq_waiting_title -}}
+          {%- assign iq_waiting_title = nil -%}
           <div class="product__block product__block--{{ block.type }}">
-            {%- capture iq_app_content -%}{% render block %}{%- endcapture -%}
             {%- if iq_app_content contains 'id="minimate-image-upload-block"' and context == 'main-product' and request.design_mode == false -%}
               <iq-upload-loader class="block">
                 <script type="application/json" data-iq-upload-context>
@@ -73,23 +155,67 @@
               {{- block.settings.text -}}
             </p>
           </div>
+        {%- when 'iq_pdp_story', 'iq_pdp_detail' -%}
+          {%- if iq_pdp and block.settings.target.id == product.id -%}
+            {%- render 'iq-pdp-story', block: block -%}
+          {%- endif -%}
         {%- when 'title' -%}
+          {%- liquid
+            assign iq_next = iq_purchase_blocks[forloop.index]
+            assign iq_model = nil
+            if iq_compact and section.settings.iq_pdp_split and iq_name == blank
+              assign iq_mark = "'"
+              assign iq_parts = product.title | split: iq_mark
+              if iq_parts.size == 3 and iq_parts[0].size > 5 and iq_parts[1].size > 3
+                assign iq_model = iq_parts[0] | strip
+                assign iq_tail = iq_parts[2] | strip
+              endif
+            endif
+          -%}
+          {%- capture iq_title_html -%}
           <div
             class="product__block product__block--{{ block.type }}"
             {{ block.shopify_attributes }}
           >
-            <{{title_tag}} class="product__title {{ block.settings.heading_size }}">{{ product.title | escape }}</{{title_tag}}>
+            <{{title_tag}} class="product__title {{ block.settings.heading_size }}">
+              {%- if iq_model != blank -%}
+                <span class="iq-model">{{ iq_model | escape }}</span> <span class="iq-print"><span class="visually-hidden">'</span>{{ iq_parts[1] | escape }}<span class="visually-hidden">'</span></span> <span class="iq-tail{% if iq_single.selected_value == iq_tail and iq_next.type == '@app' %} visually-hidden{% endif %}">{{ iq_tail | escape }}</span>
+              {%- elsif iq_pdp and iq_name != blank and iq_name != product.title -%}
+                {{ iq_name | escape }} <span class="iq-pdp-subtitle">{{ product.title | escape }}</span>
+              {%- elsif iq_pdp and section.settings.iq_pdp_split -%}
+                {%- liquid
+                  assign iq_main_name = product.title | split: ' | ' | first | split: ' – ' | first
+                  if iq_main_name.size < 10
+                    assign iq_main_name = product.title
+                  endif
+                  assign iq_extra_name = product.title | remove_first: iq_main_name
+                -%}
+                {{- iq_main_name | escape -}}{% if iq_extra_name != blank %}<span class="iq-pdp-subtitle">{{ iq_extra_name | escape }}</span>{% endif %}
+              {%- else -%}
+                {{- product.title | escape -}}
+              {%- endif -%}
+            </{{title_tag}}>
             <a href="{{ product.url }}" class="product__title">
               <h2 class="h1">
                 {{ product.title | escape }}
               </h2>
             </a>
           </div>
+          {%- endcapture -%}
+          {%- if iq_compact and iq_next.type == '@app' -%}
+            {%- assign iq_waiting_title = iq_title_html -%}
+          {%- else -%}
+            {{- iq_title_html -}}
+          {%- endif -%}
         {%- when 'price' -%}
+          {%- if iq_pdp and iq_lead_shown != true -%}
+            {%- render 'iq-pdp-lead', product: product, entry: iq_intro, automatic: section.settings.iq_pdp_lead -%}
+          {%- endif -%}
           <div
             class="product__block product__block--{{ block.type }}"
             {{ block.shopify_attributes }}
           >
+            {%- if iq_pdp -%}<div class="iq-pdp-price">{%- endif -%}
             <div id="price-{{ section.id }}" role="status">
               {%- render 'price',
                 product: product,
@@ -98,6 +224,11 @@
                 price_class: 'f-price--large'
               -%}
             </div>
+            {%- if iq_pdp -%}
+                {%- if iq_badge -%}{% render 'iq-pdp-inline', block: iq_badge, product: product, section: section %}{%- endif -%}
+                {%- if iq_stock -%}{% render 'iq-pdp-inline', block: iq_stock, product: product, section: section %}{%- endif -%}
+              </div>
+            {%- endif -%}
             {%- if product.quantity_price_breaks_configured? -%}
               <div class="volume-pricing-note" id="VolumeNote-{{ section.id }}">
                 <span class="text-sm text-subtext">{{ 'products.product.volume_pricing.note' | t }}</span>
@@ -119,59 +250,9 @@
             
           </div>
         {%- when 'inventory' -%}
-          <div
-            class="product__block product__block--{{ block.type }}{% if block.settings.text_style == 'uppercase' %} text-upper{% elsif block.settings.text_style == 'subtitle' %} text-upper text-subtext{% endif %}{% if product.selected_or_first_available_variant.inventory_management != 'shopify' %} hidden{% endif %}"
-            {{ block.shopify_attributes }}
-            id="Inventory-{{ section.id }}"
-            role="status"
-          >
-            {%- if product.selected_or_first_available_variant.inventory_management == 'shopify' -%}
-              {%- liquid
-                assign inventory_quantity = product.selected_or_first_available_variant.inventory_quantity
-
-                if inventory_quantity > 0
-                  if inventory_quantity <= block.settings.inventory_threshold
-                    assign inventory_status = 'low-stock'
-                    if block.settings.show_inventory_quantity
-                      if inventory_quantity == 1
-                        assign inventory_message = 'products.product.inventory_low_stock_one_item_html' | t: quantity: inventory_quantity
-                      else
-                        assign inventory_message = 'products.product.inventory_low_stock_many_items_html' | t: quantity: inventory_quantity
-                      endif
-                    else
-                      assign inventory_message = 'products.product.inventory_low_stock' | t
-                    endif
-                  else
-                    assign inventory_status = 'in-stock'
-                    if block.settings.show_inventory_quantity
-                      assign inventory_message = 'products.product.inventory_in_stock_show_count_html' | t: quantity: inventory_quantity
-                    else
-                      assign inventory_message = 'products.product.inventory_in_stock' | t
-                    endif
-                  endif
-                else
-                  if product.selected_or_first_available_variant.inventory_policy == 'continue'
-                    assign inventory_status = 'in-stock'
-                    assign inventory_message = 'products.product.inventory_out_of_stock_continue_selling' | t
-                  else
-                    assign inventory_status = 'out-of-stock'
-                    assign inventory_message = 'products.product.inventory_out_of_stock' | t
-                  endif
-                endif
-              %}
-              <p class="product__inventory product__inventory--{{ inventory_status }}">
-                <span class="product__inventory-icon"></span>
-                <span class="product__inventory-text">{{- inventory_message -}}</span>
-              </p>
-              {%- if inventory_status == 'low-stock' and inventory_quantity < block.settings.inventory_threshold -%}
-                <progress-bar
-                  class="product__inventory-stock-bar progress-bar"
-                  data-value="{{ inventory_quantity }}"
-                  data-max="{{ block.settings.inventory_threshold }}"
-                ></progress-bar>
-              {%- endif -%}
-            {%- endif -%}
-          </div>
+          {%- unless block.id == iq_stock.id -%}
+            {%- render 'iq-pdp-inline', block: block, product: product, section: section -%}
+          {%- endunless -%}
         {%- when 'description' -%}
           {%- if product.description != blank -%}
             <div
@@ -230,7 +311,7 @@
                 aria-expanded="false"
               {% endif %}
             >
-              <summary {% if block.settings.heading == "Bewertungen" %}id="judgebutton"{% endif %} class="accordion-details__summary flex items-center justify-between">
+              <summary {% if block.settings.heading == "Bewertungen" or iq_pdp and block.settings.heading == "Reviews" %}id="judgebutton"{% endif %} class="accordion-details__summary flex items-center justify-between">
                 <div class="flex items-center gap-2">
                   {% if iq_refined and block.settings.heading contains 'FAQ' %}<svg class="icon icon--medium" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M7.8 7.5a2.25 2.25 0 0 1 4.4.6c0 1.5-2.2 1.7-2.2 3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14" r=".8" fill="currentColor"/></svg>{% else %}{% render 'icons', icon: block.settings.icon %}{% endif %}
                   <h2 class="h4 inline-richtext">
@@ -460,8 +541,11 @@
               product: product,
               block: block,
               product_form_id: product_form_id,
+              iq_pdp: iq_pdp,
+              iq_fit: iq_fit,
               update_url: update_browser_history
             %}
+            {% if iq_pdp and iq_fit != blank %}<p class="iq-pdp-fit">{{ iq_fit | escape | newline_to_br }}</p>{% endif %}
             {% if iq_refined %}<p class="iq-pdp-size-note">{% if request.locale.iso_code == 'en' %}{{ section.settings.iq_refined_size_en | escape }}{% else %}{{ section.settings.iq_refined_size_de | escape }}{% endif %}</p>{% endif %}
           </div>
         {%- when 'buy_buttons' -%}
@@ -476,8 +560,38 @@
               section_id: section.id,
               product_id: product.id
             -%}
-            {%- if iq_jacket_purchase_flow -%}
+            {%- if iq_trust -%}
+              {%- render 'iq-pdp-inline', block: iq_trust, product: product, section: section -%}
+            {%- endif -%}
+            {%- if iq_jacket_purchase_flow or iq_horizontal_set -%}
               <div id="xb-product-addon-root" class="xboost-auto-add" data-product-id="{{ product.id }}"></div>
+              {%- if iq_compact and iq_horizontal_set -%}
+                {%- liquid
+                  if request.locale.iso_code == 'en'
+                    assign iq_summary = section.settings.iq_set_en | default: 'Your set'
+                    assign iq_saving = section.settings.iq_save_en | default: 'You save'
+                    assign iq_add = section.settings.iq_add_en | default: 'Add set to cart'
+                  else
+                    assign iq_summary = section.settings.iq_set_de | default: 'Dein Set'
+                    assign iq_saving = section.settings.iq_save_de | default: 'Du sparst'
+                    assign iq_add = section.settings.iq_add_de | default: 'Set in den Warenkorb'
+                  endif
+                -%}
+                <div class="iq-rail" hidden>
+                  <button type="button" data-iq-prev aria-label="{% if request.locale.iso_code == 'en' %}Previous accessories{% else %}Vorheriges Zubehör{% endif %}">‹</button>
+                  <button type="button" data-iq-next aria-label="{% if request.locale.iso_code == 'en' %}More accessories{% else %}Weiteres Zubehör{% endif %}">›</button>
+                </div>
+                <div class="iq-total" hidden>
+                  {%- if section.settings.iq_totals -%}
+                    <div data-iq-prices aria-live="polite" aria-atomic="true">
+                      <strong>{{ iq_summary | escape }} · <span data-iq-items></span></strong><strong data-iq-total></strong>
+                      <strong class="iq-saved">{{ iq_saving | escape }} <span data-iq-saved></span></strong><s data-iq-before></s>
+                    </div>
+                  {%- endif -%}
+                  <small data-iq-discount></small>
+                  <button type="submit" form="{{ product_form_id }}" data-iq-buy>{{ iq_add | escape }}</button>
+                </div>
+              {%- endif -%}
             {%- endif -%}
             {% if iq_refined %}<div class="iq-pdp-benefits">{% if request.locale.iso_code == 'en' %}{{ section.settings.iq_refined_benefits_en }}{% else %}{{ section.settings.iq_refined_benefits_de }}{% endif %}</div>{% endif %}
           </div>
@@ -489,13 +603,9 @@
             {%- render 'product-pickup-availability', product: product -%}
           </div>
         {%- when 'badges' -%}
-          <div
-            class="product__block product__block--{{ block.type }} product__badges flex flex-wrap items-center"
-            id="Badges-{{ section.id }}"
-            {{ block.shopify_attributes }}
-          >
-            {%- render 'product-badges', block: block, product: product, section_id: section.id -%}
-          </div>
+          {%- unless block.id == iq_badge.id -%}
+            {%- render 'iq-pdp-inline', block: block, product: product, section: section -%}
+          {%- endunless -%}
         {%- when 'shipping' -%}
           <div
             class="product__block product__block--{{ block.type }}"
@@ -660,25 +770,9 @@
             </product-recommendations>
           </div>
         {%- when 'icon-with-text' -%}
-          <div
-            class="product__block product__block--{{ block.type }} product__block--{{ block.type }}-{{ block.settings.layout }}"
-            {{ block.shopify_attributes }}
-          >
-            {% render 'icon-with-text',
-              layout: block.settings.layout,
-              title_size: block.settings.title_size,
-              title_font: block.settings.title_font,
-              heading_1: block.settings.heading_1,
-              image_1: block.settings.image_1,
-              icon_1: block.settings.icon_1,
-              heading_2: block.settings.heading_2,
-              image_2: block.settings.image_2,
-              icon_2: block.settings.icon_2,
-              heading_3: block.settings.heading_3,
-              image_3: block.settings.image_3,
-              icon_3: block.settings.icon_3
-            %}
-          </div>
+          {%- unless block.id == iq_trust.id -%}
+            {%- render 'iq-pdp-inline', block: block, product: product, section: section -%}
+          {%- endunless -%}
         {%- when 'line_item_property' -%}
           <div
             class="product__block product__block--{{ block.type }}"

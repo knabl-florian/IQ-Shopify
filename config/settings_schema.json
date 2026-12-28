@@ -1597,5 +1597,33 @@
         "default": "Anything else for training?"
       }
     ]
+  },
+  {
+    "name": "IQ Zubehörreihe",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "iq_product_set_row",
+        "label": "Zubehör unter dem Kaufbereich in einer Reihe anzeigen",
+        "default": true,
+        "info": "Gilt für alle Produktseiten mit XBoost-Zubehör. Ohne Angebot erscheint keine Reihe. Ausschalten stellt die bisherige Darstellung wieder her."
+      },
+      {
+        "type": "text",
+        "id": "iq_product_set_title_de",
+        "label": "Überschrift Deutsch",
+        "default": "Ergänze Dein Set"
+      },
+      {
+        "type": "text",
+        "id": "iq_product_set_title_en",
+        "label": "Überschrift Englisch",
+        "default": "Complete your set-up"
+      },
+      {
+        "type": "paragraph",
+        "content": "Produkte, Reihenfolge, Preise, Rabatte und der eigene MagDock-Titel bleiben in XBoost."
+      }
+    ]
   }
 ]

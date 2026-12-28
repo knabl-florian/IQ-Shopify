@@ -63,6 +63,47 @@
         {%- endif -%}
       {%- endif -%}
     {%- endif -%}
+    {%- liquid
+      assign iq_responsive_preload = false
+      if request.page_type == 'index'
+        assign iq_responsive_preload = true
+        assign iq_picture_start = '<picture class="iqpb-photo">'
+        assign iq_mobile_media = '(max-width:767px)'
+        assign iq_desktop_media = '(min-width:768px)'
+      elsif request.page_type == 'collection'
+        if collection.handle == 'hundesport-t-shirts-hoodies'
+          assign iq_responsive_preload = true
+          assign iq_picture_start = '<picture class="iqcb__picture">'
+          assign iq_mobile_media = '(max-width:749px)'
+          assign iq_desktop_media = '(min-width:750px)'
+        endif
+      endif
+    -%}
+    {%- if iq_responsive_preload -%}
+      {%- comment -%}Mirror the first eager picture. Each viewport requests only its matching source.{%- endcomment -%}
+      {%- assign iq_banner_parts = content_for_layout | split: iq_picture_start -%}
+      {%- if iq_banner_parts.size > 1 -%}
+        {%- assign iq_banner = iq_banner_parts[1] | split: '</picture>' | first -%}
+        {%- if iq_banner contains 'fetchpriority="high"' and iq_banner contains iq_mobile_media -%}
+          {%- for iq_screen in (1..2) -%}
+            {%- liquid
+              if iq_screen == 1
+                assign iq_source = iq_banner | split: '<source ' | last | split: '>' | first
+                assign iq_media = iq_mobile_media
+              else
+                assign iq_source = iq_banner | split: '<img ' | last | split: '>' | first
+                assign iq_media = iq_desktop_media
+              endif
+            -%}
+            {%- if iq_source contains 'srcset="' and iq_source contains 'sizes="' -%}
+              {%- assign iq_srcset = iq_source | split: 'srcset="' | last | split: '"' | first | replace: '&amp;', '&' -%}
+              {%- assign iq_sizes = iq_source | split: 'sizes="' | last | split: '"' | first -%}
+              <link rel="preload" as="image" media="{{ iq_media }}" fetchpriority="high" imagesrcset="{{ iq_srcset | escape }}" imagesizes="{{ iq_sizes | escape }}">
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
     {%- if request.page_type == 'collection' and collection.handle == 'hundesport-jacken-herren' -%}
       {%- assign iq_herren_mobile = images['iq-herrenjacken-winter-xerach-mobil-1600x1200.jpg'] -%}
       {%- assign iq_herren_desktop = images['iq-herrenjacken-winter-xerach-desktop-1920x600.jpg'] -%}
@@ -367,9 +408,11 @@ document.addEventListener('click', function (e) {
               {% # MagDock keeps its localized XBoost offer title. %}
               {%- unless product.id == 12082391908616 %}
               if (title) {
-                title.textContent = isEn
+                var productSet = header.closest('[data-iq-set]');
+                var heading = productSet && productSet.dataset.iqSet;
+                title.textContent = heading || (isEn
                   ? 'Recommended: Your training setup'
-                  : 'Empfohlen: Dein Trainings-Setup';
+                  : 'Empfohlen: Dein Trainings-Setup');
               }
               {%- endunless %}
 

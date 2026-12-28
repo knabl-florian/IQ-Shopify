@@ -1,0 +1,139 @@
+/* Collection grids and curated shelves only. No product page or search changes. */
+body.collection-template #ProductsList .product-card.iq-clean-card {
+  --iq-card-font: clamp(13px,3.56vw,14px);
+  --iq-dot: 12px;
+  --iq-label: 13px;
+  --iq-rating: 12px;
+  height: 100%;
+  min-width: 0;
+}
+#ProductsList .iq-clean-card .product-card__wrapper {display:flex;flex-direction:column;min-width:0;height:100%}
+body.collection-template #ProductsList .product-card.iq-clean-card .product-card__image-wrapper {
+  position:relative;isolation:isolate;border-radius:0!important;background:#F3F3F1!important;overflow:hidden;
+  aspect-ratio:1/1.16;flex:none;width:100%;padding:0!important;margin:0!important;
+}
+#ProductsList .iq-clean-card .product-card__image-wrapper > a:first-child {display:block;position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:darken}
+#ProductsList .iq-clean-card .product-card__image-wrapper motion-element {height:100%;width:100%;position:relative}
+#ProductsList .iq-clean-card .product-card__image-wrapper .media-wrapper.product-card__image {
+  width:100%;height:100%!important;padding:0!important;aspect-ratio:auto!important;overflow:hidden;flex-shrink:0;
+}
+#ProductsList .iq-clean-card .product-card__image-wrapper .product-card__image::before {display:none!important}
+body.collection-template #ProductsList .product-card.iq-clean-card .product-card__image-wrapper .product-card__image img {
+  position:absolute!important;max-width:none!important;max-height:none!important;object-fit:contain!important;
+  width:var(--iq-w,100%)!important;height:var(--iq-height,100%)!important;inset:var(--iq-y,0%) auto auto var(--iq-x,0%)!important;
+  margin:0!important;translate:none!important;scale:1!important;
+}
+#ProductsList .iq-clean-card .product-card__image[style*="--iq-w:"] {--iq-height:auto}
+body.collection-template #ProductsList .product-card.iq-clean-card .product-card__badge {
+  position:absolute;inset:auto auto 6px 9px!important;display:flex;align-items:flex-start;flex-direction:column;
+  gap:2px;max-width:calc(100% - 18px);pointer-events:none;
+}
+body.collection-template #ProductsList .product-card.iq-clean-card .product-card__badge .f-badge {
+  font:700 10px/1.1 Archivo,sans-serif!important;text-transform:uppercase;letter-spacing:.04em;
+  background:transparent!important;color:#A51D1B!important;border:0;border-radius:0;min-height:0;min-width:0;
+  height:auto!important;padding:0!important;white-space:normal;overflow-wrap:anywhere;
+}
+body.collection-template #ProductsList .product-card.iq-clean-card .product-card__badge .f-badge--soldout {color:#171717!important}
+#ProductsList .iq-clean-card .product-card__image-wrapper .iq-card-dots:has(button) {
+  inset:auto 0 0 auto!important;gap:0;width:auto;margin:0;justify-content:flex-end;
+}
+#ProductsList .iq-clean-card .product-card__image-wrapper .iq-card-image-dot {height:24px;width:24px;flex-basis:24px}
+#ProductsList .iq-clean-card .product-card__image-wrapper .iq-card-image-dot::before {width:5px;height:5px}
+body.collection-template #ProductsList .product-card.iq-clean-card .product-card__info {
+  display:flex!important;flex-direction:column;flex:1 1 auto;align-items:stretch!important;
+  gap:0!important;margin:0!important;padding:12px 0 0!important;text-align:left!important;
+}
+body.collection-template #ProductsList .product-card.iq-clean-card .product-card__title {
+  min-height:0!important;height:auto!important;display:block;overflow:visible;white-space:normal;
+  text-align:left!important;letter-spacing:-.022em!important;hyphens:none;
+  font:700 var(--iq-card-font)/1.25 Archivo,sans-serif!important;text-transform:none;overflow-wrap:anywhere;text-wrap:balance;
+  margin:0!important;color:#171717;
+}
+#ProductsList .product-card.iq-clean-card .product-card__title a {font:inherit;letter-spacing:inherit;white-space:normal}
+#ProductsList .iq-clean-card .iq-card-meta {
+  display:flex;align-items:center;flex-wrap:wrap;gap:2px 5px;padding:0;min-height:18px;margin:0;
+  font:400 var(--iq-label)/1.32 Archivo,sans-serif;color:rgb(23 23 23 / 75%);text-align:left;
+}
+body.collection-template #ProductsList .product-card.iq-clean-card .product-card__swatches,
+#ProductsList .iq-clean-card .product-card__swatches .swatches {
+  order:0;display:flex;justify-content:flex-start!important;gap:0;min-height:0;margin:0!important;padding:0;
+}
+#ProductsList .iq-clean-card .product-card__swatches .swatches {margin:-3px -4px!important}
+#ProductsList .iq-clean-card .product-card__swatches .swatches li {margin:0!important;padding:0!important;line-height:1}
+#ProductsList .iq-clean-card .product-card__swatches .swatch-color {
+  --swatch-size:var(--iq-dot);display:block;width:24px!important;height:24px!important;border:0!important;
+  box-sizing:border-box!important;border-radius:50%!important;box-shadow:none!important;margin:0!important;
+  background-color:var(--swatch-background)!important;background-position:center;background-size:cover;background-clip:content-box!important;background-origin:content-box!important;
+  padding:calc((24px - var(--iq-dot)) / 2)!important;
+}
+#ProductsList .iq-clean-card .product-card__swatches .swatch-color::before,
+#ProductsList .iq-clean-card .product-card__swatches .swatch-color::after {content:none!important;display:none!important}
+#ProductsList .iq-clean-card .product-card__swatches .swatch-color {
+  outline:1px solid rgb(23 23 23 / 12%);outline-offset:calc((var(--iq-dot) - 24px) / 2);
+}
+/* The translated option carries the patch shape as well as the fabric colour. */
+#ProductsList .iq-clean-card .swatch-color:is([aria-label$="Grey – round" i],[aria-label$="Grey – square" i]) {--swatch-background:#9F9F9F!important}
+#ProductsList .iq-clean-card .swatch-color[aria-label$="Black – square" i] {--swatch-background:#000!important}
+#ProductsList .iq-clean-card .iq-card-meta {margin-top:auto;padding-top:5px}
+#ProductsList .iq-clean-card .iq-card-meta ~ .iq-card-buy {margin-top:0}
+#ProductsList .iq-clean-card .iq-card-buy .f-price .f-price__sale {flex-wrap:wrap}
+body.collection-template #ProductsList .product-card.iq-clean-card .iq-card-buy .f-price__sale .f-price-item--regular {font-size:var(--iq-rating);font-weight:400}
+body.collection-template #ProductsList .product-card.iq-clean-card .iq-card-buy .f-price__sale .f-price-item--sale {color:#A51D1B}
+#ProductsList .iq-clean-card .product-card__image-wrapper::before,
+#ProductsList .iq-clean-card .product-card__image-wrapper::after {display:none!important}
+#ProductsList .iq-clean-card .product-card__swatches .swatch-color:focus-visible {outline:2px solid #171717;outline-offset:-1px}
+#ProductsList .iq-clean-card .iq-card-buy {
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;padding-top:8px;margin-top:auto;
+}
+body.collection-template #ProductsList .product-card.iq-clean-card .iq-card-buy .f-price {
+  margin:0!important;line-height:1.25;justify-content:flex-start!important;text-align:left!important;
+}
+body.collection-template #ProductsList .product-card.iq-clean-card .iq-card-buy .f-price-item {
+  font:700 var(--iq-card-font)/1.25 Archivo,sans-serif;letter-spacing:-.02em;
+}
+#ProductsList .iq-clean-card .iq-card-score {
+  display:inline-flex;gap:3px;align-items:center;white-space:nowrap;font:400 var(--iq-rating)/1.25 Archivo,sans-serif;
+  color:#171717;letter-spacing:0;text-decoration:none;
+}
+#ProductsList .iq-clean-card .iq-card-score span {color:rgb(23 23 23 / 72%)}
+#ProductsList .iq-clean-card .iq-card-score svg {fill:#FFB400;flex-shrink:0}
+@media(max-width:749px) {
+  body.collection-template #ProductsList .product-card.iq-clean-card {--iq-label:12.5px}
+  /* Leave the full link clickable. Keep the original 1:1.16 image inside the taller frame. */
+  body.collection-template #ProductsList .product-card.iq-clean-card .product-card__image-wrapper {aspect-ratio:1/1.21}
+  #ProductsList .iq-clean-card .product-card__image-wrapper > a:first-child > motion-element {height:calc(100% * 116 / 121)!important}
+  body.collection-template #ProductsList .product-card.iq-clean-card .product-card__badge {inset:auto auto 9px 11px!important}
+  #ProductsList .iq-clean-card .product-card__image-wrapper .iq-card-dots:has(button) {bottom:3px!important}
+  /* Reserve the colour line in mixed grids so a crossed-out price never moves its neighbour. */
+  #ProductsList .iq-clean-card .iq-card-meta {margin-top:0;min-height:23px}
+  #ProductsList:has(.iq-card-meta) .iq-clean-card .product-card__info:not(:has(.iq-card-meta)) .iq-card-buy {margin-top:23px}
+  #ProductsList .iq-clean-card .iq-card-buy {align-items:flex-start}
+  #ProductsList .iq-clean-card .iq-card-score {margin-top:1px}
+}
+@media(min-width:750px) {
+  body.collection-template #ProductsList .product-card.iq-clean-card {--iq-card-font:16px;--iq-dot:16px;--iq-label:14px;--iq-rating:13px}
+  body.collection-template #ProductsList .product-card.iq-clean-card .product-card__image-wrapper {aspect-ratio:1/1.1}
+  body.collection-template #ProductsList .product-card.iq-clean-card .product-card__image-wrapper .product-card__image img {
+    width:var(--iq-dw,100%)!important;inset:var(--iq-dy,0%) auto auto var(--iq-dx,0%)!important;
+  }
+  body.collection-template #ProductsList .product-card.iq-clean-card .product-card__badge {inset:auto auto 12px 14px!important}
+  body.collection-template #ProductsList .product-card.iq-clean-card .product-card__badge .f-badge {font-size:12px!important}
+  #ProductsList .iq-clean-card .iq-card-meta {column-gap:6px}
+  #ProductsList .iq-clean-card .iq-card-score {gap:5px}
+}
+/* Reserve the same price baseline with or without a rating. */
+#ProductsList .iq-clean-card .product-card__info {container-type:inline-size}
+#ProductsList .iq-clean-card .iq-card-buy:has(.f-price__unit-wrapper:not(.hidden)) {align-items:flex-start}
+#ProductsList .iq-clean-card .iq-card-buy .f-price:has(.f-price__unit-wrapper:not(.hidden)) {
+  display:grid!important;grid-template-columns:minmax(0,auto)!important;width:auto!important;align-items:start!important;justify-items:start!important;gap:2px!important;
+}
+#ProductsList .iq-clean-card .iq-card-buy .f-price__unit-wrapper:not(.hidden) {margin:0!important;text-align:left!important;grid-column:1!important;grid-row:auto!important}
+@container (max-width:196px) {
+  #ProductsList .iq-clean-card .iq-card-buy:has(.f-price--on-sale) {align-items:flex-start}
+  #ProductsList .iq-clean-card .iq-card-buy .f-price--on-sale .f-price__sale {
+    flex-direction:column;align-items:flex-start;row-gap:2px;
+  }
+  #ProductsList .iq-clean-card .iq-card-buy .f-price--on-sale .f-price__sale .f-price-item--regular {
+    display:block;margin:0;
+  }
+}
