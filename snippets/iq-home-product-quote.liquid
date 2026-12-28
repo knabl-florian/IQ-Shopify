@@ -12,9 +12,6 @@
     assign product_label = s.product_en
     assign label = 'Customer review'
   endif
-  if s.author contains 'IQ Dogsport'
-    assign label = s.author | escape
-  endif
 -%}
 {% if request.page_type == 'index' and quote != blank and s.author != blank %}
   <div role="group" {{ voice.shopify_attributes }} class="iq-product-voice" aria-label="{{ label }} · {{ product_label | escape }}">

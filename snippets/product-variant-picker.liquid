@@ -34,21 +34,7 @@
         assign picker_type = block.settings.picker_type
 
         assign attach_size_chart = false
-        assign iq_size = false
-        if iq_pdp
-          case option_name_downcase
-            when 'size', 'größe', 'grösse'
-              assign iq_size = 'short'
-              for size_value in option.values
-                assign size_label = size_value | append: ''
-                if size_label.size > 4
-                  assign iq_size = 'long'
-                  break
-                endif
-              endfor
-          endcase
-        endif
-        if iq_size or size_option_name contains option_name_downcase
+        if size_option_name contains option_name_downcase
           assign attach_size_chart = true
         endif
 
@@ -82,9 +68,6 @@
           endif
         endif
 
-        if iq_size and section.settings.iq_compact
-          assign picker_type = 'button'
-        endif
         assign wrap_class = 'product-form__input product-form__input--' | append: picker_type
         case picker_type
           when 'swatch', 'color', 'button'
@@ -112,8 +95,6 @@
       -%}
       <{{ tag_fieldset }}
         class="{{ wrap_class }}"
-        {% if iq_size %}data-iq-size="{{ iq_size }}"{% if option.values.size > 1 %} data-iq-multiple{% endif %}{% endif %}
-        {% if iq_pdp and option.values.size == 1 and picker_type == 'color' %}data-iq-only-color{% endif %}
         {% if picker_type == 'color' %}
           data-swatch-type="{{ block.settings.swatch_type }}"
         {% endif %}
@@ -125,21 +106,6 @@
           {% endunless %}
           class="form__label"
         >
-          {%- if iq_size and section.settings.iq_compact -%}
-            {%- liquid
-              assign iq_hint = iq_fit
-              if iq_hint == blank and size_chart_content != blank
-                assign iq_phrase = size_chart_content | strip_html | strip | split: '.' | first | strip
-                assign iq_prefix = iq_phrase | split: ':' | first | strip | downcase
-                if iq_prefix == 'passform' or iq_prefix == 'fit'
-                  if iq_phrase.size <= 74 and iq_phrase contains ':'
-                    assign iq_hint = iq_phrase | split: ':' | last | strip
-                  endif
-                endif
-              endif
-            -%}
-            {%- if iq_hint != blank -%}<span class="iq-fit">{{ iq_hint | escape_once | newline_to_br }}</span>{%- endif -%}
-          {%- endif -%}
           <div class="flex flex-wrap gap-2">
             <span class="font-body-bold">{% render 'iq-color-label', value: option.name, herren_options: iq_herren_options %}:</span>
             <span data-selected-swatch-value="{{ option.name }}">
@@ -148,7 +114,6 @@
           </div>
           {%- if size_chart_content != blank and attach_size_chart -%}
             <button
-              {% if iq_pdp %}type="button"{% endif %}
               class="open-size-chart no-js-hidden btn--link tracking-normal"
               aria-controls="{{ size_chart_modal_id }}"
               aria-haspopup="dialog"

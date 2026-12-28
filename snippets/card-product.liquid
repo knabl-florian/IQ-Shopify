@@ -132,114 +132,6 @@
       break
     endif
   endfor
-  assign iq_clean = false
-  if request.page_type == 'collection' and section.settings.iq_clean_cards and section_id == section.id
-    assign iq_clean = true
-    assign iq_fit = blank
-    assign iq_shade = blank
-    assign iq_title_words = iq_card_title | split: ' '
-    for word in iq_title_words
-      case word
-        when 'Damen', 'Unisex', 'unisex', 'Women', 'Women’s', "Women's", 'Herren', 'Men', 'Men’s', "Men's"
-          assign iq_fit = word
-          if word == 'unisex'
-            assign iq_fit = 'Unisex'
-          endif
-          assign iq_token = word | prepend: ' ' | append: ' '
-          assign iq_card_title = iq_card_title | prepend: ' ' | append: ' ' | replace_first: iq_token, ' ' | strip
-          break
-      endcase
-    endfor
-    if iq_fit == 'Women’s' or iq_fit == "Women's"
-      assign iq_fit = 'Women'
-    elsif iq_fit == 'Men’s' or iq_fit == "Men's"
-      assign iq_fit = 'Men'
-    endif
-    if show_color_swatches and iq_color_index >= 0
-      assign iq_colors = product.options_with_values[iq_color_index].values
-      if iq_colors.size == 1
-        capture iq_shade
-          render 'iq-color-label', value: iq_colors.first, herren_options: collection
-        endcapture
-        assign iq_shade = iq_shade | strip
-        assign iq_first_letter = iq_shade | slice: 0 | upcase
-        assign iq_shade = iq_shade | slice: 1, 200 | prepend: iq_first_letter
-        if iq_shade == 'LightBlue'
-          assign iq_shade = 'Light blue'
-        endif
-        case iq_card_title
-          when 'IQ Mesh Cap Schwarz/Weiß'
-            if iq_shade == 'Schwarz'
-              assign iq_shade = 'Schwarz/Weiß'
-            endif
-          when 'IQ Mesh Cap Black/White'
-            if iq_shade == 'Black'
-              assign iq_shade = 'Black/White'
-            endif
-        endcase
-        assign iq_suffix = iq_shade | downcase | prepend: ' '
-        assign iq_offset = iq_suffix.size | times: -1
-        assign iq_last = iq_card_title | downcase | slice: iq_offset, iq_suffix.size
-        if iq_last == iq_suffix
-          assign iq_length = iq_card_title.size | minus: iq_suffix.size
-          assign iq_card_title = iq_card_title | slice: 0, iq_length | strip
-        endif
-      endif
-    endif
-    case iq_card_title
-      when 'IQ K9 Weste Blau'
-        if iq_shade == 'Dunkelblau'
-          assign iq_card_title = 'IQ K9 Weste'
-        endif
-      when 'IQ K9 Vest Blue'
-        if iq_shade == 'Dark blue'
-          assign iq_card_title = 'IQ K9 Vest'
-        endif
-      when 'IQ Hoodie »Train Hard Ice« Blue'
-        if iq_shade == 'Light blue'
-          assign iq_card_title = 'IQ Hoodie »Train Hard Ice«'
-        endif
-      when 'IQ Hoodie »Train Hard Ice« Blau'
-        if iq_shade == 'Hellblau'
-          assign iq_card_title = 'IQ Hoodie »Train Hard Ice«'
-        endif
-      when 'IQ Hundesportweste 4.0 mit erweiterbarer Rückentasche'
-        assign iq_card_title = 'IQ Hundesportweste 4.0'
-      when 'IQ Dog Training Vest 4.0 with Expandable Back Pocket'
-        assign iq_card_title = 'IQ Dog Training Vest 4.0'
-      when 'IQ Softshell Jacket 3.0 for Dog Sports and Training'
-        assign iq_card_title = 'IQ Softshell Jacket 3.0'
-    endcase
-    assign iq_tail = iq_card_title | slice: -2, 2
-    if iq_tail == ' ·' or iq_tail == ' -'
-      assign iq_length = iq_card_title.size | minus: 2
-      assign iq_card_title = iq_card_title | slice: 0, iq_length
-    endif
-    if iq_card_title == blank
-      assign iq_card_title = product.title
-      assign iq_fit = blank
-    endif
-    assign iq_short_key = ''
-    case product.id
-      when 12109893730568, 12109897040136
-        assign iq_short_key = 'shirt'
-      when 10709846229256
-        assign iq_short_key = 'hoodie'
-      when 10709844459784
-        assign iq_short_key = 'socks'
-      when 10709845410056
-        assign iq_short_key = 'top'
-      when 12351067619592, 12352733151496
-        assign iq_short_key = 'mfj3'
-      when 12214097412360, 12214099869960
-        assign iq_short_key = 'mfj4'
-    endcase
-    if iq_short_key != blank
-      assign iq_short_locale = request.locale.iso_code | slice: 0, 2
-      assign iq_title_key = 'iq_title_' | append: iq_short_key | append: '_' | append: iq_short_locale
-      assign iq_card_title = section.settings[iq_title_key] | strip | default: iq_card_title
-    endif
-  endif
   assign iq_color_img_count = 0
   if iq_color_index >= 0
     for iq_value in product.options_with_values[iq_color_index].values
@@ -318,7 +210,7 @@
   assign image_widths = '70, 140, 165, 355, 450, 535, 710, 900, 1070, 1420'
 -%}
 <div
-  class="product-card{% if iq_clean %} iq-clean-card{% endif %} product-card-style-{{ settings.pcard_style }}{% if settings.pcard_style == 'card' %} color-{{ settings.pcard_color_scheme }}{% endif %}{{ card_wrapper_class }}{% if list_on_mobile %} product-card-list-on-mobile{% endif %}"
+  class="product-card product-card-style-{{ settings.pcard_style }}{% if settings.pcard_style == 'card' %} color-{{ settings.pcard_color_scheme }}{% endif %}{{ card_wrapper_class }}{% if list_on_mobile %} product-card-list-on-mobile{% endif %}"
 >
   <div class="product-card__wrapper h-full">
     <div class="product-card__image-wrapper{% if second_image == blank %} product-card__image-wrapper--main-only{% endif %} {% if list_on_mobile %}desktop-{% endif %}color-{{ settings.pcard_overlay_color_scheme }} bg-none">
@@ -343,7 +235,7 @@
                     {%- endif -%}
                     <div
                       class="media-wrapper product-card__image iq-card-color-img{% if iq_img_pos == 1 %} product-card__image--main{% elsif iq_img_pos == 2 %} product-card__image--second inset-full{% else %} iq-card-color-img--extra{% endif %}"
-                      style="--aspect-ratio: {{ image_ratio }}{% if iq_clean %}{% render 'iq-card-framing', photo: iq_img %}{% endif %}"
+                      style="--aspect-ratio: {{ image_ratio }}"
                       data-color="{{ iq_value_name | handleize }}"
                     >
                       {%- assign iq_img_widths = image_widths | append: ', ' | append: iq_img.width -%}
@@ -378,7 +270,7 @@
             {%- unless first_media_type == 'video' or first_media_type == 'external_video' -%}
               <div
                 class="media-wrapper product-card__image product-card__image--main"
-                style="--aspect-ratio: {{ image_ratio }}{% if iq_clean %}{% assign iq_preview = featured_media.preview_image | default: featured_media %}{% render 'iq-card-framing', photo: iq_preview %}{% endif %}"
+                style="--aspect-ratio: {{ image_ratio }}"
               >
                 {%- assign first_image_widths = image_widths | append: ', ' | append: featured_media.width -%}
                 {{
@@ -627,7 +519,7 @@
           {{ product.type }}
         </p>
       {%- endif -%}
-      {%- if show_color_swatches and iq_clean == false -%}
+      {%- if show_color_swatches -%}
         {%- render 'pcard-color-swatch', product: product -%}
       {%- endif -%}
       <h3 class="product-card__title text-pcard-title">
@@ -635,38 +527,11 @@
           {%- if request.page_type != 'product' and iq_card_title contains 'IQ Pure Bites ' -%}
             <span class="iq-card-title-series">IQ Pure Bites</span>
             <span class="iq-card-title-variant">{{- iq_card_title | remove_first: 'IQ Pure Bites ' | escape | replace: ' Mini', '&nbsp;Mini' -}}</span>
-          {%- elsif iq_clean -%}
-            {{- iq_card_title | escape | replace: ' 2.0', '&nbsp;2.0' | replace: ' 3.0', '&nbsp;3.0' | replace: ' 4.0', '&nbsp;4.0' | replace: 'T-Shirt', 'T‑Shirt' | replace: 'Zip-off-', 'Zip‑off‑' -}}
           {%- else -%}
             {{- iq_card_title | escape -}}
           {%- endif -%}
         </a>
       </h3>
-      {%- if iq_clean -%}
-        {%- capture iq_swatches -%}
-          {%- if show_color_swatches -%}{%- render 'pcard-color-swatch', product: product -%}{%- endif -%}
-        {%- endcapture -%}
-        {%- assign iq_swatches = iq_swatches | strip -%}
-        {%- unless iq_shade == blank or iq_swatches contains 'swatch-color' -%}
-          {%- assign iq_shade_title = product.title | append: ' - ' | append: iq_shade -%}
-          {%- capture iq_swatches -%}
-            <div class="product-card__swatches">
-              <ul class="swatches swatches--product-card"><li data-tooltip>
-                {%- render 'swatch', href: variant.url, title: iq_shade_title, value: iq_shade, tooltip: iq_shade -%}
-              </li></ul>
-            </div>
-          {%- endcapture -%}
-        {%- endunless -%}
-        {%- if iq_fit != blank or iq_swatches != blank or iq_shade != blank -%}
-          <div class="iq-card-meta">
-            {%- if iq_fit != blank -%}<span>{{ iq_fit | escape }}</span>
-              {%- if iq_swatches != blank or iq_shade != blank -%}<span aria-hidden="true">·</span>{%- endif -%}
-            {%- endif -%}
-            {{- iq_swatches -}}
-            {%- if iq_shade != blank -%}<span>{{ iq_shade | escape }}</span>{%- endif -%}
-          </div>
-        {%- endif -%}
-      {%- endif -%}
       {%- if iq_card_benefit != blank -%}
         <p class="iq-vest-card-benefit">
           <span>{{ iq_card_benefit | escape }}</span>
@@ -688,36 +553,8 @@
           assign iq_price_variant = true
         endif
       -%}
-      {%- if iq_clean -%}
-        {%- liquid
-          assign iq_stars = product.metafields.reviews.rating.value.rating | plus: 0.0
-          assign iq_total = product.metafields.reviews.rating_count.value | plus: 0
-          assign iq_markup = iq_badge | replace: "'", '"'
-          if iq_markup contains 'data-average-rating="' and iq_markup contains 'data-number-of-reviews="'
-            assign iq_stars = iq_markup | split: 'data-average-rating="' | last | split: '"' | first | plus: 0.0
-            assign iq_total = iq_markup | split: 'data-number-of-reviews="' | last | split: '"' | first | plus: 0
-          endif
-        -%}
-        <div class="iq-card-buy">
-          {% render 'price', product: product, use_variant: iq_price_variant, alignment: 'left' %}
-          {%- if iq_total > 0 and iq_stars > 0 and iq_stars <= 5 -%}
-            {%- assign iq_score = iq_stars | round: 2 | append: '' -%}
-            {%- unless iq_score contains '.' -%}{%- assign iq_score = iq_score | append: '.0' -%}{%- endunless -%}
-            {%- if request.locale.iso_code == 'de' -%}{%- assign iq_score = iq_score | replace: '.', ',' -%}{%- endif -%}
-            <a class="iq-card-score" href="{{ product.url }}#judgeme_product_reviews" aria-label="{% if request.locale.iso_code == 'de' %}{{ iq_score }} von 5 Sternen ({{ iq_total }}){% else %}{{ iq_score }} out of 5 stars ({{ iq_total }}){% endif %}">
-              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#FFB400"><path d="m12 1 3.4 6.9L23 9l-5.5 5.4 1.3 7.6-6.8-3.6L5.2 22l1.3-7.6L1 9l7.6-1.1Z"/></svg>
-              {{ iq_score }} <span>({{ iq_total }})</span>
-            </a>
-          {%- elsif iq_badge != blank -%}
-            {%- unless iq_markup contains 'data-number-of-reviews="0"' -%}
-              <div class="jdgm-widget jdgm-preview-badge">{{ iq_badge }}</div>
-            {%- endunless -%}
-          {%- endif -%}
-        </div>
-      {%- else -%}
       <div class="jdgm-widget jdgm-preview-badge">{{ iq_badge }}</div>
       {% render 'price', product: product, use_variant: iq_price_variant, alignment: settings.pcard_content_alignment %}
-      {%- endif -%}
       {%- liquid
         assign iq_restock_note = product.metafields.custom.iq_restock_note_de.value
         if request.locale.iso_code == 'en'
