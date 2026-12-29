@@ -1,0 +1,303 @@
+/* Only the existing checkbox offers in the main product information. */
+[data-iq-set] .xb_checkbox_upsell {
+  container: iq-set / inline-size;
+  width: 100%;
+  min-width: 0;
+  margin: 18px 0 0;
+  padding: 17px 0 14px;
+  border: 0;
+  border-block: 1px solid #dcdbd7;
+  border-radius: 0;
+  gap: 12px;
+  font-family: Archivo, sans-serif;
+  color: #171717;
+}
+[data-iq-set] .xb_checkbox_upsell:has(.xb_checkbox_upsell_products:empty),
+[data-iq-set] #xb-product-addon-root:empty { display: none; }
+[data-iq-set] .xb_checkbox_upsell .xb_bundle_header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+[data-iq-set] .xb_checkbox_upsell_title,
+[data-iq-set] .xb_checkbox_upsell_subtitle {
+  margin: 0;
+  font: 700 19px/1.2 Archivo, sans-serif;
+  letter-spacing: -.02em;
+  text-transform: none;
+  color: #171717;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+[data-iq-set] .xb_checkbox_upsell_subtitle {
+  font-size: 14px;
+  color: #a51d1b;
+  letter-spacing: normal;
+}
+[data-iq-set] .xb_checkbox_upsell_products {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 0 0 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #dcdbd7 transparent;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item {
+  display: flex;
+  flex-flow: column;
+  flex: 1 0 max(100px, calc((100% - 36px) / 4));
+  max-width: none;
+  min-width: 0;
+  padding: 0;
+  gap: 7px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  scroll-snap-align: start;
+  overflow-wrap: anywhere;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item:last-child { scroll-snap-align: end; }
+[data-iq-set] .xb_checkbox_upsell_products_item_img {
+  display: block;
+  position: relative;
+  flex: none;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1;
+  max-height: 128px;
+  background: #f3f3f1;
+  border-radius: 0;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item_img > div { border-radius: 0; }
+[data-iq-set] .xb_checkbox_upsell_products_item_img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+  mix-blend-mode: multiply;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item > div:has(>input[type=checkbox]) {
+  position: absolute;
+  inset: 0 0 auto auto;
+  z-index: 2;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item input[type=checkbox] + button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item input[type=checkbox] + button svg { display: none; }
+[data-iq-set] .xb_checkbox_upsell_products_item input[type=checkbox] + button::before {
+  content: '+';
+  display: grid;
+  place-items: center;
+  background: white;
+  color: #171717;
+  border: 1px solid #dcdbd7;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font: 400 22px/1 Archivo,sans-serif;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item input[type=checkbox] + button:hover::before { border-color: #171717; }
+[data-iq-set] .xb_checkbox_upsell_products_item input:checked + button::before {
+  content: '✓';
+  color: #fff;
+  background: #171717;
+  border-color: #171717;
+  font-size: 17px;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item:has(input:checked) .xb_checkbox_upsell_products_item_img {
+  outline: 2px solid #171717;
+  outline-offset: -2px;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item :is(a,button,select,input):focus-visible {
+  outline: 2px solid #a51d1b;
+  outline-offset: -2px;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item_content,
+[data-iq-set] .xb_checkbox_upsell_products_item_content > div,
+[data-iq-set] .xb_checkbox_upsell_products_item_content > div > div {
+  min-width: 0;
+  width: 100%;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 6px;
+  align-items: stretch;
+}
+/* On desktop XBoost puts the price beside the title. Keep its controls intact. */
+[data-iq-set] .xb_checkbox_upsell_products_item_content > div > div:has(> .xb_checkbox_upsell_products_item_title) {
+  display: contents;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item_content > div { flex: 1; }
+[data-iq-set] .xb_checkbox_upsell_products_item_title {
+  display: block;
+  -webkit-line-clamp: unset;
+  word-break: normal;
+  text-wrap: balance;
+  color: #171717;
+  font: 700 14px/1.22 Archivo,sans-serif;
+  text-align: start;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item_title[data-iq-short] { font-size: 0; }
+[data-iq-set] .xb_checkbox_upsell_products_item_title[data-iq-short]::before {
+  content: attr(data-iq-short);
+  font-size: 14px;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item_content div:has(> .xb_checkbox_upsell_products_item_price) {
+  order: 1;
+  flex: none;
+  flex-flow: row wrap;
+  gap: 2px 5px;
+  justify-content: flex-start;
+  align-items: baseline;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item_price,
+[data-iq-set] .xb_checkbox_upsell_products_item_compare_price {
+  font: 700 14px/1.25 Archivo,sans-serif;
+  letter-spacing: -.02em;
+  color: #a51d1b;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item_compare_price { color: #171717; font-size: 12px; font-weight: 400; }
+[data-iq-set] .xb_checkbox_upsell_products_item_content :is(.xb-max-w-50,.selected-option) { max-width: 100% !important; }
+[data-iq-set] .xb_checkbox_upsell_products_item_content .xb-max-w-50 { order: 2; }
+[data-iq-set] .xb_checkbox_upsell_products_item_content select {
+  width: 100% !important;
+  height: 40px;
+  min-width: 0;
+  border: 1px solid #dcdbd7;
+  background: #fff;
+  border-radius: 5px;
+  color: #171717;
+  font: 400 13px/1.25 Archivo,sans-serif;
+  padding-inline: 5px 19px;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item_content div[data-iq-choice] {
+  position: relative;
+  width: 100% !important;
+  background: #fff;
+  color: #171717;
+  border-radius: 5px;
+  border: 1px solid #dcdbd7;
+}
+[data-iq-set] [data-iq-choice]::before {
+  content: attr(data-iq-choice);
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 5px 20px 5px 6px;
+  font: 400 13px/1.2 Archivo,sans-serif;
+  white-space: normal;
+}
+[data-iq-set] [data-iq-choice]::after {
+  position: absolute;
+  content: '';
+  top: calc(50% - 5px);
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border: solid #171717;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item_content [data-iq-choice] select {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  font-size: 16px;
+}
+[data-iq-set] [data-iq-choice] > svg { display: none; }
+[data-iq-set] [data-iq-choice]:focus-within { outline: 2px solid #a51d1b; outline-offset: -2px; }
+[data-iq-set] .xb_checkbox_upsell_products_item_content option { background: #fff; color: #171717; }
+[data-iq-set] .xb_checkbox_upsell_products_item_content div:has(>input[type=text]) {
+  order: 3;
+  gap: 2px;
+  width: 100%;
+  max-width: 128px;
+  justify-content: space-between;
+}
+[data-iq-set] .xb_checkbox_upsell_products_item_content button { min-width: 32px; min-height: 36px; height: 36px; padding: 4px; }
+[data-iq-set] .xb_checkbox_upsell_products_item_content input[type=text] { flex: 1; min-width: 0; color: #171717; }
+[data-iq-set] .xb_checkbox_upsell_discount_message {
+  white-space: normal;
+  font: 400 12px/1.4 Archivo,sans-serif;
+  color: #171717;
+  text-align: start;
+}
+[data-iq-set] .xb_checkbox_upsell_discount_message ~ span,
+[data-iq-set] .xb_checkbox_upsell span:has(+ .xb_checkbox_upsell_discount_message) { display: none; }
+@container iq-set (max-width: 465px) {
+  [data-iq-set] .xb_checkbox_upsell_title { font-size: 18px; }
+  [data-iq-set] .xb_checkbox_upsell_subtitle { font-size: 13px; }
+  [data-iq-set] .xb_checkbox_upsell_products { gap: 8px; }
+  [data-iq-set] .xb_checkbox_upsell_products_item { flex-basis: max(96px, calc((100% - 24px) / 3.27)); }
+  [data-iq-set] .xb_checkbox_upsell_products_item_title:not([data-iq-short]),
+  [data-iq-set] .xb_checkbox_upsell_products_item_title[data-iq-short]::before,
+  [data-iq-set] .xb_checkbox_upsell_products_item_price { font-size: 13px; }
+  [data-iq-set] .xb_checkbox_upsell_products_item_compare_price { font-size: 11.5px; }
+  [data-iq-set] .xb_checkbox_upsell_products:not(:has(> :nth-child(3))) .xb_checkbox_upsell_products_item_img { aspect-ratio: 1.5; }
+}
+@container iq-set (min-width: 466px) {
+  [data-iq-set] .xb_checkbox_upsell_products:not(:has(> :nth-child(3))) .xb_checkbox_upsell_products_item {
+    display: grid;
+    grid-template-columns: minmax(82px,40%) 1fr !important;
+    align-items: center;
+    align-content: start;
+    align-items: start;
+    gap: 10px;
+  }
+  [data-iq-set] .xb_checkbox_upsell_products:not(:has(> :nth-child(3))) .xb_checkbox_upsell_products_item > div:has(>input[type=checkbox]) { right: 60%; }
+  [data-iq-set] .xb_checkbox_upsell_products:not(:has(> :nth-child(3))) .xb_checkbox_upsell_products_item_img { align-self: start; }
+  [data-iq-set] .xb_checkbox_upsell_products:not(:has(> :nth-child(3))) .xb_checkbox_upsell_products_item_content { align-self: center; }
+  [data-iq-set] .xb_checkbox_upsell_products:not(:has(> :nth-child(3))) .xb_checkbox_upsell_products_item_title[data-iq-short]::before {
+    display: block;
+    min-height: 2.44em;
+  }
+}
+/* Align every price in a row independently of name length and selection. */
+@supports (grid-template-rows: subgrid) {
+  [data-iq-set] .xb_checkbox_upsell_products:has(> :nth-child(3)) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(5,auto);
+    grid-auto-columns: minmax(max(100px, calc((100% - 36px) / 4)),1fr);
+    row-gap: 0;
+  }
+  [data-iq-set] .xb_checkbox_upsell_products:has(> :nth-child(3)) .xb_checkbox_upsell_products_item {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0,1fr) !important;
+    row-gap: 0;
+    align-content: start;
+  }
+  [data-iq-set] .xb_checkbox_upsell_products:has(> :nth-child(3)) .xb_checkbox_upsell_products_item_content,
+  [data-iq-set] .xb_checkbox_upsell_products:has(> :nth-child(3)) .xb_checkbox_upsell_products_item_content > div {
+    display: contents;
+  }
+  [data-iq-set] .xb_checkbox_upsell_products:has(> :nth-child(3)) .xb_checkbox_upsell_products_item_img { grid-row: 1; }
+  [data-iq-set] .xb_checkbox_upsell_products:has(> :nth-child(3)) .xb_checkbox_upsell_products_item_title { grid-row: 2; padding-block: 6px; }
+  [data-iq-set] .xb_checkbox_upsell_products:has(> :nth-child(3)) :is(.xb-max-w-50,div:has(>input[type=text])) { margin-top: 5px; }
+  @container iq-set (max-width:465px) {
+    [data-iq-set] .xb_checkbox_upsell_products:has(> :nth-child(3)) {
+      grid-auto-columns: minmax(max(96px, calc((100% - 24px) / 3.27)),1fr);
+    }
+  }
+}
+
+[data-iq-set] .iq-set-peek:not(:focus-within) :is(.xb_checkbox_upsell_products_item_content,div:has(>input[type=checkbox])) > * { opacity: 0; pointer-events: none; }
+[data-iq-set] .iq-set-peek:not(:focus-within) .xb_checkbox_upsell_products_item_content * { opacity: 0; pointer-events: none; }

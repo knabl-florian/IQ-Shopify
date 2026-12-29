@@ -8,6 +8,9 @@
 {% endif %}
 {% render 'rapid-search-results-template-v2' %}
 {{ 'collection.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.iq_clean_cards -%}
+  <style data-iq-collection-cards>{{ 'iq-collection-cards.css' | inline_asset_content }}</style>
+{%- endif -%}
 <script src="{{ 'iq-card-image-loading.js' | asset_url }}" defer></script>
 <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
@@ -3748,6 +3751,88 @@ document.addEventListener('webkitfullscreenchange', function () {
     }
   ],
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "iq_clean_cards",
+      "label": "IQ Produktkarten mit hellgrauem Bildfeld",
+      "info": "Kompakte Titel, Farben und Bewertungen im Kollektionsraster",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "IQ · Kurztitel auf Produktkarten",
+      "info": "Nur im Kollektionsraster dieser Vorlage. Damen und Unisex teilen sich den Kurztitel. Leer lassen für den bisherigen Titel."
+    },
+    {
+      "type": "text",
+      "id": "iq_title_shirt_de",
+      "label": "Shirt mit Rückentasche · DE",
+      "default": "IQ Shirt mit Rückentasche",
+      "visible_if": "{{ section.settings.iq_clean_cards }}"
+    },
+    {
+      "type": "text",
+      "id": "iq_title_shirt_en",
+      "label": "Shirt mit Rückentasche · EN",
+      "default": "IQ Back Pocket T-Shirt",
+      "visible_if": "{{ section.settings.iq_clean_cards }}"
+    },
+    {
+      "type": "text",
+      "id": "iq_title_hoodie_de",
+      "label": "Hoodie In Dog We Trust · DE",
+      "default": "IQ Hoodie In Dog We Trust",
+      "visible_if": "{{ section.settings.iq_clean_cards }}"
+    },
+    {
+      "type": "text",
+      "id": "iq_title_hoodie_en",
+      "label": "Hoodie In Dog We Trust · EN",
+      "default": "IQ Hoodie In Dog We Trust",
+      "visible_if": "{{ section.settings.iq_clean_cards }}"
+    },
+    {
+      "type": "text",
+      "id": "iq_title_socks_de",
+      "label": "Socken Train Hard · DE",
+      "default": "IQ Socken »Train Hard«",
+      "visible_if": "{{ section.settings.iq_clean_cards }}"
+    },
+    {
+      "type": "text",
+      "id": "iq_title_socks_en",
+      "label": "Socken Train Hard · EN",
+      "default": "IQ Socks »Train Hard«",
+      "visible_if": "{{ section.settings.iq_clean_cards }}"
+    },
+    {
+      "type": "text",
+      "id": "iq_title_top_de",
+      "label": "Top In Dog We Trust · DE",
+      "default": "IQ Top »In Dog We Trust«",
+      "visible_if": "{{ section.settings.iq_clean_cards }}"
+    },
+    {
+      "type": "text",
+      "id": "iq_title_top_en",
+      "label": "Top In Dog We Trust · EN",
+      "default": "IQ Tank »In Dog We Trust«",
+      "visible_if": "{{ section.settings.iq_clean_cards }}"
+    },
+    {
+      "type": "text",
+      "id": "iq_title_mfj3_en",
+      "label": "Multifunktionsjacke 3.0 · EN",
+      "default": "Multifunctional Jacket 3.0",
+      "visible_if": "{{ section.settings.iq_clean_cards }}"
+    },
+    {
+      "type": "text",
+      "id": "iq_title_mfj4_en",
+      "label": "Multifunktionsjacke 4.0 · EN",
+      "default": "Multifunctional Jacket 4.0",
+      "visible_if": "{{ section.settings.iq_clean_cards }}"
+    },
     {
       "type": "url",
       "id": "related_collection_url",

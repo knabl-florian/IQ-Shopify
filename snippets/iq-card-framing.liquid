@@ -1,0 +1,71 @@
+{% doc %}
+  Optical alignment of IQ studio shots. Other images retain the full frame.
+  @param {image} photo - Product image or media preview.
+{% enddoc %}
+{%- assign iq_source = photo.src | split: '?' | first | split: '/' | last -%}
+{%- case iq_source -%}
+  {%- when 'IQ_Hundesport_Weste_3.0_Frontansicht.jpg' -%};--iq-w:102.006%;--iq-x:-0.572%;--iq-y:6.28%;--iq-dw:96.729%;--iq-dx:2.044%;--iq-dy:6.28%
+  {%- when 'IQ-Trainingsguertel-aussen-Futterbeutel-flachS71A7En5HLzzj.jpg' -%};--iq-w:93.027%;--iq-x:3.617%;--iq-y:10.58%;--iq-dw:93.027%;--iq-dx:3.617%;--iq-dy:8.43%
+  {%- when 'Sommerweste-3-front_61e7e7bc-56c4-41a2-9856-fab9830d0e44.jpg' -%};--iq-w:109.363%;--iq-x:-4.374%;--iq-y:2.33%;--iq-dw:103.707%;--iq-dx:-1.561%;--iq-dy:2.33%
+  {%- when 'Magnetballtasche-bestaetigung-fuss.jpg' -%};--iq-w:110.817%;--iq-x:-3.535%;--iq-y:2.234%;--iq-dw:105.085%;--iq-dx:-0.766%;--iq-dy:2.234%
+  {%- when 'IQ-Trainingshoodie-front.jpg' -%};--iq-w:102.95%;--iq-x:-1.62%;--iq-y:5.25%;--iq-dw:97.625%;--iq-dx:1.05%;--iq-dy:5.25%
+  {%- when 'IQ-Modulare-Futtertasche-Front.jpg' -%};--iq-w:106.134%;--iq-x:-3.067%;--iq-y:4.253%;--iq-dw:101.056%;--iq-dx:-0.528%;--iq-dy:4.065%
+  {%- when 'IQ-Softshell-20-Uni-FrontHwK8wmVbVsFbI.jpg' -%};--iq-w:113.455%;--iq-x:-5.449%;--iq-y:1.786%;--iq-dw:107.587%;--iq-dx:-2.581%;--iq-dy:1.786%
+  {%- when 'IQ-Magnetizer-Front_2957d2e2-35a5-4f78-9ecc-7583692d90b7.jpg' -%};--iq-w:98.99%;--iq-x:0.365%;--iq-y:7.332%;--iq-dw:98.99%;--iq-dx:0.365%;--iq-dy:5.004%
+  {%- when 'IQ-Trainingsjacke20-Uni-front_022b0793-6af3-45b1-aed7-929a7920894e.jpg' -%};--iq-w:103.589%;--iq-x:-1.649%;--iq-y:4.469%;--iq-dw:98.231%;--iq-dx:1.023%;--iq-dy:4.469%
+  {%- when 'IQ-Trainingsjacke20-Damen-front.jpg' -%};--iq-w:114.625%;--iq-x:-7.635%;--iq-y:0.314%;--iq-dw:108.696%;--iq-dx:-4.654%;--iq-dy:0.314%
+  {%- when 'IQ-Trainingshoodie-Train-Hard-Olive-Front-web_5f54f9a9-65b1-4b35-bc39-e96aa3385215.jpg' -%};--iq-w:113.455%;--iq-x:-4.49%;--iq-y:0.959%;--iq-dw:107.587%;--iq-dx:-1.672%;--iq-dy:0.959%
+  {%- when 'Hundesport_Leggings_beim_Training.jpg' -%};--iq-w:118.704%;--iq-x:-15.538%;--iq-y:-2.03%;--iq-dw:112.564%;--iq-dx:-12.148%;--iq-dy:-2.03%
+  {%- when 'IQ-Zip-In-Shell-Front.jpg' -%};--iq-w:128.787%;--iq-x:-12.58%;--iq-y:-8.014%;--iq-dw:122.125%;--iq-dx:-9.343%;--iq-dy:-8.014%
+  {%- when 'Zip1.png' -%};--iq-w:104.237%;--iq-x:-2.118%;--iq-y:4.944%;--iq-dw:98.845%;--iq-dx:0.577%;--iq-dy:4.944%
+  {%- when 'IQ-Trainingshoodie-front_Ohne_druckZhv39OsrEYRpV.jpg' -%};--iq-w:102.95%;--iq-x:-1.62%;--iq-y:5.25%;--iq-dw:97.625%;--iq-dx:1.05%;--iq-dy:5.25%
+  {%- when 'IQ-Tactical-Vest-blau-front-web-v2_f282d4e4-2c54-4122-b9eb-0088a9f1d6ec.jpg' -%};--iq-w:110.817%;--iq-x:-4.94%;--iq-y:0.081%;--iq-dw:105.085%;--iq-dx:-2.098%;--iq-dy:0.081%
+  {%- when 'T-Shirt-Train-hard-vorne.jpg' -%};--iq-w:107.253%;--iq-x:-2.418%;--iq-y:3.249%;--iq-dw:101.706%;--iq-dx:0.293%;--iq-dy:3.249%
+  {%- when 'IQ_Trainer_Pants_schwarz_Hundesport_Hose_Frontalansicht_mit_Beintaschen.jpg' -%};--iq-w:104.892%;--iq-x:-2.594%;--iq-y:4.915%;--iq-dw:99.467%;--iq-dx:0.126%;--iq-dy:4.915%
+  {%- when 'IQ-Zip-In-Shell-Damen-front.jpg' -%};--iq-w:109.006%;--iq-x:-2.814%;--iq-y:1.559%;--iq-dw:103.368%;--iq-dx:-0.082%;--iq-dy:1.559%
+  {%- when 'T-Shirt-Uni-front_org.jpg' -%};--iq-w:106.568%;--iq-x:-3.284%;--iq-y:3.03%;--iq-dw:101.056%;--iq-dx:-0.528%;--iq-dy:3.03%
+  {%- when 'IQ-Cap_Schwarz_Front_dunkel.jpg' -%};--iq-w:111.902%;--iq-x:-4.217%;--iq-y:-2.038%;--iq-dw:111.902%;--iq-dx:-4.217%;--iq-dy:-4.876%
+  {%- when 'T-Shirt-Train-hard-Damen.jpg' -%};--iq-w:111.558%;--iq-x:-5.15%;--iq-y:1.644%;--iq-dw:105.788%;--iq-dx:-2.298%;--iq-dy:1.644%
+  {%- when 'T-Shirt-Damen-front.jpg' -%};--iq-w:111.186%;--iq-x:-6.376%;--iq-y:1.94%;--iq-dw:105.435%;--iq-dx:-3.46%;--iq-dy:1.94%
+  {%- when 'Allrounder-Jacke-Uni_vorne_67f7836e-3e45-4561-b9bb-df63a6ffa2f8.jpg' -%};--iq-w:102.95%;--iq-x:-2.055%;--iq-y:5.25%;--iq-dw:97.625%;--iq-dx:0.637%;--iq-dy:5.25%
+  {%- when 'Allrounder-Jacke-Damen_vorneZpMBhuGXe21k1_24f15dd1-4f6e-4221-b4d9-030708b34643.jpg' -%};--iq-w:108.651%;--iq-x:-3.713%;--iq-y:1.849%;--iq-dw:103.031%;--iq-dx:-0.935%;--iq-dy:1.849%
+  {%- when 'DSC09521.jpg' -%};--iq-w:103.912%;--iq-x:-1.81%;--iq-y:5.715%;--iq-dw:98.537%;--iq-dx:0.87%;--iq-dy:5.715%
+  {%- when 'IQ-Trainingsguertel-Futterbeutel.jpg' -%};--iq-w:90.572%;--iq-x:4.714%;--iq-y:6.012%;--iq-dw:90.572%;--iq-dx:4.714%;--iq-dy:3.612%
+  {%- when 'IQ-T-Shirt-Power-Unisex-vorne.jpg' -%};--iq-w:104.892%;--iq-x:-2.298%;--iq-y:4.151%;--iq-dw:99.467%;--iq-dx:0.407%;--iq-dy:4.151%
+  {%- when 'Trainingshoodie-Power-olive-front-web.jpg' -%};--iq-w:105.891%;--iq-x:-3.542%;--iq-y:5.9%;--iq-dw:100.414%;--iq-dx:-0.773%;--iq-dy:5.9%
+  {%- when 'iq-mfj-4-0-damen-grau-vorderansicht.jpg' -%};--iq-w:101.078%;--iq-x:-0.397%;--iq-y:8.027%;--iq-dw:95.85%;--iq-dx:2.21%;--iq-dy:8.027%
+  {%- when 'Hoodie-in-dog-we-trust-front-kl.jpg' -%};--iq-w:106.568%;--iq-x:-2.984%;--iq-y:3.807%;--iq-dw:101.056%;--iq-dx:-0.243%;--iq-dy:3.807%
+  {%- when 'iq-multifunktionsjacke-30-unisex-schwarz-front-shopify-1000x1000-20261227.jpg' -%};--iq-w:110.45%;--iq-x:-5.38%;--iq-y:0.381%;--iq-dw:104.737%;--iq-dx:-2.516%;--iq-dy:0.381%
+  {%- when 'IQ-T-Shirt-Power-Unisex-Olive-vorne_2c753fce-d6e7-4a2b-8f9f-5791dc5e0b87.jpg' -%};--iq-w:117.038%;--iq-x:-8.849%;--iq-y:-2.437%;--iq-dw:110.984%;--iq-dx:-5.805%;--iq-dy:-2.437%
+  {%- when 'damen-front-lang-shop_43f2327c-32d1-4e3a-8937-8ab958f0ca60.jpg' -%};--iq-w:99.57%;--iq-x:0.075%;--iq-y:7.566%;--iq-dw:94.419%;--iq-dx:2.657%;--iq-dy:7.566%
+  {%- when 'Futtertasche-MagDock-Vorderseite.jpg' -%};--iq-w:111.186%;--iq-x:-5.75%;--iq-y:3.29%;--iq-dw:105.435%;--iq-dx:-2.866%;--iq-dy:3.29%
+  {%- when 'IQ-Tanktop-Women-Slogans.jpg' -%};--iq-w:127.8%;--iq-x:-13.18%;--iq-y:-8.5%;--iq-dw:121.19%;--iq-dx:-9.912%;--iq-dy:-8.5%
+  {%- when 'IQ-T-Shirt-Power-Damen-V.jpg' -%};--iq-w:105.556%;--iq-x:-4.265%;--iq-y:5.399%;--iq-dw:100.097%;--iq-dx:-1.458%;--iq-dy:5.399%
+  {%- when 'IQ-Trainingsshirt-Damen-mit-Rueckentasche-Rueckansicht.jpg' -%};--iq-w:111.558%;--iq-x:-5.936%;--iq-y:1.644%;--iq-dw:105.788%;--iq-dx:-3.043%;--iq-dy:1.644%
+  {%- when 'IQ-Thermo-Beanie-alle.jpg' -%};--iq-w:93.875%;--iq-x:1.476%;--iq-y:11.132%;--iq-dw:93.875%;--iq-dx:1.476%;--iq-dy:9.012%
+  {%- when 'IQ-T-Shirt-Slogan-Women.jpg' -%};--iq-w:112.719%;--iq-x:-5.883%;--iq-y:0.182%;--iq-dw:111.375%;--iq-dx:-5.217%;--iq-dy:-1.908%
+  {%- when 'IQ-Beanie-hundesport-schwarz_53239b6b-9a0a-4f98-9626-18647661d645.jpg' -%};--iq-w:118.788%;--iq-x:-9.896%;--iq-y:2.837%;--iq-dw:118.788%;--iq-dx:-9.896%;--iq-dy:0.264%
+  {%- when 'IQ-Trainingsshirt-mit-Rueckentasche-Rueckansicht_d765fc33-7e45-43a9-82c7-ab3f6faff784.jpg' -%};--iq-w:110.45%;--iq-x:-8.492%;--iq-y:1.99%;--iq-dw:104.737%;--iq-dx:-5.466%;--iq-dy:1.99%
+  {%- when '3.png' -%};--iq-w:98.99%;--iq-x:0.365%;--iq-y:7.212%;--iq-dw:98.99%;--iq-dx:0.365%;--iq-dy:4.878%
+  {%- when 'socken-pdf.png' -%};--iq-w:109.363%;--iq-x:-4.066%;--iq-y:9.5%;--iq-dw:103.707%;--iq-dx:-1.269%;--iq-dy:9.5%
+  {%- when 'Kapuzenpullover-Hundesport-Rueckentasche-Spielzeug-ice-blau-diagonal.jpg' -%};--iq-w:119.128%;--iq-x:-10.571%;--iq-y:-2.071%;--iq-dw:112.966%;--iq-dx:-7.438%;--iq-dy:-2.071%
+  {%- when 'IQ-T-Shirt-Power-Damen_75df6413-fcf5-46d1-aff4-813850c76638.jpg' -%};--iq-w:102.633%;--iq-x:-1.895%;--iq-y:5.512%;--iq-dw:97.325%;--iq-dx:0.789%;--iq-dy:5.512%
+  {%- when 'Hoodie-Tasche-Spielzeug.jpg' -%};--iq-w:113.071%;--iq-x:-6.057%;--iq-y:1.812%;--iq-dw:107.222%;--iq-dx:-3.158%;--iq-dy:1.812%
+  {%- when 'herren-front-shop_cc6f89b7-596c-4cef-b6bb-232f24a04ffa.jpg' -%};--iq-w:104.892%;--iq-x:-1.117%;--iq-y:4.66%;--iq-dw:99.467%;--iq-dx:1.527%;--iq-dy:4.66%
+  {%- when 'iq-multifunktionsjacke-30-damen-schwarz-front-shopify-1000x1000-20261227.jpg' -%};--iq-w:112.309%;--iq-x:-7.578%;--iq-y:0.5%;--iq-dw:106.5%;--iq-dx:-4.6%;--iq-dy:0.5%
+  {%- when 'IQ-T-Shirt-Slogan-Women-red.jpg' -%};--iq-w:138.406%;--iq-x:-24.856%;--iq-y:-16.716%;--iq-dw:131.247%;--iq-dx:-20.984%;--iq-dy:-16.716%
+  {%- when 'IQ-Cap-black-and-white-side-web.jpg' -%};--iq-w:94.739%;--iq-x:0.896%;--iq-y:8.589%;--iq-dw:94.739%;--iq-dx:0.896%;--iq-dy:6.33%
+  {%- when 'IQ-T-Shirt-Power-Unisex-rot-vorne.jpg' -%};--iq-w:122.632%;--iq-x:-12.352%;--iq-y:-3.305%;--iq-dw:116.289%;--iq-dx:-9.127%;--iq-dy:-3.305%
+  {%- when 'IQ-Tactical-Veste-Hinten-Polizei.jpg' -%};--iq-w:102.318%;--iq-x:0.138%;--iq-y:7.015%;--iq-dw:97.026%;--iq-dx:2.717%;--iq-dy:7.015%
+  {%- when 'Jacke-MFJ-Hundesport-grau-Unisex.jpg' -%};--iq-w:103.269%;--iq-x:-1.78%;--iq-y:7.745%;--iq-dw:97.927%;--iq-dx:0.898%;--iq-dy:7.745%
+  {%- when 'IQ-Weste-schwarz-Front.jpg' -%};--iq-w:107.253%;--iq-x:-3.476%;--iq-y:3.77%;--iq-dw:101.706%;--iq-dx:-0.71%;--iq-dy:3.77%
+  {%- when 'IQ-Softshell-schwarz-olive-damen-front.jpg' -%};--iq-w:103.467%;--iq-x:-1.879%;--iq-y:3.972%;--iq-dw:98.115%;--iq-dx:0.804%;--iq-dy:3.972%
+  {%- when 'IQ-K9-Jacke-Frontal.jpg' -%};--iq-w:107.948%;--iq-x:-1.693%;--iq-y:5.306%;--iq-dw:102.364%;--iq-dx:0.981%;--iq-dy:5.306%
+  {%- when 'Top-In-Dog-we-trust.png' -%};--iq-w:128.787%;--iq-x:-14.393%;--iq-y:-3.635%;--iq-dw:122.125%;--iq-dx:-11.063%;--iq-dy:-3.635%
+  {%- when 'IQ-beanie-olive_8c104e3e-7dff-40b8-b980-4d6945d27fa3.jpg' -%};--iq-w:118.788%;--iq-x:-9.227%;--iq-y:3.125%;--iq-dw:118.788%;--iq-dx:-9.227%;--iq-dy:0.568%
+  {%- when 'IQ-Softshell-schwarz-olive-unisex.jpg' -%};--iq-w:103.342%;--iq-x:-1.671%;--iq-y:5.987%;--iq-dw:97.996%;--iq-dx:1.002%;--iq-dy:5.987%
+  {%- when 'IQ-T-Shirt-Tanya-und-Aava-Damen-Front.jpg' -%};--iq-w:119.709%;--iq-x:-10.36%;--iq-y:-1.453%;--iq-dw:119.709%;--iq-dx:-10.36%;--iq-dy:-4.26%
+  {%- when 'IQ-T-Shirt-Tanya-und-Aava-Unisex-Front.jpg' -%};--iq-w:111.186%;--iq-x:-6.533%;--iq-y:2.48%;--iq-dw:105.435%;--iq-dx:-3.609%;--iq-dy:2.48%
+  {%- when 'Rott_puller.png' -%};--iq-w:175.557%;--iq-x:-34.564%;--iq-y:-11.389%;--iq-dw:166.476%;--iq-dx:-30.19%;--iq-dy:-11.389%
+  {%- when 'MFJ-K9-Damen-vorne-Patch-DHF.jpg' -%};--iq-w:109.363%;--iq-x:-4.836%;--iq-y:3.923%;--iq-dw:103.707%;--iq-dx:-1.999%;--iq-dy:3.923%
+{%- endcase -%}

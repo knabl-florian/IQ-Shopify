@@ -176,3 +176,10 @@
   margin-block-start: -0.4rem;
   margin-block-end: 2.4rem;
 }
+
+/* Match visible garment height only for padded shirt photos in collection grids. */
+#ProductsList .product-card__image img[src*="/IQ-Tanktop-Women-Slogans.jpg"] { scale: 1.2055; }
+#ProductsList .product-card__image img[src*="/IQ-T-Shirt-Power-Unisex-Olive-vorne_2c753fce-d6e7-4a2b-8f9f-5791dc5e0b87.jpg"] { scale: 1.0864; }
+#ProductsList .product-card__image img[src*="/Top-In-Dog-we-trust.png"] { scale: 1.2055; }
+#ProductsList .product-card__image img[src*="/IQ-T-Shirt-Slogan-Women-red.jpg"] { scale: 1.2647; }
+#ProductsList .product-card__image img[src*="/IQ-T-Shirt-Power-Unisex-rot-vorne.jpg"] { scale: 1.1299; }

@@ -1,0 +1,49 @@
+{% doc %}
+  Uses one intact opening element in the current language. Never replaces the description.
+  @param {product} product - Current product
+  @param {block} [entry] - Product-specific settings
+  @param {boolean} automatic - Allow an excerpt if no override exists
+{% enddoc %}
+{%- liquid
+  if request.locale.iso_code == 'en'
+    assign line = entry.settings.lead_en
+  else
+    assign line = entry.settings.lead_de
+  endif
+  if line == blank and automatic and entry.settings.no_lead != true
+    assign body = product.description | strip
+    assign tag = body | split: '>' | first | split: ' ' | first
+    case tag
+      when '<h3'
+        assign stop = '</h3>'
+      when '<h2'
+        assign stop = '</h2>'
+      when '<p'
+        assign stop = '</p>'
+      when '<ul'
+        assign stop = '</li>'
+    endcase
+    if stop != blank and body contains stop
+      assign opening = body | split: stop | first
+      assign excerpt = opening | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' | strip_html | replace: '&nbsp;', ' ' | strip
+      assign check = excerpt | downcase
+      assign avoid = 'ausverkauft,sold out,lieferbar,available from,2026,2027,€,http,erhältlich ab,pre-order,vorbestell,temporarily unavailable' | split: ','
+      assign accept = true
+      for token in avoid
+        if check contains token
+          assign accept = false
+          break
+        endif
+      endfor
+      if opening contains '<img' or opening contains '<a ' or opening contains '<iframe' or opening contains '<video' or opening contains '<script' or excerpt == product.title
+        assign accept = false
+      endif
+      if accept and excerpt.size >= 22 and excerpt.size <= 154
+        assign line = excerpt
+      endif
+    endif
+  endif
+-%}
+{%- if line != blank -%}
+  <p class="iq-pdp-lead" data-iq-note {{ entry.shopify_attributes }}>{{ line | escape_once | newline_to_br }}</p>
+{%- endif -%}

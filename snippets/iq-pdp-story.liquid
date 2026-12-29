@@ -1,0 +1,51 @@
+{% doc %}
+  Renders a scoped product benefit, attributed review, or information panel.
+  @param {block} block - Current product block
+{% enddoc %}
+{%- liquid
+  assign fields = block.settings
+  if request.locale.iso_code == 'en'
+    assign heading = fields.heading_en
+    assign body = fields.body_en
+    assign alt = fields.alt_en
+    assign quote = fields.quote_en
+  else
+    assign heading = fields.heading_de
+    assign body = fields.body_de
+    assign alt = fields.alt_de
+    assign quote = fields.quote_de
+  endif
+  assign photo = fields.image | default: fields.mobile
+  if fields.author == blank
+    assign quote = nil
+  endif
+-%}
+{%- if block.type == 'iq_pdp_detail' -%}
+  {%- if heading != blank and body != blank -%}
+    <div class="product__block product__block--collapsible_tab" {{ block.shopify_attributes }}>
+      <details class="accordion-details" id="IQDetails-{{ block.id }}" {% if fields.expanded %}open{% endif %}>
+        <summary class="accordion-details__summary flex items-center justify-between">
+          <h2 class="h4">{{ heading | escape }}</h2>
+          {% render 'icon-plus-toggle' %}
+        </summary>
+        <div class="accordion-details__content rte">{{ body }}</div>
+      </details>
+    </div>
+  {%- endif -%}
+{%- elsif heading != blank or body != blank or quote != blank -%}
+  <div class="product__block iq-pdp-story" {{ block.shopify_attributes }}>
+    {%- if photo != blank -%}
+      <picture>
+        {%- if fields.mobile != blank -%}
+          <source media="(max-width: 749px)" width="{{ fields.mobile.width }}" height="{{ fields.mobile.height }}" srcset="{{ fields.mobile | image_url: width: 400 }} 400w, {{ fields.mobile | image_url: width: 800 }} 800w, {{ fields.mobile | image_url: width: 1200 }} 1200w" sizes="calc(100vw - 40px)">
+        {%- endif -%}
+        {{ photo | image_url: width: 1400 | image_tag: widths: '360,540,750,1080,1400', sizes: '(min-width: 1360px) 620px, (min-width: 768px) 46vw, 94vw', alt: alt, loading: 'lazy' }}
+      </picture>
+    {%- endif -%}
+    {%- if heading != blank -%}<h2>{{ heading | escape }}</h2>{%- endif -%}
+    {%- if body != blank -%}<div class="rte">{{ body }}</div>{%- endif -%}
+    {%- if quote != blank -%}
+      <figure><blockquote>{{ quote | escape | newline_to_br }}</blockquote><figcaption>{{ fields.author | escape }}</figcaption></figure>
+    {%- endif -%}
+  </div>
+{%- endif -%}

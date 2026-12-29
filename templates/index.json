@@ -44,14 +44,14 @@
           "name": "xerach",
           "settings": {
             "color_scheme": "scheme-1",
-            "background": "shopify://shop_images/iq-winterparka-welpe-fussarbeit-halle-9m1a-desktop-1920x733-20261224.jpg",
-            "background_mobile": "shopify://shop_images/iq-winterparka-welpe-fussarbeit-halle-9m1a-mobil-1179x804-20261224.jpg",
+            "background": "shopify://shop_images/iq-winterparka-zwei-hunde-raureif-farbabgleich-desktop-julia-xerach-garcia-1920x733-20261228.webp",
+            "background_mobile": "shopify://shop_images/iq-winterparka-zwei-hunde-raureif-farbabgleich-mobil-julia-xerach-garcia-1179x804-20261228.webp",
             "image_overlay_opacity": 0,
             "show_content_in_container": false,
             "content_position": "middle-left",
             "content_position_mobile": "bottom-center",
             "text_alignment": "left",
-            "title": "MINUSGRADE? WIR&nbsp;TRAINIEREN.",
+            "title": "Cold&nbsp;weather. No&nbsp;excuses.",
             "heading_size": "h2",
             "subheading": "IQ WINTERPARKA UNISEX",
             "description": "<p>Extra warm gefüttert fürs Training und fürs lange Warten im Schnee.<br/><br/>✓ Robuster, kratzfester Außenstoff<br/>✓ Beschichtete Futtertaschen<br/>✓ XL-Rückentasche mit Reißverschlüssen<br/>✓ Kompatibel mit IQ MagDock<br/><br/><a href=\"/products/iq-winter-parka-unisex\" title=\"IQ Winterparka Unisex – warme Hundesportjacke\">Winterparka entdecken</a><br/><br/><a href=\"/products/iq-zipp-off-wintermantel-damen\" title=\"IQ Zip-off-Wintermantel Damen – Parka für Hundesport\">Zip-Off-Mantel für Damen</a></p>",
@@ -69,14 +69,14 @@
             "iq_parka_b": true,
             "parka_product": "iq-winter-parka-unisex",
             "parka_coat": "iq-zipp-off-wintermantel-damen",
-            "parka_intro_de": "Extra warm gefüttert fürs Training und fürs lange Warten im Schnee.",
-            "parka_intro_en": "Extra insulation for winter training and long waits in the snow.",
+            "parka_intro_de": "Extra warm gefüttert fürs Training und fürs lange Warten auf dem Hundeplatz.",
+            "parka_intro_en": "Extra insulation for winter training and long waits at the training field.",
             "parka_main_de": "Winterparka entdecken",
             "parka_main_en": "Explore the winter parka",
             "parka_alt_de": "Zip-Off-Mantel für Damen",
             "parka_alt_en": "Women’s Zip-Off Coat",
-            "parka_photo_de": "Hundeführer im IQ Winterparka mit einem Welpen auf dem Arm und bei der Fußarbeit in der Halle.",
-            "parka_photo_en": "Handler in the IQ winter parka holding a puppy and practising heelwork with the pup indoors."
+            "parka_photo_de": "Xerach García im IQ Winterparka bei der Fußarbeit mit zwei Malinois auf einer Wiese mit Raureif.",
+            "parka_photo_en": "Xerach García in the IQ Winter Parka practising heelwork with two Malinois on a frosty training field."
           }
         },
         "slide_cJJaMN": {
@@ -295,9 +295,9 @@
           "settings": {
             "product_de": "Zip-off-Wintermantel",
             "product_en": "Zip-Off Winter Coat",
-            "quote_de": "„Mit der abzippbaren Verlängerung kann ich je nach Bedarf zwischen langem Wintermantel und kürzerem Parka wechseln.“",
-            "quote_en": "“The zip-off extension is a BRILLIANT feature, allowing me to switch between a long winter coat and a shorter parka depending on what I’m doing.”",
-            "author": "Rosy"
+            "quote_de": "„Wenn ich bei Schnee und Minusgraden lange am Platz stehe, bleibe ich in diesem Mantel so warm wie in keinem anderen, den ich habe.“",
+            "quote_en": "“When I’m out on the training field for a long time in the snow and sub-zero temperatures, this coat keeps me warmer than any other coat I own.”",
+            "author": "Patricia, IQ Dogsport"
           }
         }
       },
@@ -777,9 +777,9 @@
             "body_en": "Reward from the centre of the patented chest pocket without drawing your dog out of a straight front sit.",
             "extra_de": "",
             "extra_en": "",
-            "alt_de": "Vorderansicht der IQ Hundesportweste 4.0 mit Brusttaschen",
-            "alt_en": "Front view of the IQ Dog Training Vest 4.0 with chest pockets",
-            "image": "shopify://shop_images/IQ-Weste-schwarz-Front.jpg",
+            "alt_de": "IQ Hundesportweste 4.0 mit Spielzeug in der verbundenen Brusttasche",
+            "alt_en": "IQ Dog Training Vest 4.0 with a toy in the joined chest pocket",
+            "image": "shopify://shop_images/iq-hundesportweste-4-0-brusttasche-spielzeug-studio-iq-1254x1254-20261226.png",
             "mark_de": "",
             "caption_de": "",
             "hint_de": "Detail an der Weste 3.0",
@@ -806,9 +806,9 @@
             "body_en": "The IQ Ball Pouch keeps the ball hidden under your left arm. Pull the cord to release it.",
             "extra_de": "",
             "extra_en": "",
-            "alt_de": "IQ Hundesportweste 4.0 von der linken Seite",
-            "alt_en": "Left side of the IQ Dog Training Vest 4.0",
-            "image": "shopify://shop_images/IQ-Weste-schwarz-Seite-links.jpg",
+            "alt_de": "IQ Hundesportweste 4.0 mit angeknüpfter IQ Balltasche und Ball unter dem linken Arm",
+            "alt_en": "IQ Dog Training Vest 4.0 with the IQ Ball Pouch attached under the left arm and the ball visible",
+            "image": "shopify://shop_images/iq-hundesportweste-4-0-balltasche-ball-studio-iq-1254x1254-20261226.png",
             "mark_de": "",
             "caption_de": "",
             "hint_de": "Detail an der Weste 3.0",
@@ -987,8 +987,8 @@
             "image": "shopify://shop_images/patricia-lucan-futter-hell-weich-1600x1200.jpg",
             "alt_de": "Patricia mit Lucan",
             "alt_en": "Patricia with Lucan",
-            "body_de": "Beim Futtertreiben wollen wir jede Krokette einzeln greifen können. Deshalb nehmen wir zum Training gern die großen Kroketten von Kynovital Adult Athletics. Auch bei der Fußarbeit lassen sie sich gut aus der Achsel fallen lassen.",
-            "body_en": "When we lure our dogs with food, we like to pick up one piece at a time. That’s why we use the large kibble from Kynovital Adult Athletics for training. It’s also easy to drop from under the arm during heelwork.",
+            "body_de": "Beim Futtertreiben wollen wir jede Krokette einzeln greifen können. Deshalb nehmen wir zum Training gern die großen Kroketten von Kynovital Adult Athletics. Bei der Fußarbeit können wir sie gezielt aus der Achsel fallen lassen.",
+            "body_en": "When we lure our dogs with food, we like to pick up one piece at a time. That’s why we use the large kibble from Kynovital Adult Athletics for training. During heelwork, we can drop a piece from under our arm at just the right moment.",
             "product": "kynovital-adult-athletics-28-20",
             "cta_de": "Kynovital Adult Athletics",
             "cta_en": "Kynovital Adult Athletics"

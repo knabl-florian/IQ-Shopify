@@ -416,6 +416,15 @@
 -%}
 {%- liquid
   assign media_layout = section.settings.gallery_layout | default: 'carousel'
+  assign iq_pdp = false
+  if request.page_type == 'product' and section.settings.iq_pdp_on
+    unless product.gift_card?
+      assign iq_pdp = true
+      if media_layout == 'carousel' and section.settings.iq_pdp_vertical
+        assign media_layout = 'vertical-carousel'
+      endif
+    endunless
+  endif
   assign mobile_thumbnails = section.settings.mobile_thumbnails | default: 'hide'
   assign enable_image_zoom = section.settings.enable_image_zoom | default: false
   assign enable_sticky_info = section.settings.enable_sticky_info
@@ -437,8 +446,38 @@
   endcase
 -%}
 {% assign iq_refined = false %}{% if section.settings.iq_refined_enabled and section.settings.iq_refined_product.id == product.id %}{% assign iq_refined = true %}{{ 'iq-product-refinement.css' | asset_url | stylesheet_tag }}{% endif %}
+{%- if request.page_type == 'product' and routes.root_url != '/' -%}
+  {%- unless product.gift_card? -%}
+    <script>
+      // The restock app's default selector misses locale-prefixed cart actions.
+      if (typeof window.rezSupportSelectForm !== 'function') {
+        window.rezSupportSelectForm = function () {
+          return document.getElementById({{ section.id | prepend: 'product-form-' | json }});
+        };
+      }
+    </script>
+  {%- endunless -%}
+{%- endif -%}
 <product-info
   id="MainProduct-{{ section.id }}"
+  {% if iq_pdp %}data-iq-pdp{% endif %}
+  {% if iq_pdp and section.settings.iq_compact %}
+    data-iq-compact
+    {% if section.settings.iq_center %}data-iq-centered{% endif %}
+    {% if section.settings.iq_star %}data-iq-star{% endif %}
+    {% if section.settings.iq_choose and product.selected_variant == blank and product.available %}data-iq-choose{% endif %}
+    data-iq-price="{{ product.selected_or_first_available_variant.price }}"
+    data-iq-currency="{{ cart.currency.iso_code | default: shop.currency | escape }}"
+    {% if request.locale.iso_code == 'en' %}
+      data-iq-pick="{{ section.settings.iq_pick_en | default: 'Select size' | escape }}"
+      data-iq-add="{{ section.settings.iq_add_en | default: 'Add set to cart' | escape }}"
+      data-iq-off="{{ section.settings.iq_off_en | escape }}"
+    {% else %}
+      data-iq-pick="{{ section.settings.iq_pick_de | default: 'Größe wählen' | escape }}"
+      data-iq-add="{{ section.settings.iq_add_de | default: 'Set in den Warenkorb' | escape }}"
+      data-iq-off="{{ section.settings.iq_off_de | escape }}"
+    {% endif %}
+  {% endif %}
   data-section="{{ section.id }}"
   data-product-id="{{ product.id }}"
   data-update-url="true"
@@ -451,6 +490,16 @@
   {% unless product.has_only_default_variant %}
     <style>{{ 'component-product-variant-picker.css' | inline_asset_content }}</style>
   {% endunless %}
+  {%- if iq_pdp -%}
+    <style>{{ 'iq-pdp.css' | inline_asset_content }}</style>
+    {%- if section.settings.iq_compact -%}
+      <style>
+        #MainProduct-{{ section.id }} { --iq-columns: {{ section.settings.iq_columns | default: 3 }}; --iq-wallet: {{ section.settings.iq_express | default: 36 }}px; }
+        {{ 'iq-purchase.css' | inline_asset_content }}
+      </style>
+      <script src="{{ 'iq-purchase.js' | asset_url }}" defer></script>
+    {%- endif -%}
+  {%- endif -%}
   {%- assign has_models = product.media | where: 'media_type', 'model' | first -%}
   {%- if has_models -%}
     <link
@@ -503,6 +552,7 @@
       {% render 'product-information-blocks',
         enable_sticky_info: enable_sticky_info,
         update_browser_history: true,
+        iq_pdp: iq_pdp,
         context: 'main-product'
       %}
     </div>
@@ -546,6 +596,167 @@
 {
   "name": "t:sections.main-product.name",
   "blocks": [
+    {
+      "type": "iq_pdp_intro",
+      "name": "IQ Einstieg",
+      "settings": [
+        {
+          "type": "product",
+          "id": "target",
+          "label": "Produkt auswählen",
+          "info": "Nur beim ausgewählten Produkt sichtbar."
+        },
+        {
+          "type": "paragraph",
+          "content": "Pro Produkt gilt der erste passende Einstieg. Ein Kurzname erscheint über dem vollständigen Namen. Leere Felder behalten den Standard der jeweiligen Sprache."
+        },
+        {
+          "type": "text",
+          "id": "name_de",
+          "label": "Kurzname · DE"
+        },
+        {
+          "type": "text",
+          "id": "name_en",
+          "label": "Kurzname · EN"
+        },
+        {
+          "type": "textarea",
+          "id": "lead_de",
+          "label": "Nutzenzeile · DE"
+        },
+        {
+          "type": "textarea",
+          "id": "lead_en",
+          "label": "Nutzenzeile · EN"
+        },
+        {
+          "type": "checkbox",
+          "id": "no_lead",
+          "label": "Automatischen Auszug auslassen",
+          "default": false
+        },
+        {
+          "type": "textarea",
+          "id": "fit_de",
+          "label": "Hinweis bei der Größenwahl · DE"
+        },
+        {
+          "type": "textarea",
+          "id": "fit_en",
+          "label": "Hinweis bei der Größenwahl · EN"
+        }
+      ]
+    },
+    {
+      "type": "iq_pdp_story",
+      "name": "IQ Vorteil & Stimme",
+      "settings": [
+        {
+          "type": "product",
+          "id": "target",
+          "label": "Produkt auswählen",
+          "info": "Nur beim ausgewählten Produkt sichtbar."
+        },
+        {
+          "type": "text",
+          "id": "heading_de",
+          "label": "Vorteil · DE"
+        },
+        {
+          "type": "text",
+          "id": "heading_en",
+          "label": "Vorteil · EN"
+        },
+        {
+          "type": "richtext",
+          "id": "body_de",
+          "label": "Beschreibung · DE"
+        },
+        {
+          "type": "richtext",
+          "id": "body_en",
+          "label": "Beschreibung · EN"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bild"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile",
+          "label": "Eigenes Mobilbild"
+        },
+        {
+          "type": "text",
+          "id": "alt_de",
+          "label": "Bildbeschreibung · DE"
+        },
+        {
+          "type": "text",
+          "id": "alt_en",
+          "label": "Bildbeschreibung · EN"
+        },
+        {
+          "type": "paragraph",
+          "content": "Nur Originalbewertungen zu diesem Produkt verwenden. Ohne Namensangabe bleibt das Zitat leer."
+        },
+        {
+          "type": "textarea",
+          "id": "quote_de",
+          "label": "Kundenstimme · DE"
+        },
+        {
+          "type": "textarea",
+          "id": "quote_en",
+          "label": "Kundenstimme · EN"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Name wie in der Bewertung"
+        }
+      ]
+    },
+    {
+      "type": "iq_pdp_detail",
+      "name": "IQ Details",
+      "settings": [
+        {
+          "type": "product",
+          "id": "target",
+          "label": "Produkt auswählen",
+          "info": "Nur beim ausgewählten Produkt sichtbar."
+        },
+        {
+          "type": "text",
+          "id": "heading_de",
+          "label": "Überschrift · DE"
+        },
+        {
+          "type": "text",
+          "id": "heading_en",
+          "label": "Überschrift · EN"
+        },
+        {
+          "type": "richtext",
+          "id": "body_de",
+          "label": "Inhalt · DE"
+        },
+        {
+          "type": "richtext",
+          "id": "body_en",
+          "label": "Inhalt · EN"
+        },
+        {
+          "type": "checkbox",
+          "id": "expanded",
+          "label": "Geöffnet anzeigen",
+          "default": false
+        }
+      ]
+    },
     {
       "type": "@app"
     },
@@ -1814,6 +2025,72 @@
     }
   ],
   "settings": [
+    {
+      "type": "header",
+      "content": "IQ Produktgestaltung"
+    },
+    {
+      "type": "checkbox",
+      "id": "iq_pdp_on",
+      "label": "Produktlayout aktivieren",
+      "default": true,
+      "info": "Für diese Produktvorlage. Der Gutschein-Konfigurator bleibt unabhängig."
+    },
+    {"type":"checkbox","id":"iq_compact","label":"Kompakter Kaufbereich","default":true},
+    {"type":"checkbox","id":"iq_center","label":"Kopfbereich mobil zentrieren","default":true},
+    {"type":"checkbox","id":"iq_star","label":"Bewertung mit einem Stern und Durchschnitt","default":true},
+    {"type":"checkbox","id":"iq_choose","label":"Größe vor dem Kauf aktiv auswählen","default":true},
+    {"type":"range","id":"iq_columns","label":"Größen pro Reihe auf schmalen Screens","default":3,"min":2,"max":5,"step":1},
+    {"type":"range","id":"iq_express","label":"Höhe der Expresszahlung","default":36,"min":32,"max":52,"step":2,"unit":"px"},
+    {"type":"checkbox","id":"iq_totals","label":"Set-Summe und Ersparnis zeigen","default":true},
+    {"type":"text","id":"iq_pick_de","label":"Größenwahl · DE","default":"Größe wählen"},
+    {"type":"text","id":"iq_pick_en","label":"Größenwahl · EN","default":"Select size"},
+    {"type":"text","id":"iq_add_de","label":"Set-Button · DE","default":"Set in den Warenkorb"},
+    {"type":"text","id":"iq_add_en","label":"Set-Button · EN","default":"Add set to cart"},
+    {"type":"text","id":"iq_off_de","label":"Zusatz nach dem Rabattsatz · DE","default":"Rabatt auf Zubehör"},
+    {"type":"text","id":"iq_off_en","label":"Zusatz nach dem Rabattsatz · EN","default":"off accessories"},
+    {"type":"text","id":"iq_save_de","label":"Ersparnis · DE","default":"Du sparst"},
+    {"type":"text","id":"iq_save_en","label":"Ersparnis · EN","default":"You save"},
+    {"type":"text","id":"iq_set_de","label":"Zusammenfassung · DE","default":"Dein Set"},
+    {"type":"text","id":"iq_set_en","label":"Zusammenfassung · EN","default":"Your set"},
+    {
+      "type": "checkbox",
+      "id": "iq_pdp_vertical",
+      "label": "Galerie links mit kleinen Vorschaubildern",
+      "default": true,
+      "info": "Für das Karussell am Desktop. Mobil bleibt die Galerie wischbar."
+    },
+    {
+      "type": "checkbox",
+      "id": "iq_pdp_split",
+      "label": "Titelzusatz kleiner setzen",
+      "default": true,
+      "info": "Der vollständige Produktname bleibt erhalten."
+    },
+    {
+      "type": "checkbox",
+      "id": "iq_pdp_lead",
+      "label": "Kurzen Auszug über dem Preis zeigen",
+      "default": true,
+      "info": "Verwendet den Anfang der Beschreibung in der Shopsprache. Individuell über „IQ Einstieg“ ändern."
+    },
+    {
+      "type": "checkbox",
+      "id": "iq_pdp_price",
+      "label": "Preis, Rabatt und Bestand gruppieren",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "iq_pdp_trust",
+      "label": "Versand und Rückgabe direkt beim Kauf",
+      "default": true,
+      "info": "Platziert den ersten Block „Symbol mit Text“ vor dem Zubehör. Die Inhalte änderst Du im Block."
+    },
+    {
+      "type": "paragraph",
+      "content": "Für einzelne Artikel „IQ Einstieg“, „IQ Vorteil & Stimme“ oder „IQ Details“ als Block hinzufügen und das Produkt wählen. Bei leerer Produktauswahl wird kein individueller Text veröffentlicht."
+    },
     {
       "type": "paragraph",
       "content": "[Read How-to](https://foxecom.link/st7iis)"

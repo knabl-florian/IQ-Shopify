@@ -95,11 +95,28 @@
               %}
             </div>
             <div class="product__info-wrapper w-full">
-              {% render 'product-information-blocks',
-                section: section,
-                update_browser_history: false,
-                show_details_link: true
-              %}
+              {% if request.host == 'iq-dogsport.com' and request.locale.iso_code == 'en' -%}
+                {%- capture iq_quick_info -%}
+                  {% render 'product-information-blocks',
+                    section: section,
+                    update_browser_history: false,
+                    show_details_link: true
+                  %}
+                {%- endcapture -%}
+                {{- iq_quick_info
+                  | replace: ' href="/en/products/', ' href="/products/'
+                  | replace: ' href="/en/collections/', ' href="/collections/'
+                  | replace: ' href="/en/blogs/', ' href="/blogs/'
+                  | replace: ' href="/en/pages/', ' href="/pages/'
+                  | replace: ' href="/en/policies/', ' href="/policies/'
+                -}}
+              {%- else -%}
+                {% render 'product-information-blocks',
+                  section: section,
+                  update_browser_history: false,
+                  show_details_link: true
+                %}
+              {%- endif %}
             </div>
           </product-info>
           <product-recently-viewed data-product-id="{{ product.id }}" class="hidden"></product-recently-viewed>
